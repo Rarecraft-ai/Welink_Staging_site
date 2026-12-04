@@ -1,0 +1,22 @@
+{
+  "_about": "Maps each staging/*.dc.html page to its welink.com URL. title/description: leave empty to use the live site's current values (audit/raw/pages.json); fill in to override with the approved staging copy. schema: file in agentic/schema/ (without .html) to embed. Files listed in components are building blocks, not pages.",
+  "components": ["Header", "Footer", "Faq", "CityBody"],
+  "pages": {
+    "Main":                      {"path": "/",                                   "schema": null},
+    "Business":                  {"path": "/welink-business",                    "schema": "welink-business"},
+    "HowItWorks":                {"path": "/how-it-works",                       "schema": null},
+    "About":                     {"path": "/about-us",                           "schema": null},
+    "Careers":                   {"path": "/careers",                            "schema": null},
+    "Contact":                   {"path": "/contact-us",                         "schema": "contact-us"},
+    "NetworkHomes":              {"path": "/network-homes",                      "schema": null},
+    "Blog":                      {"path": "/blog",                               "schema": null},
+    "CampaignLanding":           {"path": "/campaign-landing",                   "schema": null},
+    "LACounty":                  {"path": "/lacounty",                           "schema": "lacounty"},
+    "LasVegas":                  {"path": "/las-vegas",                          "schema": "las-vegas"},
+    "LosAngeles":                {"path": "/los-angeles-california",             "schema": "los-angeles-california"},
+    "Phoenix":                   {"path": "/phoenix",                            "schema": "phoenix"},
+    "MediaKit":                  {"path": "/media-kit",                          "schema": null},
+    "StreamingMarketplace":      {"path": "/streaming-services-marketplace",     "schema": null},
+    "StreamingRecommendations":  {"path": "/streaming-services-recommendations", "schema": null}
+  }
+}

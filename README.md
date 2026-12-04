@@ -11,11 +11,37 @@ Everything is designed, written and approved here first, then built in Webflow.
 3. A few new pages.
 4. Design changes.
 
+## Review site (Vercel)
+
+Every push to `main` rebuilds the review site on Vercel. That's the link WeLink gets. It is not
+welink.com: the approved pages are rebuilt in Webflow in January.
+
+```
+staging/*.dc.html  ──node build/build.mjs──►  site/  ──Vercel──►  review URL
+agentic/schema/*   ─┘                          (clean URLs: /welink-business, /las-vegas, ...)
+```
+
+The build inlines the shared header, footer and FAQ, fills in the lists, links pages by their
+real welink.com paths, and embeds each page's schema. The whole review site is `noindex` and
+its robots.txt blocks all crawlers, so it never competes with welink.com in search.
+
+- **Preview locally:** `node build/build.mjs`, then open `site/index.html`. Links between
+  pages need a server with clean URLs (`npx vercel dev` does this).
+- **Add or replace a page:** export it from Claude Design into `staging/`, add one line to
+  [`build/pages.json`](build/pages.json) with its URL (and schema file, if any), push.
+  The build warns about any `.dc.html` file that isn't listed.
+- **Change a title or description:** set `title` / `description` for the page in
+  `build/pages.json`. Empty means "use the live site's current value".
+- **Change a price or fact:** edit [`agentic/facts.json`](agentic/facts.json), run
+  `python agentic/build_schema.py`, commit both.
+
 ## Folders
 
 | Folder | What goes in it |
 | --- | --- |
-| `staging/` | Claude Design clone of the live site. This is what the client reviews and approves. |
+| `staging/` | Claude Design pages (`.dc.html`). The source of the review site. |
+| `build/` | Build script and the page → URL map. |
+| `site/` | Build output. Not committed; Vercel builds it. |
 | `audit/` | Crawl data, page inventory, content audit, technical/SEO findings for the live site. |
 | `content/` | Approved copy per page (markdown), including new pages. |
 | `agentic/` | robots.txt, llms.txt, llms-full.txt, JSON-LD per template, sitemap notes. |

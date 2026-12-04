@@ -1,1 +1,4 @@
 .DS_Store
+
+# build output (Vercel builds it)
+site/
