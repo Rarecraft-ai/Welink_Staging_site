@@ -1,0 +1,32 @@
+old_path,new_path,reason,old_status_4dec,new_status_4dec
+/dallas-texas,/where-we-serve,Closed market (plan v2),200,404
+/schuylkill-haven-pennsylvania,/where-we-serve,Closed market (plan v2),200,404
+/untitled,/,Copy of homepage (plan v2),200,200
+/washington-dc,/where-we-serve,Linked from site; not a WeLink market,404,404
+/articles/welink-delivers-gigabit-internet-to-washington-dc-households-at-no-cost-to-dc-residents,/blog,"DC article removed (plan v1, section 5)",200,200
+/frequently-asked-questions,/faqs,Old FAQ URL linked from articles,404,401
+/press,/about-us,Linked from site; no press page. [CONFIRM target],404,200
+/e-sign-act-di,/e-sign-act-disclosure-and-consent,Truncated link,404,200
+/welink-brings-nations-first-affordable-5g-broadband-access-to-nevada-and-arizona-metro-markets,/about-us,"Old press post, not migrated. [CONFIRM target]",404,200
+/welink-named-residential-broadband-internet-solution-provider-of-the-year-in-2021,/about-us,"Old press post, not migrated. [CONFIRM target]",404,200
+/2021/09/02/6-spotify-playlists-youll-want-on-repeat,/articles/6-spotify-playlists-youll-want-on-repeat,"Old WordPress URL, linked from articles",404,200
+/2021/12/17/how-to-break-up-with-your-internet-provider-and-still-get-what-you-want,/articles/how-to-break-up-with-your-internet-provider-and-still-get-what-you-want,"Old WordPress URL, linked from articles",404,200
+/5-diy-smart-home-upgrades-you-can-do-this-weekend,/articles/5-diy-smart-home-upgrades-you-can-do-this-weekend,"Old WordPress URL, linked from articles",404,200
+/5-iot-devices-that-make-pet-care-a-breeze,/articles/5-iot-devices-that-make-pet-care-a-breeze,"Old WordPress URL, linked from articles",404,200
+/6-spotify-playlists-youll-want-on-repeat,/articles/6-spotify-playlists-youll-want-on-repeat,"Old WordPress URL, linked from articles",404,200
+/coping-with-the-impact-of-covid-19-at-home,/articles/coping-with-the-impact-of-covid-19-at-home,"Old WordPress URL, linked from articles",404,200
+/essential-cord-cutting-services-to-ditch-cable-for,/articles/essential-cord-cutting-services-to-ditch-cable-for,"Old WordPress URL, linked from articles",404,200
+/essential-streaming-devices-to-replace-your-cable-tv-box,/articles/essential-streaming-devices-to-replace-your-cable-tv-box,"Old WordPress URL, linked from articles",404,200
+/high-speed-broadband-for-your-home-from-a-company-that-believes-you-deserve-better-faster-internet,/articles/high-speed-broadband-for-your-home-from-a-company-that-believes-you-deserve-better-faster-internet,"Old WordPress URL, linked from articles",404,200
+/how-much-data-does-video-streaming-really-use,/articles/how-much-data-does-video-streaming-really-use,"Old WordPress URL, linked from articles",404,200
+/how-to-boost-your-internet-speeds-at-home,/articles/how-to-boost-your-internet-speeds-at-home,"Old WordPress URL, linked from articles",404,200
+/how-to-break-up-with-your-internet-provider-and-still-get-what-you-want,/articles/how-to-break-up-with-your-internet-provider-and-still-get-what-you-want,"Old WordPress URL, linked from articles",404,200
+/how-to-cut-the-cord-on-your-landline-phone-and-still-save-money,/articles/how-to-cut-the-cord-on-your-landline-phone-and-still-save-money,"Old WordPress URL, linked from articles",404,200
+/inside-welink-wireless-broadband-a-beginners-guide-to-understanding-your-home-internet-service,/articles/inside-welink-wireless-broadband-a-beginners-guide-to-understanding-your-home-internet-service,"Old WordPress URL, linked from articles",404,200
+/internet-data-caps-is-your-isp-charging-you-for-going-over-on-your-monthly-limit,/articles/internet-data-caps-is-your-isp-charging-you-for-going-over-on-your-monthly-limit,"Old WordPress URL, linked from articles",404,200
+/its-time-to-expand-internet-access-with-fixed-wireless-broadband-at-gigabit-speeds,/articles/its-time-to-expand-internet-access-with-fixed-wireless-broadband-at-gigabit-speeds,"Old WordPress URL, linked from articles",404,200
+/simple-ways-to-keep-kids-safe-on-the-internet,/articles/simple-ways-to-keep-kids-safe-on-the-internet,"Old WordPress URL, linked from articles",404,200
+/smarter-faster-wifi-how-to-upgrade-your-router-for-better-connectivity,/articles/smarter-faster-wifi-how-to-upgrade-your-router-for-better-connectivity,"Old WordPress URL, linked from articles",404,200
+/the-9-best-shows-not-on-netflix-you-should-be-streaming-right-now,/articles/the-9-best-shows-not-on-netflix-you-should-be-streaming-right-now,"Old WordPress URL, linked from articles",404,200
+/welink-in-home-delivery-and-setup,/articles/welink-in-home-delivery-and-setup,"Old WordPress URL, linked from articles",404,200
+/wireless-network-receiver-installation,/articles/wireless-network-receiver-installation,"Old WordPress URL, linked from articles",404,200

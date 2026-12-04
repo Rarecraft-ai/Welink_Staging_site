@@ -1,0 +1,76 @@
+{
+  "_about": "Single source for every fact the structured data states. Values come from the 4 Dec plan (which quotes the signed WeLink Fact Sheet). Anything listed in _confirm must be checked against the live Fact Sheet before publish. Run build_schema.py after editing.",
+  "_confirm": [
+    "description: one-line description awaits Dennis's approval",
+    "home_plans: tier speeds mapped from the live homepage (500 Mbps / 1 Gig / 2 Gig); confirm against the Fact Sheet",
+    "la_market_rate: speeds per price and contract term not stated in the plan",
+    "la_program: speeds per price not stated in the plan",
+    "business.la_program_month_to_month: open decision ($99 on both terms, or $109 month to month)",
+    "contact.hours: waits on Kelly",
+    "contact.languages: Spanish for LA waits on Kelly",
+    "apartments.setup_days: about 7 business days, waits on David and Eric",
+    "logo: SVG today; a PNG of at least 112x112 is safer for Google"
+  ],
+  "site": "https://www.welink.com",
+  "name": "WeLink",
+  "description": "WeLink is a fixed wireless internet provider for homes and small businesses in Las Vegas (including Henderson), Phoenix and Los Angeles, with speeds up to 2 Gig.",
+  "category": "Fixed wireless internet provider",
+  "logo": "https://cdn.prod.website-files.com/68767b50c9782c37ad9c3b2c/68772fe8c2d071288364e711_Logo.svg",
+  "same_as": [
+    "https://www.facebook.com/joinwelink",
+    "https://www.linkedin.com/company/wearewelink",
+    "https://www.youtube.com/@welink9359"
+  ],
+  "contact": {
+    "telephone": "+1-844-285-9434",
+    "email": "support@welink.com",
+    "languages": ["English"],
+    "hours": null
+  },
+  "signup_url": "https://signup.welink.com",
+  "markets": {
+    "las-vegas": {"label": "Las Vegas and Henderson", "path": "/las-vegas", "places": [["Las Vegas", "Nevada"], ["Henderson", "Nevada"]], "plans": "home"},
+    "phoenix": {"label": "Phoenix", "path": "/phoenix", "places": [["Phoenix", "Arizona"]], "plans": "home"},
+    "los-angeles": {"label": "Los Angeles", "path": "/los-angeles-california", "places": [["Los Angeles", "California"]], "plans": "la_market_rate"}
+  },
+  "home_plans": [
+    {"speed": "500 Mbps", "two_year": 70, "month_to_month": 75},
+    {"speed": "1 Gig", "two_year": 80, "month_to_month": 85},
+    {"speed": "2 Gig", "two_year": 85, "month_to_month": 95}
+  ],
+  "home_terms": {
+    "installation": "Free installation",
+    "router": "First router free",
+    "price_lock_months": 24,
+    "money_back_days": 30,
+    "early_termination": "$10 for each month left on a 2-year agreement"
+  },
+  "la_market_rate": [
+    {"speed": "500 Mbps", "price": 65},
+    {"speed": "1 Gig", "price": 75},
+    {"speed": "2 Gig", "price": 85}
+  ],
+  "la_program": {
+    "name": "WeLink Community Broadband Network",
+    "path": "/lacounty",
+    "areas": ["East Los Angeles", "Boyle Heights", "South Los Angeles"],
+    "eligibility": "Households on an income subsidy program (self-attest)",
+    "prices": [25, 35, 45]
+  },
+  "business": {
+    "path": "/welink-business",
+    "speed": "1 Gig",
+    "two_year": 139,
+    "month_to_month": 149,
+    "la_program_two_year": 99,
+    "la_program_month_to_month": 109,
+    "installation_fee": 99
+  },
+  "apartments": {
+    "path": "/apartments",
+    "cost_to_property": 0,
+    "residents_pay": "Home prices",
+    "min_units": 4,
+    "setup_days": 7
+  }
+}

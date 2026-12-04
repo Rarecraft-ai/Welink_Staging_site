@@ -2,6 +2,8 @@
 
 **Date:** 4 Dec 2026 · **Scope:** every URL in the live sitemap (73), plus links found on those pages that aren't in the sitemap (36) · **Method:** automated crawl (`audit/crawl.py`) plus manual checks of redirects, crawler access and tag manager
 
+> **Read with [`02-audit-vs-plan.md`](02-audit-vs-plan.md)**, which compares these findings with the 4 Dec plan, corrects two points, and answers most of the open questions below.
+
 Raw data: [`raw/pages.csv`](raw/pages.csv) (one row per page), [`raw/pages.json`](raw/pages.json) (full detail), [`raw/links_not_in_sitemap.json`](raw/links_not_in_sitemap.json), [`raw/robots.txt`](raw/robots.txt), [`raw/sitemap.xml`](raw/sitemap.xml).
 
 ---
@@ -167,7 +169,7 @@ The staging clone copied these facts as-is, so fixes need to go into the content
 1. Add the HubSpot tracking code site-wide (Webflow custom code or GTM).
 2. Either replace the Webflow forms with HubSpot embedded forms, or use HubSpot's non-HubSpot-forms capture or the official Webflow integration to send Webflow submissions to HubSpot.
 3. Map the form fields to HubSpot properties, and segment by form (sales, network home, business, LA County updates).
-4. Check cookie consent. Nothing visible on the site manages consent today.
+4. Check cookie consent. The site has a cookie banner ("I Accept"); its "Privacy Policy" link points to `/network-management-policy` instead of `/privacy`. Check whether tags actually wait for consent.
 
 ---
 
@@ -186,7 +188,7 @@ The staging clone copied these facts as-is, so fixes need to go into the content
 1. Make `/faqs` public, and add `FAQPage` schema.
 2. Add site-wide `Organization` and `WebSite` JSON-LD.
 3. Write robots.txt with explicit AI crawler rules and disallow utility pages. Check Cloudflare bot settings.
-4. Publish llms.txt (needs a workaround on Webflow; see the root README).
+4. Publish llms.txt (Webflow: Site settings > SEO > LLMs.txt).
 5. Fix the "nationwide" claims and pick one canonical support phone number.
 6. Delete or noindex `/untitled`, `/search` and `/campaign-landing`.
 

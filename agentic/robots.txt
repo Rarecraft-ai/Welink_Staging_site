@@ -1,0 +1,36 @@
+# welink.com robots.txt: DRAFT, 4 Dec 2026
+# Paste into Webflow: Site settings > SEO > Indexing > robots.txt
+# Do NOT add a Sitemap line: Webflow appends it automatically while the
+# auto-generated sitemap is on (that's the single line live today).
+#
+# Note: a crawler that matches a named group ignores the "*" group,
+# so every group repeats the Disallow lines.
+
+# AI search and user-triggered fetchers: always allowed
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+Disallow: /search
+
+# Training crawlers: OPEN DECISION (Dennis)
+# Option A, allow:  keep "Disallow: /search" only (as below)
+# Option B, block:  replace with "Disallow: /"
+# GPTBot, ClaudeBot and Google-Extended are named in the plan; the other
+# three are the same kind of crawler and should follow the same decision.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Disallow: /search
+
+# Everyone else
+User-agent: *
+Disallow: /search

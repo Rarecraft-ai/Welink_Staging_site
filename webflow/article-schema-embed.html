@@ -1,0 +1,43 @@
+<!--
+  Article schema for the Webflow Articles collection template.
+  Where: Articles template page > Page settings > Custom code > Inside <head>.
+  Replace each {{...}} by inserting the matching CMS field with Webflow's "+ Add field" picker
+  (typing the braces does nothing). Field names below are guesses: match them to the collection.
+  Only the 6 refreshed articles need a visible "Updated" date (plan, section 5); add an
+  "Updated on" date field to the collection and show it on the template.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.welink.com/articles/{{Slug}}#article",
+      "headline": "{{Name}}",
+      "description": "{{Meta Description}}",
+      "image": "{{Main Image}}",
+      "datePublished": "{{Published On}}",
+      "dateModified": "{{Updated On}}",
+      "author": { "@type": "Person", "name": "{{Author: Name}}" },
+      "publisher": { "@id": "https://www.welink.com/#organization" },
+      "mainEntityOfPage": "https://www.welink.com/articles/{{Slug}}",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.welink.com" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.welink.com/blog" },
+        { "@type": "ListItem", "position": 3, "name": "{{Name}}", "item": "https://www.welink.com/articles/{{Slug}}" }
+      ]
+    }
+  ]
+}
+</script>
+<!--
+  Gotchas:
+  - Dates: pick an ISO-style format (e.g. 2026-12-04) for the date fields if the picker offers one, then
+    check the published source; schema needs ISO 8601 dates.
+  - Titles containing double quotes will break the JSON. Check the 6 refreshed articles after publishing
+    with the Schema Markup Validator.
+-->

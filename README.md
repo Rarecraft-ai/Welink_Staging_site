@@ -47,5 +47,12 @@ Not copied: /faqs (password-protected), legal agreements, articles, Dallas, Schu
 
 - robots.txt is editable in Webflow site settings.
 - JSON-LD goes in custom code (site-wide or per page); CMS pages can bind fields into it.
-- llms.txt is not natively supported by Webflow. It needs a workaround such as a
-  reverse proxy (e.g. Cloudflare Worker) or a hosted file plus redirect.
+- llms.txt is set in Site settings > SEO > LLMs.txt.
+- Cloudflare sits in front of Webflow: its bot settings can override robots.txt.
+
+## Plan and status
+
+The working plan is [`docs/2026-12-04 WeLink agent-ready plan v2.pdf`](docs/): staging site to
+WeLink around 14-15 Dec, feedback over the holidays, publish in January. Technical work:
+[`audit/02-audit-vs-plan.md`](audit/02-audit-vs-plan.md) and
+[`webflow/publish-checklist.md`](webflow/publish-checklist.md).
