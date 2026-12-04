@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How WeLink works</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:16px;padding:12px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="background:#2F384C;color:#FFFFFF;padding:96px 0;text-align:center">
+<div class="wrap" style="display:flex;flex-direction:column;gap:10px;align-items:center">
+<h1 style="margin:0;font-size:64px;font-weight:800;letter-spacing:-1.5px">Wireless Fiber Internet</h1>
+<p style="margin:0;font-size:24px;color:#FFBE9F">(without the fiber)</p>
+</div>
+</section>
+<section style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:64px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:14px;font-weight:700;letter-spacing:2px;color:#3A63B8">STEP {{s.n}}</span>
+<h2 style="margin:0;font-size:36px;font-weight:800;line-height:1.15">{{s.t}}</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5468">{{s.d}}</p>
+<sc-if value="{{s.link}}" hint-placeholder-val="{{false}}">
+<p style="margin:0;font-size:16px;font-weight:600">Want to become a Network Home &amp; save on your wifi? <a href="NetworkHomes.dc.html">Learn More</a></p>
+</sc-if>
+<sc-if value="{{s.cta}}" hint-placeholder-val="{{false}}">
+<div><a href="https://signup.welink.com/" style="display:inline-block;padding:14px 26px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Check Availability</a></div>
+</sc-if>
+</div>
+<div class="ph" style="flex:1 1 380px;height:300px">{{s.img}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="background:#F4F6FB;padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center">Why should you care about Wireless Fiber?</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:19px">Unlimited data at peak performance</strong><span style="font-size:15px;line-height:1.55;color:#4A5468">Equal upload and download speeds, with unlimited data.</span></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:19px">We pass our savings on to you</strong><span style="font-size:15px;line-height:1.55;color:#4A5468">Our network costs less to build, so you pay less.</span></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:19px">Fast installation, little impact to your home</strong><span style="font-size:15px;line-height:1.55;color:#4A5468">Quick setup, and you're online right after installation.</span></div>
+</div>
+</div>
+</section>
+<section style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center">Installation is simple</h2>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<sc-for list="{{install}}" as="i" hint-placeholder-count="4">
+<li style="border:1px solid #DCE2EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<span style="width:40px;height:40px;border-radius:999px;background:#5C88DA;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">{{i.n}}</span>
+<strong style="font-size:18px">{{i.t}}</strong>
+<span style="font-size:15px;color:#4A5468;line-height:1.5">{{i.d}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+<section style="background:#FFF1EA;padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:30px;font-weight:800;line-height:1.25">“Great company, even better service!”</p>
+<p style="margin:0;font-size:16px;color:#4A5468">A WeLink customer for five years.</p>
+<strong style="font-size:15px">Tyrel C.</strong>
+</div>
+<div class="ph" style="flex:1 1 360px;height:280px">Install photo (Install Image.avif)</div>
+</div>
+</section>
+<section style="background:#2F384C;color:#FFFFFF;padding:88px 0">
+<div class="wrap" style="max-width:860px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+<h2 style="margin:0;font-size:40px;font-weight:800;line-height:1.2">We're dedicated to making high-speed internet accessible to everyone.</h2>
+<a href="https://signup.welink.com/" style="padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Check Availability</a>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+steps: [
+{ n: '1', t: 'Tapping into high speed', d: 'WeLink connects to an existing fiber cable nearby as its high-speed source.', img: 'High Speed.avif', link: false, cta: false },
+{ n: '2', t: 'Transforming fiber to Wireless Fiber', d: 'Our towers take that fiber internet and beam it wirelessly to Network Homes nearby.', img: 'Tower graphic', link: false, cta: false },
+{ n: '3', t: 'Creating our network', d: 'Network Homes repeat the signal and extend coverage across the neighborhood.', img: 'Wireless Image.avif', link: true, cta: false },
+{ n: '4', t: 'Delivering Wireless Fiber to you', d: 'Small 4" radios go on your roof and a router goes inside. The router works with a mesh wifi system for whole-home coverage.', img: 'Coverage Area Wifi.avif', link: false, cta: true }
+],
+install: [
+{ n: '1', t: 'Get in touch', d: 'Speak with a team member or fill out a form.' },
+{ n: '2', t: 'Connection check', d: 'We assess your home to find the best spot for the equipment.' },
+{ n: '3', t: 'Installation', d: 'Technicians set up a network receiver, modem and in-home wifi.' },
+{ n: '4', t: 'Sit back and enjoy', d: 'The whole house can game, stream, video chat and more.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

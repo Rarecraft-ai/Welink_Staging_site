@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact WeLink</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:16px;padding:12px;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.fld input,.fld select,.fld textarea{padding:13px 14px;border:1px solid #C3CBDD;border-radius:10px;font-size:16px;font-family:inherit}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+<form style="flex:1 1 460px;display:flex;flex-direction:column;gap:16px">
+<h1 style="margin:0 0 8px;font-size:52px;font-weight:800;letter-spacing:-1px">Contact us</h1>
+<label class="fld">Topic<select><option>Customer Support</option><option>Sales</option><option>Technical Support</option></select></label>
+<label class="fld">Name<input type="text"></label>
+<label class="fld">Email Address<input type="email"></label>
+<label class="fld">Phone # (optional)<input type="tel"></label>
+<label class="fld">Message<textarea rows="5"></textarea></label>
+<button type="submit" style="padding:16px;background:#2F384C;color:#FFFFFF;border:0;border-radius:999px;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer">Submit</button>
+</form>
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:16px;background:#FFF1EA;border-radius:24px;padding:32px">
+<p style="margin:0;font-size:28px;font-weight:800;line-height:1.25">Get blazing-fast speeds at prices that won't weigh you down.</p>
+<p style="margin:0;font-size:16px;color:#4A5468">Built for streaming, gaming and working from home.</p>
+<div class="ph" style="height:240px">Contact image (Contact Image.avif)</div>
+</div>
+</div>
+</section>
+<section style="background:#F4F6FB;padding:80px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<h2 style="margin:0;font-size:38px;font-weight:800;text-align:center">Help &amp; Support</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px"><strong style="font-size:20px">Chat</strong><span style="font-size:15px;color:#4A5468;line-height:1.5">Technical and billing questions.</span><a href="#" style="margin-top:auto;text-align:center;padding:13px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">Chat with Us</a></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px"><strong style="font-size:20px">Phone</strong><span style="font-size:15px;color:#4A5468;line-height:1.5">Agents available Mon–Fri, 9am–5pm MST.</span><a href="tel:+18442859434" style="margin-top:auto;text-align:center;padding:13px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">Call (844) 285-9434</a></div>
+<div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px"><strong style="font-size:20px">Email</strong><span style="font-size:15px;color:#4A5468;line-height:1.5">We typically respond within 2 business days.</span><a href="mailto:hello@welink.com" style="margin-top:auto;text-align:center;padding:13px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">Send Us an Email</a></div>
+</div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

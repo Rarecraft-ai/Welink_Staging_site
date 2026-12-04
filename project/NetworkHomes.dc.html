@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeLink Network Homes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:16px;padding:12px;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.fld input{padding:13px 14px;border:1px solid #C3CBDD;border-radius:10px;font-size:16px;font-family:inherit}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="background:#2F384C;color:#FFFFFF;padding:96px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font-size:52px;line-height:1.08;font-weight:800">Pave the way for faster internet speeds in your neighborhood</h1>
+<p style="margin:0;font-size:18px;color:#DDE4F5">Become a Network Home to help bring high-speed internet to your community, and unlock member-only benefits.</p>
+<div><a href="#Sec-form" style="display:inline-block;padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Discover How</a></div>
+</div>
+<div class="ph" style="flex:1 1 400px;height:360px;background:#3A4560;color:#DDE4F5;border-color:#5C88DA">Hero (Network Hero Image.avif)</div>
+</div>
+</section>
+<section style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center">Make your home a connectivity hub</h2>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li style="border:1px solid #DCE2EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<span style="width:40px;height:40px;border-radius:999px;background:#5C88DA;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">{{s.n}}</span>
+<h3 style="margin:0;font-size:18px">{{s.t}}</h3>
+<span style="font-size:15px;color:#4A5468;line-height:1.5">{{s.d}}</span>
+</li>
+</sc-for>
+</ol>
+<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center">
+<a href="#Sec-form" style="padding:15px 26px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Become a Network Home</a>
+<a href="HowItWorks.dc.html" style="font-weight:600">See how it works</a>
+</div>
+</div>
+</section>
+<section style="background:#F4F6FB;padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+<h2 style="margin:0;font-size:40px;font-weight:800">Get access to exclusive Network Home perks</h2>
+<p style="margin:0;font-size:17px;color:#4A5468;max-width:640px">Joining boosts your own internet and strengthens your community's connection.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<sc-for list="{{perks}}" as="p" hint-placeholder-count="6">
+<div style="background:#FFFFFF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:19px">{{p.t}}</h3>
+<span style="font-size:15px;line-height:1.55;color:#4A5468">{{p.d}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:36px;font-weight:800">Enjoy exclusive perks as a Network Home member</h2>
+<p style="margin:0;font-size:17px;color:#4A5468">Don't miss your chance to save money and get member benefits.</p>
+</div>
+<div class="ph" style="flex:1 1 380px;height:280px">Image (Rocket Laptop.avif)</div>
+</div>
+</section>
+<section style="background:#F4F6FB;padding:80px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:40px;font-weight:800">Yes, this offer is for real.</h2>
+<p style="margin:0;font-size:17px;color:#4A5468">Hear from customers who made the switch.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+<sc-for list="{{videos}}" as="v" hint-placeholder-count="6">
+<div style="background:#FFFFFF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="ph" style="height:150px">Video thumbnail {{v}}</div>
+<a href="#" style="font-weight:600;font-size:15px">Hear their story</a>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;text-align:center;font-size:13px;color:#6B7486">Live page has 15 video cards; 6 shown here.</p>
+</div>
+</section>
+<section style="background:#FFF1EA;padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div class="ph" style="flex:1 1 360px;height:260px">Image (Good Friend.avif)</div>
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:38px;font-weight:800">It pays to be a good friend</h2>
+<p style="margin:0;font-size:17px;color:#4A5468">Earn $100 for every friend you refer who signs up.</p>
+<div><a href="https://welink.aklamio.com/" style="display:inline-block;padding:14px 24px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">Start Referring</a></div>
+</div>
+</div>
+</section>
+<section id="Sec-form" style="padding:88px 0">
+<div class="wrap" style="max-width:760px">
+<form style="background:#FFFFFF;border:1px solid #DCE2EF;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:32px;font-weight:800">Are you eligible to be a network home?</h2>
+<p style="margin:0;font-size:16px;color:#4A5468">Tell us where you live and a WeLink specialist will be in touch.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<label class="fld">First name<input type="text"></label>
+<label class="fld">Last name<input type="text"></label>
+</div>
+<label class="fld">Address<input type="text"></label>
+<label class="fld">Email<input type="email"></label>
+<label class="fld">Phone (optional)<input type="tel"></label>
+<button type="submit" style="padding:16px;background:#2F384C;color:#FFFFFF;border:0;border-radius:999px;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer">Submit</button>
+</form>
+</div>
+</section>
+<dc-import name="Faq" hint-size="100%,1100px"></dc-import>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+steps: [
+{ n: '1', t: 'Get in touch', d: 'Speak with a WeLink team member or fill out a form.' },
+{ n: '2', t: 'Connection check', d: 'We assess your home to find the best spot for the equipment.' },
+{ n: '3', t: 'Installation', d: 'Technicians install a receiver, modem and in-home WiFi at no cost.' },
+{ n: '4', t: 'Sit back and enjoy', d: 'The whole household can stream, game and video chat.' }
+],
+perks: [
+{ t: 'Significant Savings', d: 'A deep discount on your internet service.' },
+{ t: 'Peak Speeds', d: 'Speeds up to 2 gigabits.' },
+{ t: 'Boundless Data', d: 'Unlimited data plans.' },
+{ t: 'Effortless Setup', d: 'Expert, hassle-free installation.' },
+{ t: 'Price Promise Guarantee', d: 'A fixed rate that protects you from price hikes.' },
+{ t: 'Transparency First', d: 'Clear pricing with no hidden fees.' }
+],
+videos: ['1', '2', '3', '4', '5', '6']
+};
+}
+}
+</script>
+</body>
+</html>

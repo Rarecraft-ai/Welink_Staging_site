@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeLink streaming recommendations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main style="max-width:1200px;margin:0 auto;padding:72px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+<span style="font-size:13px;font-weight:700;letter-spacing:2px;color:#3A63B8">STREAMING SERVICES</span>
+<h1 style="margin:0;font-size:52px;font-weight:800">Streaming Recommendations</h1>
+<p style="margin:0;font-size:17px;color:#4A5468;max-width:680px;line-height:1.6">Answer a few questions, pick what you watch, and get a recommended live streaming bundle at a good price.</p>
+<div style="height:520px;background:#E9EEF9;border:1px dashed #9FAEE5;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;padding:24px;box-sizing:border-box">Embedded MyBundle bundle finder (mybundle.tv)<br>(add the iframe in code)</div>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

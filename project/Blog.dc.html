@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeLink blog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:12px;padding:12px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="padding:72px 0 40px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<h1 style="margin:0;font-size:56px;font-weight:800;letter-spacing:-1px">Our blog</h1>
+<a href="https://www.welink.com/articles/how-fast-is-your-internet-speed-heres-how-to-really-find-out" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:#F4F6FB;border-radius:24px;padding:24px;color:#2F384C;text-decoration:none">
+<div class="ph" style="flex:1 1 400px;height:260px">Featured image</div>
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:13px;font-weight:700;color:#3A63B8;letter-spacing:1px">FEATURED · NOVEMBER 20, 2024</span>
+<strong style="font-size:30px;line-height:1.2">How fast is your internet speed? Here's how to really find out.</strong>
+</div>
+</a>
+<div style="display:flex;flex-direction:column;gap:12px">
+<strong style="font-size:16px">Discover by topic</strong>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="7">
+<span style="padding:10px 16px;border:1px solid #C3CBDD;border-radius:999px;font-size:14px">{{t}}</span>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+<section style="padding:0 0 88px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="16">
+<a href="{{p.u}}" style="display:flex;flex-direction:column;gap:10px;color:#2F384C;text-decoration:none">
+<div class="ph" style="height:160px">Thumbnail</div>
+<span style="font-size:12px;font-weight:700;color:#3A63B8;letter-spacing:1px">{{p.c}}</span>
+<strong style="font-size:17px;line-height:1.35">{{p.t}}</strong>
+</a>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px;color:#4A5468">
+<span>1–16 of 800</span>
+<a href="https://www.welink.com/blog?2823b8e5_page=2" style="font-weight:600">Page 2 →</a>
+</div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'https://www.welink.com/articles/';
+const P = (t, c, s) => ({ t, c: c.toUpperCase(), u: A + s });
+return {
+topics: ['Digital Access', 'Internet Guides', 'Smart Home & IoT', 'Streaming & Cord Cutting', 'Internet Culture', 'WeLink News', 'Internet Technology'],
+posts: [
+P('WeLink Delivers Gigabit Internet to Washington D.C. Households at No Cost to D.C. Residents.', 'Internet Technology', 'welink-delivers-gigabit-internet-to-washington-dc-households-at-no-cost-to-dc-residents'),
+P("If WeLink were a Spotify Playlist, we'd sound like this", 'Internet Culture', 'if-welink-were-a-spotify-playlist-wed-sound-like-this'),
+P("7 Browser Extensions You Didn't Know You Needed", 'Internet Culture', '7-browser-extensions-you-didnt-know-you-needed'),
+P('What Is Mesh WiFi and How Does It Work?', 'Internet Technology', 'what-is-mesh-wifi-and-how-does-it-work'),
+P('5G and next-gen wireless technologies are poised to extend the reach of fiber and bridge the digital divide in the U.S.', 'Internet Technology', '5g-wireless-technologies-bridge-urban-digital-divide'),
+P('How to break up with your internet provider and still get what you want', 'Internet Guides', 'how-to-break-up-with-your-internet-provider-and-still-get-what-you-want'),
+P('How (and why) to cut the cord and break up with your cable company', 'Streaming & Cord Cutting', 'how-to-cut-the-cord-and-break-up-with-your-cable-company'),
+P('WeLink wireless network receiver: Everything you need to know before your rooftop installation', 'Internet Technology', 'wireless-network-receiver-installation'),
+P('WeLink in-home delivery and setup: What to expect', 'Internet Technology', 'welink-in-home-delivery-and-setup'),
+P('Smarter, Faster WiFi: How to Upgrade Your Router for Better Connectivity', 'Internet Technology', 'smarter-faster-wifi-how-to-upgrade-your-router-for-better-connectivity'),
+P('How to boost your internet speeds at home', 'Internet Technology', 'how-to-boost-your-internet-speeds-at-home'),
+P('Internet data caps: Is your ISP charging you for going over on your monthly limit?', 'Internet Technology', 'internet-data-caps-is-your-isp-charging-you-for-going-over-on-your-monthly-limit'),
+P('High-speed broadband for your home — from a company that believes you deserve better, faster internet', 'Internet Technology', 'high-speed-broadband-for-your-home-from-a-company-that-believes-you-deserve-better-faster-internet'),
+P("Inside WeLink wireless broadband: A beginner's guide to understanding your home internet service.", 'Internet Technology', 'inside-welink-wireless-broadband-a-beginners-guide-to-understanding-your-home-internet-service'),
+P('How Much Data Does Video Streaming Really Use?', 'Streaming & Cord Cutting', 'how-much-data-does-video-streaming-really-use'),
+P('How to Cut the Cord on Your Landline Phone and Still Save Money', 'Streaming & Cord Cutting', 'how-to-cut-the-cord-on-your-landline-phone-and-still-save-money')
+]
+};
+}
+}
+</script>
+</body>
+</html>

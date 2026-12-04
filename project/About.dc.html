@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About WeLink</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:16px;padding:12px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="background:#2F384C;color:#FFFFFF;padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<h1 style="margin:0;font-size:56px;font-weight:800;line-height:1.05;letter-spacing:-1.2px;max-width:760px">Learn about WeLink High-Speed Internet</h1>
+<nav aria-label="On this page" style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="#company" style="padding:10px 18px;border:1px solid #9FAEE5;border-radius:999px;color:#FFFFFF;text-decoration:none">Our Company</a>
+<a href="#leadership" style="padding:10px 18px;border:1px solid #9FAEE5;border-radius:999px;color:#FFFFFF;text-decoration:none">Leadership</a>
+<a href="#press" style="padding:10px 18px;border:1px solid #9FAEE5;border-radius:999px;color:#FFFFFF;text-decoration:none">Press &amp; Media</a>
+</nav>
+<div class="ph" style="height:280px;background:#3A4560;color:#DDE4F5;border-color:#5C88DA">About hero photo (About HEro Image.avif)</div>
+</div>
+</section>
+<section id="company" style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:38px;font-weight:800;line-height:1.15">Wireless internet isn't just a service…</h2>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#4A5468">WeLink is a wireless fiber internet provider built around customer service, transparent pricing and speed.</p>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#4A5468">[Second paragraph from live page]</p>
+</div>
+<div class="ph" style="flex:1 1 380px;height:300px">Company photo (Compnay Photo.avif)</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div class="ph" style="flex:1 1 380px;height:260px">Banner (Banner Imager.avif)</div>
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:16px">
+<h3 style="margin:0;font-size:30px;font-weight:800">Who knew high-speed internet had so much heart?</h3>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#4A5468">[Two paragraphs about the team, from live page]</p>
+</div>
+</div>
+</div>
+</section>
+<section id="leadership" style="background:#F4F6FB;padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:2px;text-align:center">OUR LEADERSHIP</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="9">
+<div style="background:#FFFFFF;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center">
+<div class="ph" style="width:120px;height:120px;border-radius:999px;padding:0">Headshot</div>
+<strong style="font-size:17px">{{m.n}}</strong>
+<span style="font-size:14px;color:#4A5468">{{m.r}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section id="press" style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<h2 style="margin:0;font-size:32px;font-weight:800;letter-spacing:2px">PRESS &amp; MEDIA</h2>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px">
+<h2 style="margin:0;font-size:28px;font-weight:800">Hot off the press</h2>
+<a href="Blog.dc.html" style="font-weight:600">View all blogs</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px">
+<sc-for list="{{press}}" as="p" hint-placeholder-count="4">
+<a href="{{p.u}}" style="border:1px solid #DCE2EF;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;color:#2F384C;text-decoration:none">
+<div class="ph" style="height:140px">Article image</div>
+<strong style="font-size:16px;line-height:1.4">{{p.t}}</strong>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="background:#FFF1EA;padding:88px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:40px;font-weight:800">Let's make magic happen</h2>
+<p style="margin:0;font-size:17px;color:#4A5468">We're hiring. Come build faster internet with us.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="https://welink.breezy.hr/" style="padding:14px 24px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">See available careers</a>
+<a href="Careers.dc.html" style="padding:13px 24px;border:1px solid #2F384C;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Learn more</a>
+</div>
+</div>
+<div class="ph" style="flex:1 1 360px;height:260px">Graphic (about_work-magic_02.png)</div>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+renderVals() {
+const A = 'https://www.welink.com/articles/';
+return {
+team: [
+{ n: 'David Criswell', r: 'VP of Sales' },
+{ n: 'Whitney Fenzel', r: 'VP of Marketing' },
+{ n: 'Jason Jensen', r: 'Chief Information Officer' },
+{ n: 'Kelly Lee', r: 'Director of Customer Resolutions' },
+{ n: 'Sheena LeMaster', r: 'Director, People and Talent' },
+{ n: "Dennis O'Connell", r: 'Chief Executive Officer' },
+{ n: 'Jason Pierce', r: 'SVP of Finance' },
+{ n: 'Nate Sumbot', r: 'General Counsel' },
+{ n: 'Steve Vaca', r: 'VP of Network Engineering and Operations' }
+],
+press: [
+{ t: "How fast is your internet speed? Here's how to really find out.", u: A + 'how-fast-is-your-internet-speed-heres-how-to-really-find-out' },
+{ t: 'WeLink Delivers Gigabit Internet to Washington D.C. Households at No Cost to D.C. Residents.', u: A + 'welink-delivers-gigabit-internet-to-washington-dc-households-at-no-cost-to-dc-residents' },
+{ t: "If WeLink were a Spotify Playlist, we'd sound like this", u: A + 'if-welink-were-a-spotify-playlist-wed-sound-like-this' },
+{ t: "7 Browser Extensions You Didn't Know You Needed", u: A + '7-browser-extensions-you-didnt-know-you-needed' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeLink Business</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:16px;padding:12px;box-sizing:border-box}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.fld input{padding:13px 14px;border:1px solid #C3CBDD;border-radius:10px;font-size:16px;font-family:inherit}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="background:#2F384C;color:#FFFFFF;padding:96px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:20px">
+<h1 style="margin:0;font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-1.2px">Power your business with fast reliable internet.</h1>
+<p style="margin:0;font-size:19px;color:#DDE4F5">Fast, reliable speeds that keep your business moving.</p>
+<div><a href="#signup-form" style="display:inline-block;padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Sign Up Now</a></div>
+</div>
+<div class="ph" style="flex:1 1 420px;height:380px;background:#3A4560;color:#DDE4F5;border-color:#5C88DA">Business hero photo (Welink Business.avif)</div>
+</div>
+</section>
+<section style="padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center">
+<h2 style="margin:0;font-size:40px;font-weight:800;line-height:1.15">Everything your business needs to stay connected.</h2>
+<p style="margin:0;font-size:17px;color:#4A5468;max-width:640px">Internet built for the way small businesses work.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+<div style="background:#F4F6FB;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:19px">{{f.t}}</h3>
+<span style="font-size:15px;line-height:1.55;color:#4A5468">{{f.d}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section id="signup-form" style="background:#FFF1EA;padding:88px 0">
+<div class="wrap" style="max-width:760px">
+<form style="background:#FFFFFF;border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 30px rgba(47,56,76,0.08)">
+<h2 style="margin:0;font-size:30px;font-weight:800">Request service from a WeLink Pro</h2>
+<label class="fld">Business Name<input type="text"></label>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<label class="fld">First Name<input type="text"></label>
+<label class="fld">Last Name<input type="text"></label>
+</div>
+<label class="fld">Email<input type="email"></label>
+<label class="fld">Address<input type="text"></label>
+<label class="fld">Phone (optional)<input type="tel"></label>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#4A5468">By submitting, you agree to receive calls, emails and texts from WeLink. Reply STOP to opt out.</p>
+<button type="submit" style="padding:16px;background:#2F384C;color:#FFFFFF;border:0;border-radius:999px;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer">Submit</button>
+</form>
+</div>
+</section>
+<section style="padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:32px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center">Get the right internet plan for your business</h2>
+<div style="width:100%;max-width:420px;border:1px solid #DCE2EF;border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:32px;font-weight:800">1 Gig</h3>
+<p style="margin:0;font-size:15px;color:#4A5468">For small offices, shops and startups.</p>
+<p style="margin:0;font-size:18px;font-weight:600">[Price not shown on live page]</p>
+<a href="#signup-form" style="margin-top:8px;text-align:center;padding:14px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Switch to 1 Gig internet</a>
+</div>
+</div>
+</section>
+<section style="background:#F4F6FB;padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center">Getting started is easy</h2>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li style="background:#FFFFFF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<span style="width:40px;height:40px;border-radius:999px;background:#5C88DA;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">{{s.n}}</span>
+<strong style="font-size:18px">{{s.t}}</strong>
+<span style="font-size:15px;color:#4A5468;line-height:1.5">{{s.d}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+<section style="padding:80px 0">
+<div class="wrap" style="max-width:820px;display:flex;flex-direction:column;gap:14px;text-align:center">
+<p style="margin:0;font-size:22px;line-height:1.55">Fast, dependable internet that keeps my business running.</p>
+<strong style="font-size:15px">Jordan P., local business owner</strong>
+</div>
+</section>
+<section style="background:#2F384C;color:#FFFFFF;padding:80px 0">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
+<h2 style="margin:0;font-size:40px;font-weight:800">Let's get your business connected today</h2>
+<a href="#signup-form" style="padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Check Availability</a>
+</div>
+</section>
+<dc-import name="Faq" hint-size="100%,1100px"></dc-import>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5500}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+features: [
+{ t: 'Lightning-fast speed', d: 'Up to 2 Gbps over our wireless fiber network.' },
+{ t: 'Equal upload speed', d: 'Upload as fast as you download.' },
+{ t: 'Unlimited data', d: 'No caps, throttling or overage fees.' },
+{ t: 'Transparent pricing', d: 'No hidden fees or surprise rate hikes.' },
+{ t: 'Fast installation', d: 'Get up and running quickly.' },
+{ t: 'Local support', d: 'Help from a local team.' }
+],
+steps: [
+{ n: '1', t: 'Request a free quote', d: 'Tell us about your business.' },
+{ n: '2', t: 'Pick a plan', d: 'Choose the speed you need.' },
+{ n: '3', t: 'Schedule an installation', d: 'Usually within a few days.' },
+{ n: '4', t: 'Enjoy fast, reliable internet', d: 'Get back to running your business.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

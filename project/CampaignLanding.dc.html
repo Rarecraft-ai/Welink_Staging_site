@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeLink campaign landing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:16px;padding:12px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="background:#2F384C;color:#FFFFFF;padding:96px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font-size:56px;line-height:1.05;font-weight:800">Unlock endless benefits with WeLink home internet.</h1>
+<p style="margin:0;font-size:18px;color:#DDE4F5">Gigabit speeds, unlimited data and no hidden fees.</p>
+<div><a href="https://signup.welink.com/" style="display:inline-block;padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Is WeLink in my area?</a></div>
+</div>
+<div class="ph" style="flex:1 1 400px;height:360px;background:#3A4560;color:#DDE4F5;border-color:#5C88DA">Hero (Full Image-min.jpg)</div>
+</div>
+</section>
+<section style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+<h2 style="margin:0;font-size:40px;font-weight:800">Experience gigabit speeds in your home</h2>
+<p style="margin:0;font-size:17px;color:#4A5468;max-width:680px">WeLink's Wireless Fiber delivers fast, reliable service over new wireless technology.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<div style="background:#F4F6FB;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:10px"><span style="font-size:14px;color:#4A5468">Average US download speed</span><strong style="font-size:40px">~100 Mbps</strong><div class="ph" style="height:120px">Average us speed.avif</div></div>
+<div style="background:#FFF1EA;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:10px"><span style="font-size:14px;color:#4A5468">WeLink, symmetrical</span><strong style="font-size:40px">1 Gig — over 10x faster</strong><div class="ph" style="height:120px">Welink Speed.avif</div></div>
+</div>
+</div>
+</section>
+<section style="background:#F4F6FB;padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center">Elevate your online experience with WeLink</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+<sc-for list="{{perks}}" as="p" hint-placeholder-count="6">
+<div style="background:#FFFFFF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:19px">{{p.t}}</h3>
+<span style="font-size:15px;line-height:1.55;color:#4A5468">{{p.d}}</span>
+</div>
+</sc-for>
+</div>
+<div style="text-align:center"><a href="https://signup.welink.com/" style="display:inline-block;padding:15px 26px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Switch to WeLink</a></div>
+</div>
+</section>
+<section style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center">Getting started is easy</h2>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<li style="border:1px solid #DCE2EF;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px">
+<span style="width:40px;height:40px;border-radius:999px;background:#5C88DA;color:#FFFFFF;font-weight:800;display:flex;align-items:center;justify-content:center">{{s.n}}</span>
+<h3 style="margin:0;font-size:18px">{{s.t}}</h3>
+<span style="font-size:15px;color:#4A5468;line-height:1.5">{{s.d}}</span>
+</li>
+</sc-for>
+</ol>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:32px;background:#FFF1EA;border-radius:20px;padding:28px">
+<div class="ph" style="flex:0 1 260px;height:180px">Install Image.avif</div>
+<p style="margin:0;flex:1 1 360px;font-size:19px;line-height:1.55">We dropped cable for WeLink and couldn't be happier.</p>
+</div>
+</div>
+</section>
+<section style="background:#2F384C;color:#FFFFFF;padding:88px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 460px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-size:40px;font-weight:800">Loyalty is a two-way street.</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#DDE4F5">Our loyalty program lowers what you pay over time, with no surprise rate hikes. Save up to $720 per year.</p>
+<div><a href="https://signup.welink.com/" style="display:inline-block;padding:15px 26px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Get WeLink</a></div>
+</div>
+<div class="ph" style="flex:1 1 360px;height:280px;background:#3A4560;color:#DDE4F5;border-color:#5C88DA">Loyalty-img.webp</div>
+</div>
+</section>
+<dc-import name="Faq" hint-size="100%,1100px"></dc-import>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4800}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+perks: [
+{ t: 'Lightning-fast speed', d: 'Fast, symmetrical upload and download.' },
+{ t: 'Unlimited data', d: 'No caps, ever.' },
+{ t: 'Whole-Home Wi-Fi', d: 'Mesh Wi-Fi for every room.' },
+{ t: 'Expert installation', d: 'Professional setup by our team.' },
+{ t: 'No hidden fees', d: 'Flat-rate pricing.' },
+{ t: 'Price promise guarantee', d: 'Your price is protected.' }
+],
+steps: [
+{ n: '1', t: 'Check availability', d: 'See if WeLink is at your address.' },
+{ n: '2', t: 'Pick a plan', d: 'Choose your speed.' },
+{ n: '3', t: 'Schedule an installation', d: 'Usually within days, with no digging.' },
+{ n: '4', t: 'Enjoy', d: 'Fast internet for the whole home.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeLink home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#E9EEF9;border:1px dashed #9FAEE5;color:#2F384C;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;border-radius:16px;padding:12px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section style="background:#2F384C;color:#FFFFFF;padding:96px 0 104px">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:20px">
+<h1 style="margin:0;font-size:60px;line-height:1.05;font-weight:800;letter-spacing:-1.5px">Fiber-fast internet. Wallet-friendly prices.</h1>
+<p style="margin:0;font-size:20px;color:#DDE4F5">Get lightning-fast speeds today!</p>
+<div><a href="https://signup.welink.com/" style="display:inline-block;padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Check Availability</a></div>
+</div>
+<div class="ph" style="flex:1 1 420px;height:380px;background:#3A4560;color:#DDE4F5;border-color:#5C88DA">Hero background photo (bg image.avif)</div>
+</div>
+</section>
+<section style="padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<h2 style="margin:0;font-size:40px;line-height:1.15;font-weight:800;text-align:center">Simple plans to fit your high-speed lifestyle.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+<div style="border:1px solid #DCE2EF;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF">
+<div style="font-size:14px;font-weight:700;letter-spacing:2px;color:#3A63B8">{{p.tier}}</div>
+<div style="font-size:30px;font-weight:800">{{p.speed}}</div>
+<div style="font-size:15px;color:#4A5468">{{p.sub}}</div>
+<div style="font-size:18px;font-weight:600;margin-top:8px">{{p.price}}</div>
+<a href="https://signup.welink.com/" style="margin-top:12px;text-align:center;padding:14px 20px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">Check Availability</a>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="background:#F4F6FB;padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div class="ph" style="flex:1 1 400px;height:300px">Fast Upload graphic (Fast Upload.png)</div>
+<div style="flex:1 1 400px;display:flex;flex-direction:column;gap:20px">
+<h3 style="margin:0;font-size:34px;font-weight:800;line-height:1.15">Fast uploads, meet smooth downloads</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5468">Upload as fast as you download, for video calls, gaming and sharing big files.</p>
+<div><a href="https://signup.welink.com/" style="display:inline-block;padding:14px 26px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Check Availability</a></div>
+</div>
+</div>
+</section>
+<section style="padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center;line-height:1.15">Real people say real nice things about WeLink</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="6">
+<div style="border:1px solid #DCE2EF;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
+<div class="ph" style="height:170px">Video thumbnail</div>
+<p style="margin:0;font-size:16px;line-height:1.55">{{r.text}}</p>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+<strong style="font-size:15px">{{r.who}}</strong>
+<a href="#" style="font-size:14px;font-weight:600">Hear their story</a>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="background:#FFF1EA;padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:17px;color:#4A5468">Our customers love us, and we love them right back. Get $100 for every friend you refer. <a href="https://welink.aklamio.com/">Learn more</a></p>
+<h2 style="margin:0;font-size:44px;font-weight:800;line-height:1.1">Refer Friends. Earn $100.</h2>
+<div><a href="https://welink.aklamio.com/" style="display:inline-block;padding:14px 26px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">Start Referring</a></div>
+</div>
+<div class="ph" style="flex:1 1 360px;height:280px">Referral illustration (You refer.png)</div>
+</div>
+</section>
+<section style="padding:96px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<h2 style="margin:0;font-size:40px;font-weight:800;text-align:center;line-height:1.15">What makes WeLink wireless fiber internet different?</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+<div style="background:#F4F6FB;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px"><strong style="font-size:20px">Better Experience</strong><span style="font-size:15px;line-height:1.55;color:#4A5468">A premium router and unlimited data, with no caps.</span></div>
+<div style="background:#F4F6FB;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px"><strong style="font-size:20px">Faster Speeds</strong><span style="font-size:15px;line-height:1.55;color:#4A5468">Speeds up to 8x faster than most providers, with matching upload and download.</span></div>
+<div style="background:#F4F6FB;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px"><strong style="font-size:20px">Seamless Installation</strong><span style="font-size:15px;line-height:1.55;color:#4A5468">Expert installation of all your equipment.</span></div>
+</div>
+<div style="overflow-x:auto;border:1px solid #DCE2EF;border-radius:20px">
+<table style="width:100%;min-width:720px;border-collapse:collapse;font-size:15px">
+<thead><tr style="background:#2F384C;color:#FFFFFF"><th style="text-align:left;padding:16px 20px">Feature</th><th style="padding:16px">WeLink</th><th style="padding:16px">AT&amp;T</th><th style="padding:16px">Cox</th><th style="padding:16px">Spectrum</th><th style="padding:16px">CenturyLink</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="6">
+<tr style="border-top:1px solid #DCE2EF"><td style="padding:14px 20px;font-weight:600">{{row}}</td><td style="text-align:center;padding:14px;color:#2F7D4F;font-weight:800">✓</td><td style="text-align:center;padding:14px;color:#6B7486">[confirm]</td><td style="text-align:center;padding:14px;color:#6B7486">[confirm]</td><td style="text-align:center;padding:14px;color:#6B7486">[confirm]</td><td style="text-align:center;padding:14px;color:#6B7486">[confirm]</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="text-align:center"><a href="https://signup.welink.com/" style="display:inline-block;padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Switch to WeLink</a></div>
+</div>
+</section>
+<section style="background:#2F384C;color:#FFFFFF;padding:80px 0">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+<div style="flex:1 1 480px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:38px;font-weight:800">Shopping internet for your business?</h2>
+<p style="margin:0;font-size:17px;color:#DDE4F5;line-height:1.6">Refer a friend and get $50 cash. Your friend gets $50 too.</p>
+</div>
+<a href="Business.dc.html" style="padding:16px 28px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Get started</a>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+plans: [
+{ tier: 'FAST', speed: 'Up to 500 Mbps', sub: 'Reliable internet for the whole home.', price: 'From $70/mo' },
+{ tier: 'FASTER', speed: 'Up to 1 Gig', sub: 'For next-gen gaming & family streaming.', price: 'From $80/mo' },
+{ tier: 'FASTEST', speed: 'Up to 2 Gig', sub: 'High-performance for professionals.', price: 'From $85/mo' }
+],
+reviews: [
+{ who: 'Kadin C.', text: 'Switched after problems with a previous provider. Fast, reliable service since.' },
+{ who: 'Cory G.', text: 'Our family dropped Cox and CenturyLink and saves about $200 a month.' },
+{ who: 'Crystal C.', text: 'Consistent speeds and prices, after a provider that kept going down.' },
+{ who: 'Stefan J.', text: 'As a photographer I needed faster uploads. Over 1 Gbps up and down, and a free first month.' },
+{ who: 'Julius D.', text: 'Over two years of reliable service in a neighborhood without fiber.' },
+{ who: 'Joshua F.', text: 'Happy with the free month and the most affordable plan.' }
+],
+rows: ['Symmetrical upload', 'Unlimited data', 'Free premium router', 'No modem fees', 'No installation fees', 'No activation fees']
+};
+}
+}
+</script>
+</body>
+</html>

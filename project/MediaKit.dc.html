@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WeLink media kit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3A63B8}a:hover{color:#2F384C}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+</style>
+</helmet>
+<div style="font-family:Inter,Arial,sans-serif;color:#2F384C;background:#FFFFFF;width:100%">
+<dc-import name="Header" hint-size="100%,130px"></dc-import>
+<main>
+<section id="wmk-top" style="padding:88px 0;background:linear-gradient(120deg,#5C88DA,#9FAEE5 40%,#FFBE9F 70%,#FF8D6D)">
+<div class="wrap" style="display:flex;flex-direction:column;gap:20px">
+<nav aria-label="Media kit" style="display:flex;flex-wrap:wrap;gap:18px;font-weight:600"><a href="#wmk-logos" style="color:#2F384C">Logos</a><a href="#wmk-color" style="color:#2F384C">Color</a><a href="#wmk-type" style="color:#2F384C">Typography</a></nav>
+<h1 style="margin:0;font-size:64px;font-weight:800;letter-spacing:-1.5px">WeLink Media Kit</h1>
+<h2 style="margin:0;font-size:28px;font-weight:700;max-width:640px">Made to feel friendly, optimistic, and confident.</h2>
+<p style="margin:0;font-size:17px;max-width:640px;line-height:1.6">A pixel-inspired W, a bold wordmark and a blue-to-coral gradient make the brand feel approachable.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="https://cdn.prod.website-files.com/68767b50c9782c37ad9c3b2c/6a74f5d143b6905ac9ab79e0_WeLink-Brand-Guidelines.pdf" style="padding:14px 24px;background:#2F384C;color:#FFFFFF;border-radius:999px;font-weight:700;text-decoration:none">Download guide ↓</a>
+<a href="#wmk-logos" style="padding:13px 24px;border:1px solid #2F384C;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Explore the brand</a>
+</div>
+</div>
+</section>
+<section id="wmk-logos" style="padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:40px;font-weight:800">One identity. Built to flex.</h2>
+<p style="margin:0;font-size:17px;color:#4A5468;max-width:720px;line-height:1.6">Four versions: primary, reverse, brand symbol and standalone mark. Pick the one with the strongest contrast for the setting.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<div style="height:160px;border:1px solid #DCE2EF;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px">Primary</div>
+<div style="height:160px;background:#2F384C;color:#FFFFFF;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px">Reverse</div>
+<div style="height:160px;border:1px solid #DCE2EF;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px">Brand symbol</div>
+<div style="height:160px;border:1px solid #DCE2EF;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px">Standalone mark</div>
+</div>
+<h3 style="margin:8px 0 0;font-size:24px;font-weight:800">Give it room to breathe.</h3>
+<p style="margin:0;font-size:16px;color:#4A5468">Keep clear space around the logo equal to the width and height of the W symbol.</p>
+</div>
+</section>
+<section id="wmk-color" style="background:#F4F6FB;padding:88px 0">
+<div class="wrap" style="display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:40px;font-weight:800">The signature spectrum.</h2>
+<p style="margin:0;font-size:17px;color:#4A5468">The gradient is core to the brand. Use only approved palette colors.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="5">
+<div style="background:#FFFFFF;border-radius:16px;overflow:hidden">
+<div style="height:110px;background:{{c.hex}}"></div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:4px;font-size:14px"><strong>{{c.n}}</strong><span>{{c.hex}}</span><span style="color:#4A5468">RGB {{c.rgb}}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section id="wmk-type" style="padding:88px 0">
+<div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:40px;font-weight:800">Clear words. Human voice.</h2>
+<p style="margin:0;font-size:17px;color:#4A5468;line-height:1.6">Banana Grotesk is the primary typeface. Arial Regular and Arial Bold are the fallback.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-size:32px;font-weight:800">Keep the brand recognizable.</h2>
+<h3 style="margin:0;font-size:18px">✓ Do</h3>
+<p style="margin:0;font-size:15px;color:#4A5468">Scale logos proportionally, keep clear space and make sure the background has strong contrast.</p>
+<h3 style="margin:0;font-size:18px">× Don’t</h3>
+<p style="margin:0;font-size:15px;color:#4A5468">Alter, recolor or add to the logo, or introduce unapproved gradients.</p>
+</div>
+</div>
+</section>
+<section style="background:#2F384C;color:#FFFFFF;padding:80px 0">
+<div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<span style="font-size:13px;letter-spacing:2px;color:#FFBE9F;font-weight:700">THE COMPLETE SOURCE</span>
+<h2 style="margin:0;font-size:40px;font-weight:800">Ready to use the WeLink brand?</h2>
+<p style="margin:0;font-size:16px;color:#DDE4F5">The full 27-page guide is available to download.</p>
+<a href="https://cdn.prod.website-files.com/68767b50c9782c37ad9c3b2c/6a74f5d143b6905ac9ab79e0_WeLink-Brand-Guidelines.pdf" style="padding:15px 26px;background:#FF8D6D;color:#2F384C;border-radius:999px;font-weight:700;text-decoration:none">Download brand guidelines ↓</a>
+<a href="#wmk-top" style="color:#DDE4F5;font-size:14px">Back to top ↑</a>
+</div>
+</section>
+</main>
+<dc-import name="Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+colors: [
+{ n: 'Blue', hex: '#5C88DA', rgb: '92, 136, 218' },
+{ n: 'Periwinkle', hex: '#9FAEE5', rgb: '159, 174, 229' },
+{ n: 'Soft peach', hex: '#FFBE9F', rgb: '255, 190, 159' },
+{ n: 'Coral', hex: '#FF8D6D', rgb: '255, 141, 109' },
+{ n: 'Midnight', hex: '#2F384C', rgb: '47, 56, 76' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
