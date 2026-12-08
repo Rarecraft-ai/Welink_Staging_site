@@ -30,6 +30,8 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
 
 - **Refresh the copy from the live site:** `node build/snapshot.mjs`, then `node build/build.mjs`.
   This overwrites `src/pages/` and `src/assets/css/`, so do it before editing pages, not after.
+- **Brand draft 1 is applied at build time** (see [docs/brand-draft-1-on-site.md](docs/brand-draft-1-on-site.md)).
+  `BRAND=off node build/build.mjs` builds the plain live copy for a before/after.
 - **Brand changes:** put them in [`src/assets/brand.css`](src/assets/brand.css). It loads after
   WeLink's own CSS on every page. The file lists the current fonts and colors. Logos live in
   `src/assets/brand/`; swap the files to swap the logo everywhere.
