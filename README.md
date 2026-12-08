@@ -34,7 +34,9 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
   WeLink's own CSS on every page. The file lists the current fonts and colors. Logos live in
   `src/assets/brand/`; swap the files to swap the logo everywhere.
 - **Copy or layout changes on one page:** edit that file in `src/pages/`.
-- **Preview locally:** `node build/build.mjs`, then serve `site/` with clean URLs (`npx serve site`).
+- **Preview locally:** `node build/dev.mjs`, then open http://localhost:3000. It rebuilds and
+  reloads the page every time a file in `src/`, `build/` or `agentic/schema/` changes. Deploy to
+  Netlify only when you want to share.
 - **Change a price or fact in the schema:** edit [`agentic/facts.json`](agentic/facts.json), run
   `python agentic/build_schema.py`, commit both.
 
