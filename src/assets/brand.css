@@ -1,0 +1,19 @@
+/*
+  BRAND OVERRIDES. Loaded after WeLink's own Webflow CSS on every page.
+  The review site starts as an exact copy of welink.com; put the new brand here and nothing else
+  changes. Delete a rule to go back to the current look.
+
+  Current brand, as found in the live CSS:
+    Font      MNKY Banana Grotesk (300, 400, 700), fallback Arial
+    Coral     #FA8D71   buttons, accents      (also #FF8D6D)
+    Peach     #FFE3DA   soft backgrounds
+    Blue      #5D89DA   links, accents        (also #2F6DCD, #CBDAF3)
+    Purple    #544994   headings, footer      (also #DDD9F4, #AE8BA4)
+    Slate     #5D6C7B   body text
+    Greys     #FAFAFA #E2E2E2 #C8C8C8
+    Logos     /assets/brand/logo.svg (dark), /assets/brand/logo-white.svg (footer)
+
+  Example of a brand change:
+    body { font-family: "Your Font", Arial, sans-serif; }
+    .button, .btn { background-color: #123456; }
+*/

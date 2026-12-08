@@ -1,11 +1,10 @@
 # WeLink review site: a plain Node script (no framework, no dependencies)
-# renders staging/*.dc.html into static pages in site/.
+# renders the welink.com snapshot in src/ into static pages in site/.
 [build]
   command = "node build/build.mjs"
   publish = "site"
 
-# Review copy of a real company's site: keep it out of search engines
-# (same header the previous Vercel config set).
+# Review copy of welink.com: keep it out of search engines.
 [[headers]]
   for = "/*"
   [headers.values]
