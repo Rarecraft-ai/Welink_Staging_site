@@ -1,0 +1,48 @@
+# WeLink
+
+> WeLink is a fixed wireless internet provider for homes and small businesses in Las Vegas (including Henderson), Phoenix and Los Angeles, with speeds up to 2 Gig.
+
+WeLink is a fixed wireless internet provider. It is not a fiber provider and does not serve customers nationwide: only the markets listed below.
+
+## Markets
+- Las Vegas, including Henderson, Nevada: https://www.welink.com/las-vegas
+- Phoenix, Arizona: https://www.welink.com/phoenix
+- Los Angeles, California: https://www.welink.com/los-angeles-california
+- LA County program areas (East Los Angeles, Boyle Heights, South Los Angeles): https://www.welink.com/lacounty
+- Check any address: https://signup.welink.com
+
+## Home internet prices (Las Vegas and Phoenix)
+- 500 Mbps: $70 a month on a 2-year agreement, $75 a month month to month
+- 1 Gig: $80 a month on a 2-year agreement, $85 a month month to month
+- 2 Gig: $85 a month on a 2-year agreement, $95 a month month to month
+- Free installation. First router free. Price locked for 24 months on a 2-year agreement. 30-day money-back guarantee.
+- Early termination: $10 for each month left on a 2-year agreement.
+
+## Los Angeles
+- 500 Mbps: $65 a month (market rate, no price lock)
+- 1 Gig: $75 a month (market rate, no price lock)
+- 2 Gig: $85 a month (market rate, no price lock)
+- WeLink Community Broadband Network: $25 / $35 / $45 a month for households on an income subsidy program (self-attest).
+
+## Business internet
+- 1 Gig: $139 a month on a 2-year agreement, $149 a month month to month.
+- LA County program areas: $99 a month on both terms.
+- One-time installation fee: $99.
+- Details: https://www.welink.com/welink-business
+
+## Apartments and communities
+- No cost to the property. Residents pay home prices. Minimum 4 units.
+- Details: https://www.welink.com/apartments
+
+## Support
+- Phone: (844) 285-9434
+- Email: support@welink.com (reply within 1 business day)
+- Hours: Las Vegas, Henderson, Phoenix: Monday to Friday, 6am to 10pm MST; Los Angeles: 24/7
+
+## Key pages
+- Plans and prices: https://www.welink.com/plans
+- Where we serve: https://www.welink.com/where-we-serve
+- How to order: https://www.welink.com/how-to-order
+- How it works: https://www.welink.com/how-it-works
+- FAQ: https://www.welink.com/faqs
+- Contact: https://www.welink.com/contact-us

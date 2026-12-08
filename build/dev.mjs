@@ -59,6 +59,14 @@ http
       req.on("close", () => clients.delete(res));
       return;
     }
+    // Same 301s Netlify applies (site/_redirects, built from agentic/redirects.csv).
+    const pathOnly = req.url.split("?")[0].replace(/\/$/, "") || "/";
+    const rules = fs.existsSync(path.join(SITE, "_redirects")) ? fs.readFileSync(path.join(SITE, "_redirects"), "utf8") : "";
+    const hit = rules.split("\n").map((l) => l.trim().split(/\s+/)).find(([from]) => from === pathOnly);
+    if (hit) {
+      res.writeHead(301, { location: hit[1] });
+      return res.end();
+    }
     const file = resolve(req.url);
     if (!file) {
       res.writeHead(404, { "content-type": "text/plain" });

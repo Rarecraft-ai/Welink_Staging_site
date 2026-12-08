@@ -123,14 +123,23 @@ def write(name, graph):
 
 # Site-wide: Organization + WebSite
 c = F["contact"]
-contact_point = {
-    "@type": "ContactPoint",
-    "contactType": "customer support",
-    "telephone": c["telephone"],
-    "email": c["email"],
-    "availableLanguage": c["languages"],
-    "areaServed": "US",
-}
+contact_point = [
+    {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "telephone": c["telephone"],
+        "email": c["email"],
+        "availableLanguage": c["languages"],
+        "areaServed": [city(*p) for m in F["markets"].values() for p in m["places"] if p[0] in h["markets"]],
+        "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": h["days"],
+            "opens": h["opens"],
+            "closes": h["closes"],
+        },
+    }
+    for h in c["support_hours"]
+]
 write("sitewide", [
     {
         "@type": "Organization",
@@ -237,6 +246,94 @@ write("contact-us", [
     {"@type": "ContactPage", "url": url("/contact-us"), "about": ORG, "mainEntity": ORG},
     crumbs(("Contact us", "/contact-us")),
 ])
+
+# Articles the plan refreshes: Article schema, headline and date read from the snapshot page
+import re
+from datetime import datetime
+
+PAGES = HERE.parent / "src" / "pages"
+for slug in F.get("articles_to_refresh", []):
+    page = PAGES / "articles" / f"{slug}.html"
+    if not page.exists():
+        print("skipped article (no page):", slug)
+        continue
+    html = page.read_text(encoding="utf-8")
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    headline = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else slug.replace("-", " ")
+    d = re.search(r">([A-Z][a-z]+ \d{1,2}, 20\d\d)<", html)
+    published = datetime.strptime(d.group(1), "%B %d, %Y").date().isoformat() if d else None
+    path = f"/articles/{slug}"
+    art = {
+        "@type": "Article",
+        "@id": f"{url(path)}#article",
+        "headline": headline,
+        "url": url(path),
+        "mainEntityOfPage": url(path),
+        "author": ORG,
+        "publisher": ORG,
+        "inLanguage": "en-US",
+    }
+    if published:
+        art["datePublished"] = published
+    updated = F.get("articles_updated", {}).get(slug)
+    art["dateModified"] = updated or published
+    write(slug, [art, crumbs(("Blog", "/blog"), (headline, path))])
+
+# llms.txt: plain-text summary for AI tools, built from the same facts
+mk = F["markets"]
+hp = F["home_plans"]
+t = F["home_terms"]
+b = F["business"]
+lp = F["la_program"]
+a = F["apartments"]
+hours = "; ".join(f"{', '.join(h['markets'])}: {h['note']}" for h in c["support_hours"])
+llms = f"""# {F['name']}
+
+> {F['description']}
+
+{F['name']} is a {F['category'].lower()}. It is not a fiber provider and does not serve customers nationwide: only the markets listed below.
+
+## Markets
+- Las Vegas, including Henderson, Nevada: {url(mk['las-vegas']['path'])}
+- Phoenix, Arizona: {url(mk['phoenix']['path'])}
+- Los Angeles, California: {url(mk['los-angeles']['path'])}
+- LA County program areas ({', '.join(lp['areas'])}): {url(lp['path'])}
+- Check any address: {F['signup_url']}
+
+## Home internet prices (Las Vegas and Phoenix)
+""" + "\n".join(f"- {p['speed']}: ${p['two_year']} a month on a 2-year agreement, ${p['month_to_month']} a month month to month" for p in hp) + f"""
+- {t['installation']}. {t['router']}. Price locked for {t['price_lock_months']} months on a 2-year agreement. {t['money_back_days']}-day money-back guarantee.
+- Early termination: {t['early_termination']}.
+
+## Los Angeles
+""" + "\n".join(f"- {p['speed']}: ${p['price']} a month (market rate, no price lock)" for p in F["la_market_rate"]) + f"""
+- {lp['name']}: ${' / $'.join(str(x) for x in lp['prices'])} a month for {lp['eligibility'].lower()}.
+
+## Business internet
+- {b['speed']}: ${b['two_year']} a month on a 2-year agreement, ${b['month_to_month']} a month month to month.
+- LA County program areas: ${b['la_program_two_year']} a month on both terms.
+- One-time installation fee: ${b['installation_fee']}.
+- Details: {url(b['path'])}
+
+## Apartments and communities
+- No cost to the property. Residents pay {a['residents_pay'].lower()}. Minimum {a['min_units']} units.
+- Details: {url(a['path'])}
+
+## Support
+- Phone: {c['telephone'].replace('+1-', '(', 1).replace('-', ') ', 1)}
+- Email: {c['email']} (reply {c['email_reply'].lower()})
+- Hours: {hours}
+
+## Key pages
+- Plans and prices: {url('/plans')}
+- Where we serve: {url('/where-we-serve')}
+- How to order: {url('/how-to-order')}
+- How it works: {url('/how-it-works')}
+- FAQ: {url('/faqs')}
+- Contact: {url('/contact-us')}
+"""
+(HERE / "llms.txt").write_text(llms, encoding="utf-8")
+print("wrote llms.txt")
 
 # FAQ (only when the approved FAQ copy has been exported)
 faq_file = HERE / "faqs.json"

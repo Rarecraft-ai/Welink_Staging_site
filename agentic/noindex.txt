@@ -1,0 +1,25 @@
+# Pages that stay live but come out of search and the sitemap.
+# In Webflow: Page settings > SEO > turn off "Index this page" (it also drops the page from the
+# auto-generated sitemap). Source: plan v3 (Webflow settings > Sitemap) and plan v1 section 4.
+# Lines starting with [CONFIRM] need WeLink legal (or the named owner) before publish.
+
+/search
+# Old versioned home agreements: customers may have signed them, so they stay live.
+/home-broadband-and-installation-agreement-fiber-home
+/home-broadband-and-installation-agreement-t2sah
+/home-broadband-service-agreement-2-700-0-0-0-24-1-603
+/home-broadband-service-agreement-2gbps-0-0-1-60-1-922
+/home-broadband-service-agreement-700-0-0-0-24-1-603
+/home-broadband-service-agreement-700-00-1-60-1-522
+/home-broadband-service-agreement-700-1-6-50-1-2-322
+/home-broadband-service-agreement-terms-and-conditions-700-1-6-50-1-322
+/home-broadband-service-agreement-terms-and-conditions-700-1-6-70-1-1-322
+/home-broadband-service-agreement-terms-and-conditions-7003524
+/home-broadband-service-agreement-terms-and-conditions-700451
+# Out of market or ended programs
+/service-agreement-terms-conditions-limited-time-dc-offer
+/affordable-connectivity-program-terms-and-conditions
+# [CONFIRM] Looks like a draft of /service-agreement (Jason, Henry)
+/service-agreement-123
+# [CONFIRM] Ask Akshay whether ads still use it, then noindex
+/campaign-landing

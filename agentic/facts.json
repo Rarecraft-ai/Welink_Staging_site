@@ -1,15 +1,14 @@
 {
-  "_about": "Single source for every fact the structured data states. Values come from the 4 Dec plan (which quotes the signed WeLink Fact Sheet). Anything listed in _confirm must be checked against the live Fact Sheet before publish. Run build_schema.py after editing.",
+  "_about": "Single source for every fact the structured data and llms.txt state. Values come from the 7 Dec plan (Version 3), which quotes the live WeLink Fact Sheet read 7 Dec. Anything listed in _confirm must be checked against the live Fact Sheet before publish. Run build_schema.py after editing.",
   "_confirm": [
     "description: one-line description awaits Dennis's approval",
     "home_plans: tier speeds mapped from the live homepage (500 Mbps / 1 Gig / 2 Gig); confirm against the Fact Sheet",
     "la_market_rate: speeds per price and contract term not stated in the plan",
     "la_program: speeds per price not stated in the plan",
-    "business.la_program_month_to_month: open decision ($99 on both terms, or $109 month to month)",
-    "contact.hours: waits on Kelly",
     "contact.languages: Spanish for LA waits on Kelly",
     "apartments.setup_days: about 7 business days, waits on David and Eric",
-    "logo: SVG today; a PNG of at least 112x112 is safer for Google"
+    "logo: SVG today; a PNG of at least 112x112 is safer for Google",
+    "contact.hours: the Fact Sheet gives Las Vegas and Phoenix hours in MST; Las Vegas is on Pacific time, so confirm the wording with Kelly"
   ],
   "site": "https://www.welink.com",
   "name": "WeLink",
@@ -24,19 +23,103 @@
   "contact": {
     "telephone": "+1-844-285-9434",
     "email": "support@welink.com",
-    "languages": ["English"],
-    "hours": null
+    "languages": [
+      "English"
+    ],
+    "support_hours": [
+      {
+        "markets": [
+          "Las Vegas",
+          "Henderson",
+          "Phoenix"
+        ],
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "06:00",
+        "closes": "22:00",
+        "note": "Monday to Friday, 6am to 10pm MST"
+      },
+      {
+        "markets": [
+          "Los Angeles"
+        ],
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59",
+        "note": "24/7"
+      }
+    ],
+    "email_reply": "Within 1 business day"
   },
   "signup_url": "https://signup.welink.com",
   "markets": {
-    "las-vegas": {"label": "Las Vegas and Henderson", "path": "/las-vegas", "places": [["Las Vegas", "Nevada"], ["Henderson", "Nevada"]], "plans": "home"},
-    "phoenix": {"label": "Phoenix", "path": "/phoenix", "places": [["Phoenix", "Arizona"]], "plans": "home"},
-    "los-angeles": {"label": "Los Angeles", "path": "/los-angeles-california", "places": [["Los Angeles", "California"]], "plans": "la_market_rate"}
+    "las-vegas": {
+      "label": "Las Vegas and Henderson",
+      "path": "/las-vegas",
+      "places": [
+        [
+          "Las Vegas",
+          "Nevada"
+        ],
+        [
+          "Henderson",
+          "Nevada"
+        ]
+      ],
+      "plans": "home"
+    },
+    "phoenix": {
+      "label": "Phoenix",
+      "path": "/phoenix",
+      "places": [
+        [
+          "Phoenix",
+          "Arizona"
+        ]
+      ],
+      "plans": "home"
+    },
+    "los-angeles": {
+      "label": "Los Angeles",
+      "path": "/los-angeles-california",
+      "places": [
+        [
+          "Los Angeles",
+          "California"
+        ]
+      ],
+      "plans": "la_market_rate"
+    }
   },
   "home_plans": [
-    {"speed": "500 Mbps", "two_year": 70, "month_to_month": 75},
-    {"speed": "1 Gig", "two_year": 80, "month_to_month": 85},
-    {"speed": "2 Gig", "two_year": 85, "month_to_month": 95}
+    {
+      "speed": "500 Mbps",
+      "two_year": 70,
+      "month_to_month": 75
+    },
+    {
+      "speed": "1 Gig",
+      "two_year": 80,
+      "month_to_month": 85
+    },
+    {
+      "speed": "2 Gig",
+      "two_year": 85,
+      "month_to_month": 95
+    }
   ],
   "home_terms": {
     "installation": "Free installation",
@@ -46,16 +129,33 @@
     "early_termination": "$10 for each month left on a 2-year agreement"
   },
   "la_market_rate": [
-    {"speed": "500 Mbps", "price": 65},
-    {"speed": "1 Gig", "price": 75},
-    {"speed": "2 Gig", "price": 85}
+    {
+      "speed": "500 Mbps",
+      "price": 65
+    },
+    {
+      "speed": "1 Gig",
+      "price": 75
+    },
+    {
+      "speed": "2 Gig",
+      "price": 85
+    }
   ],
   "la_program": {
     "name": "WeLink Community Broadband Network",
     "path": "/lacounty",
-    "areas": ["East Los Angeles", "Boyle Heights", "South Los Angeles"],
+    "areas": [
+      "East Los Angeles",
+      "Boyle Heights",
+      "South Los Angeles"
+    ],
     "eligibility": "Households on an income subsidy program (self-attest)",
-    "prices": [25, 35, 45]
+    "prices": [
+      25,
+      35,
+      45
+    ]
   },
   "business": {
     "path": "/welink-business",
@@ -63,7 +163,7 @@
     "two_year": 139,
     "month_to_month": 149,
     "la_program_two_year": 99,
-    "la_program_month_to_month": 109,
+    "la_program_month_to_month": 99,
     "installation_fee": 99
   },
   "apartments": {
@@ -72,5 +172,15 @@
     "residents_pay": "Home prices",
     "min_units": 4,
     "setup_days": 7
-  }
+  },
+  "articles_to_refresh": [
+    "inside-welink-wireless-broadband-a-beginners-guide-to-understanding-your-home-internet-service",
+    "its-time-to-expand-internet-access-with-fixed-wireless-broadband-at-gigabit-speeds",
+    "welink-in-home-delivery-and-setup",
+    "wireless-network-receiver-installation",
+    "what-is-mesh-wifi-and-how-does-it-work",
+    "internet-data-caps-is-your-isp-charging-you-for-going-over-on-your-monthly-limit"
+  ],
+  "_articles_note": "Article schema for the 6 articles the plan refreshes in January. Headline and date are read from the page; set 'updated' per article (YYYY-MM-DD) when it is refreshed.",
+  "articles_updated": {}
 }

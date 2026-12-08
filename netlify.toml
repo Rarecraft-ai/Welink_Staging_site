@@ -1,5 +1,5 @@
 [build]
-  command = "node build/build.mjs"
+  command = "node build/build.mjs && node build/check.mjs"
   publish = "site"
 
 # Review copy of welink.com: keep it out of search engines.

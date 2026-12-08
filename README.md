@@ -43,8 +43,16 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
 What the snapshot removes: analytics and ad tags, the Amazon Connect chat, reCAPTCHA, the
 accessibility overlay and Google Places autocomplete (so the hero address box is empty). The build
 switches every form off, so nothing is sent to WeLink's systems. Images and fonts load from
-WeLink's Webflow CDN. Each page gets `noindex`, a canonical to welink.com, and its JSON-LD from
-`agentic/schema/` where one exists (matched by the last part of the URL).
+WeLink's Webflow CDN. Each page gets `noindex`, a canonical to welink.com, Open Graph tags where
+the page has none, and its JSON-LD from `agentic/schema/` where one exists (matched by the last part
+of the URL). The build also applies the plan's technical fixes: redirects from
+`agentic/redirects.csv` (those pages are not built), the cookie banner link to `/privacy`,
+`lang="es"` on Spanish text, plus `/llms.txt` and a target `/sitemap.xml` (everything except
+redirects and `agentic/noindex.txt`).
+
+- **Check the site:** `node build/check.mjs` after a build. Technical issues must be 0 (Netlify
+  won't deploy otherwise); content issues for the page drafts are listed in `site/check-report.md`.
+- **Publishing to Webflow:** follow [docs/webflow-publish-checklist.md](docs/webflow-publish-checklist.md).
 
 The first version of the review site was a Claude Design rebuild (`staging/`, built with
 `build/build-dc.mjs`). It didn't match the live look, so it's no longer used.
@@ -55,7 +63,7 @@ The first version of the review site was a Claude Design rebuild (`staging/`, bu
 | --- | --- |
 | `src/` | The review site's source: snapshot of the live pages, WeLink CSS, `brand.css`. |
 | `staging/` | Old Claude Design rebuild. Kept for reference, not built. |
-| `build/` | `snapshot.mjs` (copy live site), `build.mjs` (make `site/`). |
+| `build/` | `snapshot.mjs` (copy live site), `build.mjs` (make `site/`), `dev.mjs` (localhost), `check.mjs` (plan checks), `og/` (Open Graph card). |
 | `site/` | Build output. Not committed; Vercel builds it. |
 | `audit/` | Crawl data, page inventory, content audit, technical/SEO findings for the live site. |
 | `content/` | Approved copy per page (markdown), including new pages. |
