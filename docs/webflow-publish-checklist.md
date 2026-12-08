@@ -52,4 +52,5 @@ Run `node build/build.mjs && node build/check.mjs` first: technical issues must 
 - /campaign-landing noindex: Akshay. Streaming pages 301 to /plans: decided on the 7 Dec call (not in the redirect list yet).
 - /service-agreement-123 and the old agreements noindex: WeLink legal.
 - Support hours say "MST" for Las Vegas, which is on Pacific time: Kelly.
+- Fact Sheet rows still marked "to confirm" or TBD, kept out of schema and llms.txt until answered: taxes included on home prices (Dennis), LA business eligibility map (David Criswell), apartment setup time (David Criswell or Eric Winn), online payment per market, referral amounts. The full list is `_confirm` in [agentic/facts.json](../agentic/facts.json).
 - Logo: SVG today; a PNG of at least 112x112 is safer for Google.

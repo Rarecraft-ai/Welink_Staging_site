@@ -27,7 +27,7 @@ const BANNED = [
   [/tucson/i, "Tucson"],
   [/schuylkill/i, "Schuylkill Haven"],
   [/\bdallas\b/i, "Dallas"],
-  [/select areas in arizona/i, "'select areas in Arizona'"],
+  [/north texas|frisco|mckinney/i, "North Texas, Frisco or McKinney"],  [/select areas in arizona/i, "'select areas in Arizona'"],
   [/833\)?[ .-]?512[ .-]?0794/, "phone (833) 512-0794"],
   [/hello@welink\.com/i, "hello@welink.com"],
 ];

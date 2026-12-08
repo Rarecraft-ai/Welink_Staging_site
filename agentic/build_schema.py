@@ -49,32 +49,41 @@ def offer(name, price, description):
     }
 
 
+def plan_label(p):
+    return f"{p['name']} ({p['speed']})"
+
+
 def home_offers(prefix=""):
     t = F["home_terms"]
-    extras = f"{t['installation']}. {t['router']}. {t['money_back_days']}-day money-back guarantee."
+    extras = (f"{t['upload']}. {t['data']}. {t['installation']}. {t['router']}. "
+              f"{t['money_back_days']}-day money-back guarantee for new customers.")
     out = []
     for p in F["home_plans"]:
-        out.append(offer(f"{prefix}{p['speed']} home internet, 2-year agreement", p["two_year"],
-                         f"Price locked for {t['price_lock_months']} months. {extras} Early termination: {t['early_termination']}."))
-        out.append(offer(f"{prefix}{p['speed']} home internet, month to month", p["month_to_month"],
+        out.append(offer(f"{prefix}{plan_label(p)} home internet, 2-year agreement", p["two_year"],
+                         f"{t['price_lock']}. {extras} Early termination: {t['early_termination']}."))
+        out.append(offer(f"{prefix}{plan_label(p)} home internet, month to month", p["month_to_month"],
                          f"No agreement. {extras}"))
     return out
 
 
 def la_market_offers():
-    return [offer(f"{p['speed']} home internet, Los Angeles", p["price"], "Los Angeles market rate. No price lock.")
+    t = F["home_terms"]
+    return [offer(f"{plan_label(p)} home internet, Los Angeles", p["price"],
+                  f"Los Angeles market rate. {t['upload']}. {t['data']}.")
             for p in F["la_market_rate"]]
 
 
 def la_program_offers():
     lp = F["la_program"]
-    return [offer(f"{lp['name']} plan at ${price} a month", price, f"For {lp['eligibility'].lower()}.")
-            for price in lp["prices"]]
+    return [offer(f"{lp['name']}: {plan_label(p)} at ${price} a month", price,
+                  f"For {lp['eligibility_short']} ({lp['discount']}). {lp['terms']}. {lp['included']}.")
+            for p, price in zip(F["la_market_rate"], lp["prices"])]
 
 
 def business_offers():
     b = F["business"]
-    inst = f"One-time installation fee ${b['installation_fee']}."
+    inst = (f"{b['upload']}. Taxes included. Includes {b['included']}. "
+            f"One-time installation fee ${b['installation_fee']}.")
     return [
         offer(f"{b['speed']} business internet, 2-year agreement", b["two_year"], inst),
         offer(f"{b['speed']} business internet, month to month", b["month_to_month"], inst),
@@ -129,7 +138,7 @@ contact_point = [
         "contactType": "customer support",
         "telephone": c["telephone"],
         "email": c["email"],
-        "availableLanguage": c["languages"],
+        "availableLanguage": h["languages"],
         "areaServed": [city(*p) for m in F["markets"].values() for p in m["places"] if p[0] in h["markets"]],
         "hoursAvailable": {
             "@type": "OpeningHoursSpecification",
@@ -195,7 +204,7 @@ write("apartments", [
     service(a["path"], "Internet for apartments and communities", "Fixed wireless internet for multi-unit properties",
             ALL_PLACES,
             [{"@type": "Offer", "name": "WeLink for your property", "price": a["cost_to_property"], "priceCurrency": "USD",
-              "description": f"No cost to the property. Residents pay {a['residents_pay'].lower()}. Minimum {a['min_units']} units."}],
+              "description": f"{a['program']}. Resident prices: {a['resident_prices']}. Resident installation: {a['resident_installation'].lower()}. Property agreement: {a['property_agreement']}. Minimum {a['min_units']} units."}],
             audience="Property owners and managers"),
     crumbs(("Apartments", a["path"])),
 ])
@@ -235,7 +244,7 @@ write("how-to-order", [
             {"@type": "HowToStep", "position": 2, "name": "Pick a plan", "url": url("/plans"),
              "text": "Choose a speed and a 2-year agreement or month to month."},
             {"@type": "HowToStep", "position": 3, "name": "Book installation online",
-             "text": "Pick an installation time online."},
+             "text": f"Book installation online in any market. {F['service']['install_timing']}. The visit takes {F['service']['install_visit'][0].lower()}{F['service']['install_visit'][1:]}."},
         ],
     },
     crumbs(("How to order", "/how-to-order")),
@@ -287,51 +296,67 @@ b = F["business"]
 lp = F["la_program"]
 a = F["apartments"]
 hours = "; ".join(f"{', '.join(h['markets'])}: {h['note']}" for h in c["support_hours"])
-llms = f"""# {F['name']}
-
-> {F['description']}
-
-{F['name']} is a {F['category'].lower()}. It is not a fiber provider and does not serve customers nationwide: only the markets listed below.
-
-## Markets
-- Las Vegas, including Henderson, Nevada: {url(mk['las-vegas']['path'])}
-- Phoenix, Arizona: {url(mk['phoenix']['path'])}
-- Los Angeles, California: {url(mk['los-angeles']['path'])}
-- LA County program areas ({', '.join(lp['areas'])}): {url(lp['path'])}
-- Check any address: {F['signup_url']}
-
-## Home internet prices (Las Vegas and Phoenix)
-""" + "\n".join(f"- {p['speed']}: ${p['two_year']} a month on a 2-year agreement, ${p['month_to_month']} a month month to month" for p in hp) + f"""
-- {t['installation']}. {t['router']}. Price locked for {t['price_lock_months']} months on a 2-year agreement. {t['money_back_days']}-day money-back guarantee.
-- Early termination: {t['early_termination']}.
-
-## Los Angeles
-""" + "\n".join(f"- {p['speed']}: ${p['price']} a month (market rate, no price lock)" for p in F["la_market_rate"]) + f"""
-- {lp['name']}: ${' / $'.join(str(x) for x in lp['prices'])} a month for {lp['eligibility'].lower()}.
-
-## Business internet
-- {b['speed']}: ${b['two_year']} a month on a 2-year agreement, ${b['month_to_month']} a month month to month.
-- LA County program areas: ${b['la_program_two_year']} a month on both terms.
-- One-time installation fee: ${b['installation_fee']}.
-- Details: {url(b['path'])}
-
-## Apartments and communities
-- No cost to the property. Residents pay {a['residents_pay'].lower()}. Minimum {a['min_units']} units.
-- Details: {url(a['path'])}
-
-## Support
-- Phone: {c['telephone'].replace('+1-', '(', 1).replace('-', ') ', 1)}
-- Email: {c['email']} (reply {c['email_reply'].lower()})
-- Hours: {hours}
-
-## Key pages
-- Plans and prices: {url('/plans')}
-- Where we serve: {url('/where-we-serve')}
-- How to order: {url('/how-to-order')}
-- How it works: {url('/how-it-works')}
-- FAQ: {url('/faqs')}
-- Contact: {url('/contact-us')}
-"""
+lf = lambda x: x[0].lower() + x[1:]
+svc = F["service"]
+ref = F["referral"]
+phone = c["telephone"].replace("+1-", "(", 1).replace("-", ") ", 1)
+L = []
+add = L.append
+add(f"# {F['name']}\n\n> {F['description']}\n")
+add(f"{F['name']} is a {F['category'].lower()}. It is not a fiber provider and does not serve customers nationwide: only the markets listed below.\n")
+add("## Markets")
+add(f"- Las Vegas, including Henderson, Nevada: {url(mk['las-vegas']['path'])}")
+add(f"- Phoenix, Arizona: {url(mk['phoenix']['path'])}")
+add(f"- Los Angeles, California (East LA and Boyle Heights; South LA): {url(mk['los-angeles']['path'])}")
+add(f"- No other markets. Service in Dallas, North Texas, Tucson and Schuylkill Haven has ended.")
+add(f"- Coverage: {svc['coverage']}. Check an address: {F['signup_url']}\n")
+add("## Home internet (Las Vegas and Phoenix, same prices in both)")
+for p in hp:
+    add(f"- {plan_label(p)}: ${p['two_year']} a month on a 2-year agreement, ${p['month_to_month']} a month month to month")
+add(f"- {t['upload']}. {t['data']}.")
+add(f"- {t['price_lock']}. Early termination: {t['early_termination']}.")
+add(f"- Current promotions for new customers: {t['installation'].lower()}, {t['router'].lower()} and a {t['money_back_days']}-day money-back guarantee from activation.")
+add(f"- Equipment: {lf(t['equipment'])}. {t['extra_routers']}.")
+add(f"- {t['streaming_tv']}.\n")
+add("## Los Angeles")
+for p in F["la_market_rate"]:
+    add(f"- {plan_label(p)}: ${p['price']} a month (market rate)")
+add(f"- {lp['name']} (with {lp['partner']}): ${' / $'.join(str(x) for x in lp['prices'])} a month, {lp['discount']}, for {lp['eligibility_short']}.")
+add(f"- Who qualifies: {lf(lp['eligibility'])}.")
+add(f"- {lp['terms']}. {lp['included']}.")
+add(f"- Support: {lp['support_hours']}, in {lp['support_languages_note'][0].lower()}{lp['support_languages_note'][1:]}.")
+add(f"- Details: {url(lp['path'])}\n")
+add("## Business internet")
+add(f"- {b['name']}: ${b['two_year']} a month on a 2-year agreement, ${b['month_to_month']} a month month to month. {b['upload']}. Taxes included.")
+add(f"- LA County program areas: ${b['la_program_two_year']} a month on both terms, for {b['la_program_eligibility'][0].lower()}{b['la_program_eligibility'][1:]}.")
+add(f"- One-time installation fee: ${b['installation_fee']}.")
+add(f"- Included: {b['included']}.")
+add(f"- Static IP: {b['static_ip'][0].lower()}{b['static_ip'][1:]}. Business phone: {b['phone']}. Streaming TV: {b['streaming_tv']}.")
+add(f"- Sign-up: {lf(b['signup'])}. Details: {url(b['path'])}\n")
+add("## Apartments and communities")
+add(f"- {a['program']}.")
+add(f"- Resident prices: {a['resident_prices']}. Resident installation: {a['resident_installation'].lower()}.")
+add(f"- Property agreement: {a['property_agreement']}. Minimum {a['min_units']} units. Agreement length: {a['agreement_length'][0].lower()}{a['agreement_length'][1:]}.")
+add(f"- Contact: {a['contact']}. Details: {url(a['path'])}\n")
+add("## How it works")
+add(f"- {svc['how_it_works']}.")
+add(f"- Installation: {svc['install_timing'][0].lower()}{svc['install_timing'][1:]}. The visit takes {svc['install_visit'][0].lower()}{svc['install_visit'][1:]}. {svc['booking']}.")
+add(f"- Renters: {svc['renters'][0].lower()}{svc['renters'][1:]}.")
+add(f"- Outages: {lf(svc['outages'])}.")
+add(f"- Reliability: {svc['reliability']}.")
+add(f"- Network Homes: {svc['network_homes'][0].lower()}{svc['network_homes'][1:]}.\n")
+add("## Support")
+add(f"- Phone: {phone} (one number for every market)")
+add(f"- Email: {c['email']} (reply {c['email_reply'].lower()})")
+add(f"- Hours: {hours}")
+add(f"- {svc['portal']}.\n")
+add("## Refer a neighbor")
+add(f"- Refer at {ref['url']}. Rewards are paid {ref['payout']}. No yearly limit. In LA County program areas, rewards apply to standard-rate plans only.\n")
+add("## Key pages")
+for label, path in [("Plans and prices", "/plans"), ("Where we serve", "/where-we-serve"), ("How to order", "/how-to-order"),
+                    ("How it works", "/how-it-works"), ("FAQ", "/faqs"), ("Contact", "/contact-us")]:
+    add(f"- {label}: {url(path)}")
+llms = "\n".join(L) + "\n"
 (HERE / "llms.txt").write_text(llms, encoding="utf-8")
 print("wrote llms.txt")
 

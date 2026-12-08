@@ -1,14 +1,14 @@
 {
-  "_about": "Single source for every fact the structured data and llms.txt state. Values come from the 7 Dec plan (Version 3), which quotes the live WeLink Fact Sheet read 7 Dec. Anything listed in _confirm must be checked against the live Fact Sheet before publish. Run build_schema.py after editing.",
+  "_about": "Single source for every fact the structured data and llms.txt state. Values come from the WeLink Fact Sheet (approved rows, reviewed with Dennis O'Connell). Anything listed in _confirm is marked 'to confirm' or 'TBD' there and must be checked before publish. Run build_schema.py after editing.",
   "_confirm": [
     "description: one-line description awaits Dennis's approval",
-    "home_plans: tier speeds mapped from the live homepage (500 Mbps / 1 Gig / 2 Gig); confirm against the Fact Sheet",
-    "la_market_rate: speeds per price and contract term not stated in the plan",
-    "la_program: speeds per price not stated in the plan",
-    "contact.languages: Spanish for LA waits on Kelly",
-    "apartments.setup_days: about 7 business days, waits on David and Eric",
-    "logo: SVG today; a PNG of at least 112x112 is safer for Google",
-    "contact.hours: the Fact Sheet gives Las Vegas and Phoenix hours in MST; Las Vegas is on Pacific time, so confirm the wording with Kelly"
+    "home_terms.taxes_included: Fact Sheet says included, Dennis to verify; not stated in schema or llms.txt until verified",
+    "contact.support_hours: Fact Sheet gives Las Vegas and Phoenix hours in MST; Las Vegas is on Pacific time, so confirm the wording with Kelly",
+    "business.la_program_eligibility: headquarters inside LACBN, map boundaries to confirm with David Criswell",
+    "apartments.setup_days: about 7 business days, to confirm with David Criswell or Eric Winn",
+    "online_payment: Las Vegas, Phoenix and Los Angeles to be checked",
+    "referral amounts: TBD (Rarecraft recommendation to follow); not stated anywhere until decided",
+    "logo: SVG today; a PNG of at least 112x112 is safer for Google"
   ],
   "site": "https://www.welink.com",
   "name": "WeLink",
@@ -23,9 +23,6 @@
   "contact": {
     "telephone": "+1-844-285-9434",
     "email": "support@welink.com",
-    "languages": [
-      "English"
-    ],
     "support_hours": [
       {
         "markets": [
@@ -42,7 +39,10 @@
         ],
         "opens": "06:00",
         "closes": "22:00",
-        "note": "Monday to Friday, 6am to 10pm MST"
+        "note": "Monday to Friday, 6am to 10pm MST",
+        "languages": [
+          "English"
+        ]
       },
       {
         "markets": [
@@ -59,7 +59,16 @@
         ],
         "opens": "00:00",
         "closes": "23:59",
-        "note": "24/7"
+        "note": "24/7",
+        "languages": [
+          "English",
+          "Spanish",
+          "Mandarin",
+          "Cantonese",
+          "Korean",
+          "Japanese",
+          "Armenian"
+        ]
       }
     ],
     "email_reply": "Within 1 business day"
@@ -106,17 +115,20 @@
   },
   "home_plans": [
     {
-      "speed": "500 Mbps",
+      "name": "Fast",
+      "speed": "up to 500 Mbps",
       "two_year": 70,
       "month_to_month": 75
     },
     {
-      "speed": "1 Gig",
+      "name": "Faster",
+      "speed": "up to 1 Gig",
       "two_year": 80,
       "month_to_month": 85
     },
     {
-      "speed": "2 Gig",
+      "name": "Fastest",
+      "speed": "up to 2 Gig",
       "two_year": 85,
       "month_to_month": 95
     }
@@ -124,38 +136,71 @@
   "home_terms": {
     "installation": "Free installation",
     "router": "First router free",
+    "promotions_note": "Free installation, first router free and the 30-day money-back guarantee are current promotions for new customers",
     "price_lock_months": 24,
+    "price_lock": "The monthly price stays the same for 24 months from installation",
     "money_back_days": 30,
-    "early_termination": "$10 for each month left on a 2-year agreement"
+    "money_back": "30 days from activation, for new customers",
+    "early_termination": "$10 for each month left on a 2-year agreement",
+    "contract_options": "A 2-year agreement, or month to month at a higher price",
+    "data": "Unlimited data, with no caps, throttling or overage fees",
+    "upload": "Upload as fast as download",
+    "equipment": "Rooftop receiver, modem, WiFi router with mesh and parental controls, at no charge. Customers may use their own router",
+    "extra_routers": "Second and third routers $10 a month each",
+    "streaming_tv": "Streaming TV offered for homes",
+    "taxes_included": null
   },
   "la_market_rate": [
     {
-      "speed": "500 Mbps",
+      "name": "Fast",
+      "speed": "up to 500 Mbps",
       "price": 65
     },
     {
-      "speed": "1 Gig",
+      "name": "Faster",
+      "speed": "up to 1 Gig",
       "price": 75
     },
     {
-      "speed": "2 Gig",
+      "name": "Fastest",
+      "speed": "up to 2 Gig",
       "price": 85
     }
   ],
   "la_program": {
     "name": "WeLink Community Broadband Network",
     "path": "/lacounty",
+    "partner": "Los Angeles County",
+    "funding": "The American Rescue Plan Act and a California Public Utilities Commission grant",
     "areas": [
       "East Los Angeles",
       "Boyle Heights",
       "South Los Angeles"
     ],
-    "eligibility": "Households on an income subsidy program (self-attest)",
+    "eligibility": "Households on a federal or State of California income subsidy program (self-attest at sign-up, no documents needed); residents of LA County housing authority (LACDA) properties qualify automatically",
+    "eligibility_short": "households on a federal or State of California income subsidy program",
     "prices": [
       25,
       35,
       45
-    ]
+    ],
+    "discount": "$40 off the market rate",
+    "terms": "No contract, month to month only, as the County contract requires. No price lock",
+    "included": "Professional installation and router included at no charge",
+    "support_hours": "24/7",
+    "support_languages": [
+      "English",
+      "Spanish",
+      "Mandarin",
+      "Cantonese",
+      "Korean",
+      "Japanese",
+      "Armenian"
+    ],
+    "support_languages_note": "Up to about 21 languages, including Spanish, Mandarin, Cantonese, Korean, Japanese and Armenian",
+    "payment": "No method of payment is required at sign-up; adding one or auto-pay in the portal is optional",
+    "grant_credit": "Service made possible in part through funding from the American Rescue Plan Act, from the County of Los Angeles, and from a grant for Local Agency Technical Assistance from a program administered by the California Public Utilities Commission.",
+    "referral": "Referral rewards apply to standard-rate plans only"
   },
   "business": {
     "path": "/welink-business",
@@ -164,14 +209,29 @@
     "month_to_month": 149,
     "la_program_two_year": 99,
     "la_program_month_to_month": 99,
-    "installation_fee": 99
+    "installation_fee": 99,
+    "name": "1 Gig Business Internet",
+    "upload": "Upload as fast as download",
+    "la_program_eligibility": "Businesses whose headquarters office is within the WeLink Community Broadband Network area",
+    "taxes_included": true,
+    "included": "WeLink Business Care (no truck roll fees, Tier 1 support, priority service), WiFi equipment, backup power device, unlimited data",
+    "static_ip": "Optional, $10 a month",
+    "phone": "Ooma Office from $19.95 per user a month, billed by Ooma",
+    "streaming_tv": "MyBundle TV, billed by each streaming service",
+    "signup": "Same address check and sign-up as homes. No quote form"
   },
   "apartments": {
     "path": "/apartments",
     "cost_to_property": 0,
+    "program": "WeLink installs roof equipment at no cost to the property. Residents subscribe and pay individually; WeLink installs each unit and handles support and billing",
     "residents_pay": "Home prices",
+    "resident_prices": "same as homes, $70 / $80 / $85 a month on a 2-year agreement, including in LA County program areas",
+    "resident_installation": "Waived",
+    "property_agreement": "Roof access and permission to market to residents. Not exclusive",
+    "agreement_length": "Depends on the price plan (month to month or annual)",
     "min_units": 4,
-    "setup_days": 7
+    "setup_days": 7,
+    "contact": "(844) 285-9434 (customer care)"
   },
   "articles_to_refresh": [
     "inside-welink-wireless-broadband-a-beginners-guide-to-understanding-your-home-internet-service",
@@ -182,5 +242,23 @@
     "internet-data-caps-is-your-isp-charging-you-for-going-over-on-your-monthly-limit"
   ],
   "_articles_note": "Article schema for the 6 articles the plan refreshes in January. Headline and date are read from the page; set 'updated' per article (YYYY-MM-DD) when it is refreshed.",
-  "articles_updated": {}
+  "articles_updated": {},
+  "service": {
+    "how_it_works": "WeLink brings internet from fiber to its towers and sends it wirelessly to a small radio on the roof, about 4 inches across. A router and mesh WiFi go inside the home or building",
+    "coverage": "Service needs line of sight from the roof to WeLink's network, so it can differ from building to building. The address check is the only reliable answer for an address",
+    "network_homes": "Homes that host equipment to extend coverage to neighbors get a discount on their service",
+    "install_timing": "Usually within 3 to 7 business days, by third-party contractors. The customer picks the time, weekends included",
+    "install_visit": "About 2.5 hours, no digging",
+    "renters": "Available with the owner's approval for roof equipment",
+    "outages": "Email or text alerts during outages. Callers to customer care hear a recorded update (press 2). There is no status page",
+    "reliability": "99.9% reliability. The network is engineered for 99.99%",
+    "booking": "Online installation booking in all markets",
+    "portal": "Every customer has a portal to sign in, pay bills and confirm plan details"
+  },
+  "referral": {
+    "url": "https://welink.aklamio.com",
+    "payout": "31 days after installation, after the first payment is made",
+    "yearly_limit": "None",
+    "amounts": null
+  }
 }
