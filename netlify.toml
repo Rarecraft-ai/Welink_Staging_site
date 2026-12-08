@@ -1,0 +1,9 @@
+[build]
+  command = "node build/build.mjs"
+  publish = "site"
+
+# Review copy of welink.com: keep it out of search engines.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -11,36 +11,49 @@ Everything is designed, written and approved here first, then built in Webflow.
 3. A few new pages.
 4. Design changes.
 
-## Review site (Vercel)
+## Review site (Netlify or Vercel)
 
-Every push to `main` rebuilds the review site on Vercel. That's the link WeLink gets. It is not
-welink.com: the approved pages are rebuilt in Webflow in January.
+Every push to `main` rebuilds the review site. That's the link WeLink gets. It is not welink.com:
+the approved pages are rebuilt in Webflow in January.
+
+It starts as an exact copy of the live site, so every change (brand, copy, layout) shows up
+side by side against the real thing.
 
 ```
-staging/*.dc.html  ──node build/build.mjs──►  site/  ──Vercel──►  review URL
-agentic/schema/*   ─┘                          (clean URLs: /welink-business, /las-vegas, ...)
+welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
+                                        src/assets/       (WeLink's CSS, logos, brand.css)
+                                              |
+                                  node build/build.mjs
+                                              v
+                                            site/  --Netlify--> review URL
 ```
 
-The build inlines the shared header, footer and FAQ, fills in the lists, links pages by their
-real welink.com paths, and embeds each page's schema. The whole review site is `noindex` and
-its robots.txt blocks all crawlers, so it never competes with welink.com in search.
-
-- **Preview locally:** `node build/build.mjs`, then open `site/index.html`. Links between
-  pages need a server with clean URLs (`npx vercel dev` does this).
-- **Add or replace a page:** export it from Claude Design into `staging/`, add one line to
-  [`build/pages.json`](build/pages.json) with its URL (and schema file, if any), push.
-  The build warns about any `.dc.html` file that isn't listed.
-- **Change a title or description:** set `title` / `description` for the page in
-  `build/pages.json`. Empty means "use the live site's current value".
-- **Change a price or fact:** edit [`agentic/facts.json`](agentic/facts.json), run
+- **Refresh the copy from the live site:** `node build/snapshot.mjs`, then `node build/build.mjs`.
+  This overwrites `src/pages/` and `src/assets/css/`, so do it before editing pages, not after.
+- **Brand changes:** put them in [`src/assets/brand.css`](src/assets/brand.css). It loads after
+  WeLink's own CSS on every page. The file lists the current fonts and colors. Logos live in
+  `src/assets/brand/`; swap the files to swap the logo everywhere.
+- **Copy or layout changes on one page:** edit that file in `src/pages/`.
+- **Preview locally:** `node build/build.mjs`, then serve `site/` with clean URLs (`npx serve site`).
+- **Change a price or fact in the schema:** edit [`agentic/facts.json`](agentic/facts.json), run
   `python agentic/build_schema.py`, commit both.
+
+What the snapshot removes: analytics and ad tags, the Amazon Connect chat, reCAPTCHA, the
+accessibility overlay and Google Places autocomplete (so the hero address box is empty). The build
+switches every form off, so nothing is sent to WeLink's systems. Images and fonts load from
+WeLink's Webflow CDN. Each page gets `noindex`, a canonical to welink.com, and its JSON-LD from
+`agentic/schema/` where one exists (matched by the last part of the URL).
+
+The first version of the review site was a Claude Design rebuild (`staging/`, built with
+`build/build-dc.mjs`). It didn't match the live look, so it's no longer used.
 
 ## Folders
 
 | Folder | What goes in it |
 | --- | --- |
-| `staging/` | Claude Design pages (`.dc.html`). The source of the review site. |
-| `build/` | Build script and the page → URL map. |
+| `src/` | The review site's source: snapshot of the live pages, WeLink CSS, `brand.css`. |
+| `staging/` | Old Claude Design rebuild. Kept for reference, not built. |
+| `build/` | `snapshot.mjs` (copy live site), `build.mjs` (make `site/`). |
 | `site/` | Build output. Not committed; Vercel builds it. |
 | `audit/` | Crawl data, page inventory, content audit, technical/SEO findings for the live site. |
 | `content/` | Approved copy per page (markdown), including new pages. |
