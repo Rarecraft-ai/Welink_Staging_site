@@ -18,6 +18,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyBrand, BRAND_HEAD, writeTokenVars } from "./brand.mjs";
+
+// The brand layer (build/brand.mjs + src/assets/brand.css): the Clean line brand kit.
+// BRAND=off builds the plain copy of the live site.
+const BRAND = process.env.BRAND !== "off";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
@@ -102,6 +107,7 @@ function markSpanish(html) {
 fs.rmSync(OUT, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(SRC, "assets"), path.join(OUT, "assets"), { recursive: true });
+if (BRAND) writeTokenVars(OUT, SRC);
 
 const redirects = readRedirects();
 const redirected = new Set(redirects.map((r) => r.from));
@@ -122,12 +128,14 @@ for (const file of walk(pagesDir)) {
 
   let html = fs.readFileSync(file, "utf8");
   if (!html.includes("</head>")) throw new Error(`${rel}: no </head>`);
+  if (BRAND) html = applyBrand(html, urlPath); // first, so titles and Open Graph use the new wording
 
   const inject = [
     `<meta name="robots" content="noindex, nofollow">`,
     `<link rel="canonical" href="${PROD}${urlPath}">`,
     openGraph(html, urlPath),
-    `<link rel="stylesheet" href="/assets/brand.css">`,
+    BRAND ? BRAND_HEAD : "",
+    BRAND ? `<link rel="stylesheet" href="/assets/brand.css">` : "",
     sitewide,
     pageSchema,
   ].filter(Boolean).join("\n");
@@ -157,6 +165,6 @@ const llms = read(path.join(ROOT, "agentic/llms.txt"));
 if (llms) fs.writeFileSync(path.join(OUT, "llms.txt"), llms + "\n");
 
 console.log(
-  `built ${count} pages (${withSchema} with page-level schema, ${skipped} redirected, ` +
+  `built ${count} pages${BRAND ? " in the Clean line brand" : " (plain live copy)"} (${withSchema} with page-level schema, ${skipped} redirected, ` +
   `${indexable.length} in the target sitemap) -> site/`
 );

@@ -1,19 +1,237 @@
-/*
-  BRAND OVERRIDES. Loaded after WeLink's own Webflow CSS on every page.
-  The review site starts as an exact copy of welink.com; put the new brand here and nothing else
-  changes. Delete a rule to go back to the current look.
+﻿/*
+  WeLink brand kit "Clean line" (Rarecraft, 8 Dec 2026), on top of WeLink's own Webflow CSS.
+  Tokens (colors, type sizes, spacing) come from /assets/kit/welink-tokens.css, loaded just before
+  this file. Wording, buttons, logos, drawings, the proof strip and plan cards are swapped in by
+  build/brand.mjs. BRAND=off builds the site without either.
 
-  Current brand, as found in the live CSS:
-    Font      MNKY Banana Grotesk (300, 400, 700), fallback Arial
-    Coral     #FA8D71   buttons, accents      (also #FF8D6D)
-    Peach     #FFE3DA   soft backgrounds
-    Blue      #5D89DA   links, accents        (also #2F6DCD, #CBDAF3)
-    Purple    #544994   headings, footer      (also #DDD9F4, #AE8BA4)
-    Slate     #5D6C7B   body text
-    Greys     #FAFAFA #E2E2E2 #C8C8C8
-    Logos     /assets/brand/logo.svg (dark), /assets/brand/logo-white.svg (footer)
-
-  Example of a brand change:
-    body { font-family: "Your Font", Arial, sans-serif; }
-    .button, .btn { background-color: #123456; }
+  The look in one line: a white page, navy headlines, blue line drawings with coral accents that
+  fade into white, big line icons and lots of space. The gradient is light (a thin rail, a
+  highlight bar, the hero horizon), never a background behind text.
 */
+
+:root {
+  /* WeLink's own variable for dark text across the Webflow site -> Ink */
+  --color--space-cadet: var(--wl-ink);
+}
+
+/* ---------- type: Albert Sans everywhere ---------- */
+
+body, body :where(h1, h2, h3, h4, h5, h6, p, a, li, span, div, button, input, select, textarea, label, blockquote) {
+  font-family: var(--wl-font) !important;
+}
+body { color: var(--wl-body); }
+h1, [class*="heading-style-h1"] {
+  font-weight: var(--wl-weight-black) !important;
+  letter-spacing: var(--wl-tracking-display) !important;
+  line-height: var(--wl-leading-tight) !important;
+}
+h2 { font-weight: var(--wl-weight-bold) !important; line-height: var(--wl-leading-tight); }
+h3, h4 { font-weight: var(--wl-weight-semibold) !important; line-height: var(--wl-leading-snug); }
+
+/* sentence case: nothing is set in all caps, and no wide tracking outside eyebrows */
+body * { text-transform: none !important; }
+* { letter-spacing: normal; }
+
+/* gradient text reads as decoration, not text: solid Line blue instead */
+[gradient-text], .gradient-button-text, .button-text.gradient-button-tex,
+.button-text:where(.w-variant-a2e2a75a-8ad2-75f3-2689-2c5a6ef1314f) {
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--wl-line-blue);
+}
+
+/* faded body copy -> Muted, the lightest text color allowed */
+[opacity-50] { opacity: 1 !important; color: var(--wl-muted); }
+
+a { color: inherit; }
+main p a:not([class]), .w-richtext a { color: var(--wl-line-blue); text-underline-offset: 3px; }
+
+/* body text 16px minimum */
+@media (max-width: 991px) {
+  p[class*="-14"], div[class*="-14"]:not([class*="heading"]), li { font-size: max(1rem, 16px) !important; }
+}
+
+/* ---------- buttons: navy pill, white text, sentence case, 44px+ ---------- */
+
+.nav-btn, .global-btn, .wl-btn, .wl-cta {
+  min-height: 48px;
+  border-radius: var(--wl-radius-pill) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--wl-weight-semibold);
+}
+.nav-btn, .wl-btn, a.wl-cta.global-btn,
+.global-btn:where(.w-variant-98acf5e6-ccd6-b670-94e5-b2739fd624a1),
+.global-btn:where(.w-variant-07fc194b-657b-417a-9da4-6238ee6f035a),
+.global-btn:where(.w-variant-369df354-2064-5f87-a922-d26041cf92eb) {
+  background: var(--wl-ink) !important;
+  border: 1.5px solid var(--wl-ink) !important;
+  color: #fff !important;
+}
+.nav-btn .btn-text, .wl-cta .button-text, .wl-cta div { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; }
+.nav-btn:hover, .wl-btn:hover, a.wl-cta.global-btn:hover { background: #22396a !important; border-color: #22396a !important; color: #fff !important; }
+.nav-btn:focus-visible, .global-btn:focus-visible, .wl-btn:focus-visible { outline: none; box-shadow: var(--wl-focus-ring); }
+/* outline buttons stay outline, in navy */
+.global-btn:where(.w-variant-926b53ad-1c86-fd00-ca40-c97382538b16) { border-color: var(--wl-ink); color: var(--wl-ink); }
+
+/* ---------- navbar: white, gradient rail underneath ---------- */
+
+.navbar { box-shadow: none; background-color: #fff; }
+.navbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--wl-gradient); opacity: .6;
+}
+
+/* ---------- gradient as light: banners become a tint panel with a rail ---------- */
+
+.global-banner, .sec_home_banner .banner-wrapper {
+  background-image: none !important;
+  background-color: var(--wl-panel) !important;
+  color: var(--wl-ink) !important;
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius-card);
+  position: relative;
+  overflow: hidden;
+}
+.global-banner::before, .sec_home_banner .banner-wrapper::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--wl-rail-height); background: var(--wl-gradient);
+}
+.global-banner :is(h2, h3, p, div), .sec_home_banner .banner-wrapper :is(h2, h3, p, div) { color: var(--wl-ink); }
+.global-banner .global-btn:not(.wl-cta) { border-color: var(--wl-ink) !important; color: var(--wl-ink) !important; background: transparent !important; }
+
+/* ---------- home hero: white page, navy words, the Clean line drawing on a horizon wash ---------- */
+
+.sec_home-hero { color: var(--wl-ink); background: #fff; position: relative; }
+.sec_home-hero::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 100%;
+  background: var(--wl-horizon-wash); pointer-events: none;
+}
+.sec_home-hero .hero-content-wrap { background: none; padding-top: 11rem; padding-bottom: 6rem; position: relative; z-index: 1; }
+.sec_home-hero .image-frame { display: none; }
+.sec_home-hero .hero-bg-wrapper {
+  inset: 8rem max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem)) 3rem auto;
+  width: min(48vw, 40rem);
+  background: none;
+  z-index: 0;
+}
+.sec_home-hero .hero-bg-wrapper img { object-fit: contain !important; object-position: center bottom; background: none !important; padding: 0 !important; }
+.sec_home-hero .hero-bg-wrapper > *:not(img) { display: none; }
+/* faint stock graphic behind the plan cards: the page stays white */
+.sec_home-lifestyle img[src*="Wifi%20Graphic"], .sec_home-lifestyle img[src*="graphic.avif"] { display: none; }
+.sec_home-hero .home_hero-wrapper { max-width: 34rem; }
+.sec_home-hero .availablity-wrapper, .sec_home-hero .hh-form-embed { background: none !important; backdrop-filter: none !important; box-shadow: none !important; padding-left: 0; padding-right: 0; }
+.sec_home-hero h1 { color: var(--wl-ink); font-size: var(--wl-text-display) !important; }
+.sec_home-hero .hero-tagline { color: var(--wl-body); font-size: var(--wl-text-lead); font-weight: var(--wl-weight-regular); line-height: 1.5; max-width: 30rem; }
+@media (max-width: 991px) {
+  .sec_home-hero { display: flex; flex-direction: column-reverse; }
+  .sec_home-hero .hero-content-wrap { padding-top: 7rem; padding-bottom: 2rem; }
+  .sec_home-hero .hero-bg-wrapper { position: relative; inset: auto; width: auto; margin: 0 1.25rem 2rem; aspect-ratio: 2080 / 1300; }
+}
+
+/* ---------- other heroes: drawings replace the stock photos ---------- */
+
+section:not(.sec_home-hero):has(img[data-illo]) [class*="hero-bg"],
+img[data-illo] { background: linear-gradient(180deg, var(--wl-blue-tint), #fff); }
+img[data-illo] { object-fit: contain !important; padding: 4%; }
+/* heroes whose photo became a drawing: navy text on the left, the drawing on the right */
+section[class*="hero"]:not(.sec_home-hero):has(img[data-illo]:is(.hero-bg, .campaign-hero-img)) :is(h1, h2, p, div:not([class*="btn"]):not(.wl-btn):not(.wl-cta div)) { color: var(--wl-ink); }
+section[class*="hero"]:not(.sec_home-hero) img[data-illo]:is(.hero-bg, .campaign-hero-img) { object-position: right bottom; padding: 7rem 2% 1rem 54%; background: var(--wl-horizon-wash); }
+@media (min-width: 992px) {
+  section[class*="hero"]:not(.sec_home-hero):has(img[data-illo]:is(.hero-bg, .campaign-hero-img)) .global-container > * { max-width: 50%; margin-left: 0; }
+  section[class*="hero"]:not(.sec_home-hero):has(img[data-illo]:is(.hero-bg, .campaign-hero-img)) h1 { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.5rem) !important; }
+}
+@media (max-width: 991px) {
+  section[class*="hero"]:not(.sec_home-hero) img[data-illo]:is(.hero-bg, .campaign-hero-img) { opacity: .25; padding: 2rem; object-position: center bottom; }
+}
+/* drawings in content sections fill their frame */
+img[data-illo]:is(.tapping-img, .hdelivery-img, .h_instal-wifi) { width: 100%; height: 100%; min-height: 18rem; border-radius: var(--wl-radius-card); }
+/* address microcopy on a photo hero (LA County) */
+section:not(.sec_home-hero):not(:has(img[data-illo])) .wl-microcopy,
+section:not(.sec_home-hero):not(:has(img[data-illo])) .wl-microcopy a { color: #fff; }
+.wl-cta, .wl-btn { white-space: nowrap; }
+
+/* ---------- address field: pill input with the button inside ---------- */
+
+.wl-address {
+  display: flex; gap: var(--wl-space-2); align-items: center;
+  background: #fff; border: 1px solid var(--wl-border); border-radius: var(--wl-radius-pill);
+  padding: 6px 6px 6px var(--wl-space-5); max-width: 34rem;
+  box-shadow: var(--wl-shadow-card);
+}
+.wl-address input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 1rem; color: var(--wl-ink); min-height: 44px;
+}
+.wl-address input::placeholder { color: var(--wl-muted); }
+.wl-btn { padding: 0 var(--wl-space-5); font-size: 1rem; text-decoration: none; white-space: nowrap; }
+.wl-microcopy { margin: var(--wl-space-3) 0 0 var(--wl-space-1); font-size: var(--wl-text-small); color: var(--wl-muted); }
+.wl-microcopy a { color: var(--wl-line-blue); text-decoration: underline; font-weight: 600; }
+@media (max-width: 479px) {
+  .wl-address { flex-direction: column; align-items: stretch; border-radius: 1.25rem; padding: .75rem; }
+  .wl-btn { width: 100%; }
+}
+
+/* ---------- proof strip under the home hero ---------- */
+
+.wl-proof { background: #fff; border-top: 1px solid var(--wl-rule); border-bottom: 1px solid var(--wl-rule); }
+.wl-proof-inner {
+  max-width: var(--wl-container); margin: 0 auto; padding: var(--wl-space-6) var(--wl-gutter);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--wl-space-5);
+}
+.wl-proof-item { display: flex; align-items: center; gap: var(--wl-space-4); }
+.wl-proof-item img { flex: none; width: var(--wl-icon-size); height: var(--wl-icon-size); }
+.wl-proof-item p { margin: 0; font-size: 1rem; font-weight: var(--wl-weight-semibold); color: var(--wl-ink); line-height: 1.35; }
+@media (max-width: 991px) { .wl-proof-inner { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 479px) { .wl-proof-inner { grid-template-columns: 1fr; } }
+
+/* ---------- plan cards ---------- */
+
+.h_lifestyle-card {
+  background: #fff; border: 1px solid var(--wl-border); border-radius: var(--wl-radius-card) !important;
+  filter: none; box-shadow: none; text-align: left;
+}
+.h_lifestyle-card, .h_lifestyle-card * { text-align: left !important; }
+.h_lifstyle-card-header, .h_lifestyle-badge { justify-content: flex-start !important; align-items: flex-start !important; }
+.h_lifestyle-badge, .h_lifestyle-badge * { letter-spacing: normal !important; color: var(--wl-line-blue); font-weight: 700; }
+.h_lifestyle-card .heading-style-64-48, .h_lifestyle-card .heading-style-32-24 { color: var(--wl-ink); }
+.wl-price { margin: var(--wl-space-4) 0 0; color: var(--wl-ink); font-weight: 600; }
+.wl-price-num { font-size: var(--wl-text-price); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.wl-price-term { margin: var(--wl-space-1) 0 0; font-size: var(--wl-text-small); color: var(--wl-muted); }
+.wl-pick { position: relative; overflow: hidden; box-shadow: var(--wl-shadow-card); }
+.wl-pick::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--wl-rail-height); background: var(--wl-gradient); }
+.wl-pick-label {
+  margin: 0 0 var(--wl-space-2); font-size: var(--wl-text-eyebrow); font-weight: 700;
+  letter-spacing: var(--wl-tracking-eyebrow); text-transform: uppercase !important; color: var(--wl-coral-text);
+}
+.wl-terms { list-style: none; margin: var(--wl-space-4) 0 var(--wl-space-3); padding: 0; text-align: left; }
+.wl-terms li { position: relative; padding-left: 1.5rem; margin: .375rem 0; font-size: 1rem; color: var(--wl-body); }
+.wl-terms li::before {
+  content: ""; position: absolute; left: 0; top: .3em; width: 1rem; height: 1rem;
+  background: url("/assets/kit/icons/welink-icon-check-circle.svg") center / contain no-repeat;
+}
+.wl-label-link { display: inline-block; margin-bottom: var(--wl-space-2); font-size: var(--wl-text-small); font-weight: 600; color: var(--wl-line-blue) !important; text-decoration: underline; }
+
+/* ---------- testimonials and gradient sections: tint panel, no coral text on tints ---------- */
+
+.sec_home_testimonial { background-image: none !important; background-color: var(--wl-blue-tint) !important; }
+[color="F39A86"], [color="#F39A86"] { color: var(--wl-ink) !important; }
+.how-hero-bg, .hero-gradient, .sec_contact {
+  background-image: none !important;
+  background-color: var(--wl-blue-tint) !important;
+}
+.sec_contact { position: relative; }
+.how-hero-bg::after, .sec_contact::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--wl-rail-height); background: var(--wl-gradient);
+}
+.sec_contact::before { top: 0; bottom: auto; }
+.sec-how-hero :is(h1, h2, h3, p, div:not([class*="btn"])), .sec_contact :is(h1, h2, h3, h4, p, label) { color: var(--wl-ink) !important; }
+.sec-how-hero p { color: var(--wl-body) !important; }
+.hero-gradient :is(h1, h2, h3, p, div) { color: var(--wl-ink) !important; }
+.sec_hero:has(.hero-gradient) :is(h1, h2, p) { color: var(--wl-ink) !important; }
+
+/* ---------- footer: Midnight, reverse logo, white text ---------- */
+
+.footer { background-color: var(--wl-midnight) !important; background-image: none !important; position: relative; }
+.footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--wl-rail-height); background: var(--wl-gradient); }
+.footer, .footer :is(p, a, div, h2, h3, h4, li) { color: var(--wl-on-dark); }

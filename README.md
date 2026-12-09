@@ -30,9 +30,10 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
 
 - **Refresh the copy from the live site:** `node build/snapshot.mjs`, then `node build/build.mjs`.
   This overwrites `src/pages/` and `src/assets/css/`, so do it before editing pages, not after.
-- **Brand changes:** put them in [`src/assets/brand.css`](src/assets/brand.css). It loads after
-  WeLink's own CSS on every page. The file lists the current fonts and colors. Logos live in
-  `src/assets/brand/`; swap the files to swap the logo everywhere.
+- **Brand:** the site carries the brand kit "Clean line" ([docs/brand-clean-line-on-site.md](docs/brand-clean-line-on-site.md)).
+  The look is in [`src/assets/brand.css`](src/assets/brand.css), the wording, logos and drawings
+  in [`build/brand.mjs`](build/brand.mjs), the kit's files in `src/assets/kit/`.
+  `BRAND=off node build/build.mjs` builds the plain copy of the live site.
 - **Copy or layout changes on one page:** edit that file in `src/pages/`.
 - **Preview locally:** `node build/dev.mjs`, then open http://localhost:3000. It rebuilds and
   reloads the page every time a file in `src/`, `build/` or `agentic/schema/` changes. Deploy to

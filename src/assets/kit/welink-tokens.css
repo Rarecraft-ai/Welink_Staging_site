@@ -1,0 +1,131 @@
+/* ==========================================================================
+   WeLink design tokens: Clean line (version 1)
+   Brand kit draft, 8 Dec 2026. Prepared by Rarecraft for the WeLink website build.
+   Sources: WeLink media kit (brand colours, logo), Claire's directions (font: Albert Sans), Claire's WeLink brand
+   guide Draft 1 (web text colours, rules), WeLink Growth Review 4 Dec 2026
+   (drawing colours, type feel). Open questions are listed in the brand kit doc.
+   ========================================================================== */
+
+:root {
+  /* ---- WeLink brand colours (official) ---- */
+  --wl-blue:        #5C88DA;  /* logo, gradient start. 3.5:1 on white: not for body text */
+  --wl-periwinkle:  #9FAEE5;
+  --wl-peach:       #FFBE9F;
+  --wl-coral:       #FF8D6D;  /* accents only, never text */
+  --wl-midnight:    #2F384C;  /* footer, dark panels */
+
+  /* ---- Text and buttons (Clean line) ---- */
+  --wl-ink:         #14284B;  /* headlines, main button fill. 14.6:1 on white */
+  --wl-body:        #3A4862;  /* body text. 9.2:1 */
+  --wl-muted:       #66728C;  /* small print, on white only. 4.8:1 */
+  --wl-line-blue:   #3E6CC4;  /* links, eyebrows, icon strokes. 5.1:1 */
+  --wl-coral-text:  #C24E2A;  /* coral words, on white only. 4.75:1 */
+  --wl-on-dark:     #FFFFFF;
+
+  /* ---- Surfaces and lines ---- */
+  --wl-white:       #FFFFFF;
+  --wl-blue-tint:   #F1F5FD;  /* section tint */
+  --wl-panel:       #F6F8FD;  /* cards and panels */
+  --wl-border:      #D8DEEB;  /* card borders, inputs */
+  --wl-rule:        #E7EAF2;  /* table rules, dividers */
+
+  /* ---- Drawing colours (icons, line drawings) ---- */
+  --wl-draw-line:   #3E6CC4;
+  --wl-draw-accent: #F27A57;  /* coral arcs and accents, as in the growth review */
+  --wl-draw-fill:   #E4E9F7;
+  --wl-draw-fill-2: #D5DEF5;
+
+  /* ---- Gradient: use as light (rails, highlight bars, hero horizon), never behind text ---- */
+  --wl-gradient:          linear-gradient(90deg, #5C88DA 0%, #9FAEE5 33%, #FFBE9F 66%, #FF8D6D 100%);
+  --wl-gradient-logo:     linear-gradient(90deg, #FF8D6D 0%, #5C88DA 100%); /* as in the live logo W */
+  --wl-horizon-wash:      linear-gradient(180deg, rgba(159,174,229,0.35) 0%, rgba(255,190,159,0.18) 55%, rgba(255,255,255,0) 100%);
+  --wl-rail-height:       4px;
+
+  /* ---- Type ---- */
+  /* Albert Sans is the brand font, as set in Claire's Clean line directions.
+     It replaces Banana Grotesk, the font on the current welink.com. Free from Google Fonts
+     (SIL Open Font License); self-host the variable file or load weights 400;600;700;900. */
+  --wl-font:        "Albert Sans", Arial, Helvetica, sans-serif;
+
+  --wl-weight-regular:  400;
+  --wl-weight-medium:   500;
+  --wl-weight-semibold: 600;
+  --wl-weight-bold:     700;
+  --wl-weight-black:    900;  /* H1 only */
+
+  /* Sizes: mobile to desktop. Body never below 16px. */
+  --wl-text-display: clamp(2.5rem, 1.6rem + 3.6vw, 3.5rem);   /* 40 to 56px, H1 */
+  --wl-text-h2:      clamp(2rem, 1.6rem + 1.6vw, 2.5rem);     /* 32 to 40px */
+  --wl-text-h3:      clamp(1.375rem, 1.25rem + 0.5vw, 1.5rem); /* 22 to 24px */
+  --wl-text-h4:      1.25rem;                                 /* 20px, card titles */
+  --wl-text-lead:    clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* 18 to 20px */
+  --wl-text-body:    clamp(1rem, 0.96rem + 0.2vw, 1.125rem);  /* 16 to 18px */
+  --wl-text-small:   0.875rem;                                /* 14px, captions and legal only */
+  --wl-text-eyebrow: 0.8125rem;                               /* 13px, caps, tracked */
+  --wl-text-price:   clamp(2.5rem, 2rem + 2vw, 3rem);         /* 40 to 48px */
+
+  --wl-leading-tight: 1.1;   /* display, h2 */
+  --wl-leading-snug:  1.25;  /* h3, h4 */
+  --wl-leading-body:  1.55;
+  --wl-tracking-display: -0.02em;
+  --wl-tracking-eyebrow: 0.14em;
+
+  /* ---- Space (4px base) ---- */
+  --wl-space-1:  4px;
+  --wl-space-2:  8px;
+  --wl-space-3:  12px;
+  --wl-space-4:  16px;
+  --wl-space-5:  24px;
+  --wl-space-6:  32px;
+  --wl-space-7:  48px;
+  --wl-space-8:  64px;
+  --wl-space-9:  96px;
+  --wl-space-10: 128px;
+  --wl-section-y: clamp(64px, 8vw, 128px);  /* generous white space between sections */
+  --wl-container: 1200px;
+  --wl-gutter:    clamp(20px, 4vw, 32px);
+
+  /* ---- Shape ---- */
+  --wl-radius-sm:   8px;
+  --wl-radius-md:   12px;
+  --wl-radius-card: 16px;
+  --wl-radius-pill: 999px;
+  --wl-border-width: 1px;
+  --wl-shadow-card: 0 1px 2px rgba(20,40,75,0.06), 0 8px 24px rgba(20,40,75,0.06);
+
+  /* ---- Icons ---- */
+  --wl-icon-size:   48px;   /* drawn on a 48px grid */
+  --wl-icon-stroke: 2px;
+
+  /* ---- Controls ---- */
+  --wl-control-height: 48px;  /* at least 44px tap target */
+  --wl-focus-ring: 0 0 0 3px rgba(62,108,196,0.45);
+}
+
+/* ---- Starter styles (optional) ---- */
+body { font-family: var(--wl-font); font-size: var(--wl-text-body); line-height: var(--wl-leading-body); color: var(--wl-body); background: var(--wl-white); }
+h1 { font-size: var(--wl-text-display); line-height: var(--wl-leading-tight); letter-spacing: var(--wl-tracking-display); font-weight: var(--wl-weight-black); color: var(--wl-ink); }
+h2 { font-size: var(--wl-text-h2); line-height: var(--wl-leading-tight); font-weight: var(--wl-weight-bold); color: var(--wl-ink); }
+h3 { font-size: var(--wl-text-h3); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); }
+a  { color: var(--wl-line-blue); text-underline-offset: 3px; }
+
+.wl-eyebrow { font-size: var(--wl-text-eyebrow); font-weight: var(--wl-weight-bold); letter-spacing: var(--wl-tracking-eyebrow); text-transform: uppercase; color: var(--wl-line-blue); }
+.wl-eyebrow--coral { color: var(--wl-coral-text); }
+
+/* Main button: "Check your address". Navy pill, white text, sentence case. */
+.wl-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--wl-space-2); min-height: var(--wl-control-height); padding: 0 var(--wl-space-5); border-radius: var(--wl-radius-pill); border: 1.5px solid var(--wl-ink); background: var(--wl-ink); color: var(--wl-on-dark); font: var(--wl-weight-semibold) 1rem/1 var(--wl-font); text-decoration: none; cursor: pointer; }
+.wl-btn:focus-visible { outline: none; box-shadow: var(--wl-focus-ring); }
+.wl-btn--outline { background: transparent; color: var(--wl-ink); }
+
+/* Address field: pill input with the button inside, as in the Clean line homepage */
+.wl-address { display: flex; align-items: center; gap: var(--wl-space-2); padding: 6px 6px 6px var(--wl-space-5); border: var(--wl-border-width) solid var(--wl-border); border-radius: var(--wl-radius-pill); background: var(--wl-white); }
+.wl-address input { flex: 1; border: 0; font: inherit; color: var(--wl-ink); min-height: 44px; }
+
+.wl-card { background: var(--wl-white); border: var(--wl-border-width) solid var(--wl-border); border-radius: var(--wl-radius-card); padding: var(--wl-space-6); }
+.wl-card--tint { background: var(--wl-panel); }
+/* Highlighted plan: gradient rail on top */
+.wl-card--pick { position: relative; overflow: hidden; box-shadow: var(--wl-shadow-card); }
+.wl-card--pick::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--wl-rail-height); background: var(--wl-gradient); }
+
+.wl-rail { height: var(--wl-rail-height); border-radius: 2px; background: var(--wl-gradient); }
+.wl-footer { background: var(--wl-midnight); color: var(--wl-on-dark); }
