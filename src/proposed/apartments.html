@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed Wireless Internet for Apartment Buildings | WeLink</title>
+<meta name="description" content="WeLink installs roof equipment at no cost to the property. Residents pay from $70 a month, and WeLink handles install, support and billing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="/assets/clean-line/clean-line.css">
+<style>
+body{margin:0}
+.ap-row{display:flex;flex-wrap:wrap;gap:var(--wl-space-4);align-items:center}
+.ap-hero{padding:var(--wl-space-8) 0 var(--wl-space-6)}
+.ap-hero__grid{display:flex;flex-wrap:wrap;gap:var(--wl-space-7);align-items:center}
+.ap-hero__copy{flex:1 1 300px;max-width:640px;display:flex;flex-direction:column;gap:var(--wl-space-5)}
+.ap-hero__art{flex:1 1 300px;min-height:240px;display:flex;align-items:flex-end;justify-content:center;gap:var(--wl-space-3);padding:var(--wl-space-6) var(--wl-space-4) 0;background:var(--wl-horizon-wash);border-radius:var(--wl-radius-card)}
+.ap-hero__art img{flex:1 1 0;min-width:0;max-width:200px}
+.ap-proof{margin-top:var(--wl-space-7)}
+.ap-checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--wl-space-2)}
+.ap-checks li{display:flex;gap:var(--wl-space-2);align-items:flex-start;color:var(--wl-ink)}
+.ap-checks img{width:24px;height:24px;flex:none}
+.ap-icon{width:var(--wl-icon-size);height:var(--wl-icon-size)}
+.ap-narrow{max-width:820px}
+.ap-la{padding-top:var(--wl-space-6);border-top:var(--wl-border-width) solid var(--wl-rule)}
+.ap-la > * + *{margin-top:var(--wl-space-3)}
+.ap-body > * + *{margin-top:var(--wl-space-6)}
+.ap-form{display:flex;flex-wrap:wrap;gap:var(--wl-space-4)}
+.ap-field{display:flex;flex-direction:column;gap:var(--wl-space-2);flex:1 1 240px;font-weight:var(--wl-weight-semibold);color:var(--wl-ink)}
+.ap-field--full{flex:1 1 100%}
+.ap-field input{min-height:48px;border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-md);padding:0 var(--wl-space-3);font:inherit;font-weight:var(--wl-weight-regular);color:var(--wl-ink);background:var(--wl-white);width:100%}
+.ap-field input:focus{outline:none;box-shadow:var(--wl-focus-ring);border-color:var(--wl-line-blue)}
+.ap-current{color:var(--wl-ink);font-weight:var(--wl-weight-bold);border-bottom:3px solid var(--wl-coral);padding-bottom:4px}
+.ap-phone{color:var(--wl-ink);text-decoration:none;font-weight:var(--wl-weight-semibold);white-space:nowrap}
+.ap-iconbtn{width:44px;height:44px;border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-md);background:var(--wl-white);color:var(--wl-ink);display:flex;align-items:center;justify-content:center;padding:0}
+.ap-iconbtn img{width:28px;height:28px}
+.ap-legal{padding:var(--wl-space-6) 0}
+.ap-legal__inner > * + *{margin-top:var(--wl-space-2)}
+.wl-footer .ap-footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}
+.ap-foot-h{font-size:var(--wl-text-eyebrow);font-weight:var(--wl-weight-bold);letter-spacing:var(--wl-tracking-eyebrow);text-transform:uppercase;margin:0 0 var(--wl-space-3)}
+@media (max-width: 700px){.wl-footer .ap-footer-grid{grid-template-columns:1fr}}
+.hp-hdr{position:relative;z-index:30}
+.hp-nav{display:flex;gap:var(--wl-space-5);margin-left:auto;align-items:center}
+.wl-page .hp-nav__top{appearance:none;background:none;border:0;padding:0 var(--wl-space-1);font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--wl-ink);font-weight:var(--wl-weight-medium);font-size:1rem;min-height:44px}
+.hp-nav__top svg{width:14px;height:14px;transition:transform .15s}
+.wl-page .hp-nav__top.is-open{color:var(--wl-line-blue)}
+.hp-nav__top.is-open svg{transform:rotate(180deg)}
+.hp-nav__top--current{box-shadow:inset 0 -3px 0 var(--wl-draw-accent)}
+.hp-drop{position:absolute;left:0;right:0;top:100%;background:var(--wl-white);border-top:var(--wl-border-width) solid var(--wl-rule);border-bottom:var(--wl-border-width) solid var(--wl-rule);box-shadow:var(--wl-shadow-card)}
+.hp-drop__inner{display:flex;flex-wrap:wrap;gap:var(--wl-space-8);padding-top:var(--wl-space-5);padding-bottom:var(--wl-space-6)}
+.wl-page .hp-menu__h{font-size:var(--wl-text-eyebrow);font-weight:var(--wl-weight-bold);letter-spacing:var(--wl-tracking-eyebrow);text-transform:uppercase;color:var(--wl-line-blue);margin-bottom:var(--wl-space-3)}
+.hp-menu-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--wl-space-2)}
+.wl-page .hp-menu-list a{color:var(--wl-ink);text-decoration:none;font-weight:var(--wl-weight-semibold)}
+.wl-page .hp-menu-list a:hover{color:var(--wl-line-blue)}
+.wl-page .hp-menu-list--sub a{font-weight:var(--wl-weight-regular)}
+.hp-scrim{position:fixed;inset:0;z-index:20;background:rgba(20,40,75,0.06);border:0;padding:0;margin:0;cursor:default}
+.hp-iconbtn{width:44px;height:44px;border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-sm);background:var(--wl-white);color:var(--wl-ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.hp-iconbtn img{width:28px;height:28px}
+.hp-mob{position:absolute;left:0;right:0;top:100%;background:var(--wl-white);border-top:var(--wl-border-width) solid var(--wl-rule);border-bottom:var(--wl-border-width) solid var(--wl-rule);box-shadow:var(--wl-shadow-card);padding:var(--wl-space-5) 0 var(--wl-space-6)}
+.hp-mob__inner{display:flex;flex-direction:column;gap:var(--wl-space-5)}
+
+html{scroll-behavior:smooth}
+#talk{scroll-margin-top:96px}
+@media (min-width:901px){.hp-hdr{position:sticky;top:0}} /* desktop: sticky header; its button is the floating button (10 Dec, docs/brand/floating-cta.md) */
+.ap-hero__art{padding:var(--wl-space-4) var(--wl-space-4) 0;align-items:flex-end;min-height:0}
+.ap-hero__art svg{max-width:560px}
+.ap-walk{display:flex;flex-wrap:wrap;gap:var(--wl-space-6);align-items:flex-start}
+.ap-walk__form{flex:2 1 520px;min-width:0}
+.ap-walk__side{flex:1 1 260px;min-width:0}
+.ap-contact{display:flex;flex-direction:column;gap:var(--wl-space-4);align-items:flex-start}
+.ap-contact__photo{width:120px;height:120px;flex:none;border-radius:50%;object-fit:cover;border:var(--wl-border-width) solid var(--wl-border)}
+.ap-contact__name{margin:0;font-weight:var(--wl-weight-bold);color:var(--wl-ink);font-size:1.25rem}
+.ap-contact p{margin:0}
+.ap-contact > div > * + *{margin-top:var(--wl-space-1)}
+.ap-sticky{position:absolute;left:0;right:0;top:772px;z-index:25;display:flex;align-items:center;gap:var(--wl-space-2);padding:var(--wl-space-3) var(--wl-space-4);background:var(--wl-white);border-top:var(--wl-border-width) solid var(--wl-rule);box-shadow:0 -4px 16px rgba(20,40,75,0.08)}
+.ap-sticky .wl-btn{flex:1 1 auto}
+.ap-sticky__icon{flex:none;width:48px;height:48px;display:grid;place-items:center;border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-sm);background:var(--wl-white);color:var(--wl-ink);padding:0}
+.ap-sticky__icon img{width:28px;height:28px}
+.wl-page{position:relative}
+.ap-plancol{display:flex;flex-direction:column;gap:var(--wl-space-4);min-width:0}
+.ap-incl{padding:0 var(--wl-space-2)}
+.ap-incl .wl-small{margin:0 0 var(--wl-space-2)}
+/* review-site additions (tools/staging/canvas_to_site.py) */
+html{scroll-behavior:smooth}
+body{margin:0}
+.cl-mobile{display:none}
+@media (max-width:900px){.cl-desktop{display:none}.cl-mobile{display:block}}
+[hidden]{display:none!important}
+.cl-soon{color:inherit;opacity:.75;cursor:default;text-decoration:none}
+.cl-soon__tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font-size:.7rem;font-weight:600;letter-spacing:.02em;background:var(--wl-panel,#eef1fb);color:var(--wl-ink,#14284B);vertical-align:middle;white-space:nowrap}
+.cl-bar{position:fixed!important;top:auto!important;bottom:0;left:0;right:0;z-index:40;transform:translateY(110%);transition:transform .2s}
+.cl-bar.is-shown{transform:none}
+@media (min-width:901px){.cl-bar{display:none!important}}
+</style>
+</head>
+<!-- Built from the "WeLink staging wireframes" canvas board Apartments.dc.html (content/wireframes/). Copy from the Staging Content doc. -->
+<body>
+<div class="wl-page">
+
+<header class="wl-header hp-hdr">
+<div class="cl-desktop">
+<div class="wl-container wl-header__inner">
+<a class="wl-header__logo" href="/"><img src="/assets/clean-line/welink-logo-primary.svg" alt="WeLink"></a>
+<nav class="hp-nav" aria-label="Main">
+<button type="button" class="hp-nav__top" aria-expanded="false" data-toggle="home">Home internet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="hp-nav__top hp-nav__top--current" aria-current="page" aria-expanded="false" data-toggle="biz">Business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="hp-nav__top" aria-expanded="false" data-toggle="help">Help <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</nav>
+<a href="tel:8442859434" style="color: var(--wl-ink); text-decoration: none; font-weight: var(--wl-weight-semibold); white-space: nowrap">(844) 285-9434</a>
+<a href="#talk" class="wl-btn">Schedule Site Walk</a>
+</div>
+<div data-menu="home" hidden>
+<div class="hp-drop"><div class="wl-container hp-drop__inner">
+<div><p class="hp-menu__h">Home internet</p>
+<ul class="hp-menu-list">
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">Plans and prices<span class="cl-soon__tag">Coming soon</span></a></li>
+<li><a href="/how-it-works">How it works (fixed wireless)</a></li>
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">How to order<span class="cl-soon__tag">Coming soon</span></a></li>
+</ul></div>
+<div><p class="hp-menu__h">Where we serve</p>
+<ul class="hp-menu-list hp-menu-list--sub">
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">All areas we serve<span class="cl-soon__tag">Coming soon</span></a></li>
+<li><a href="/las-vegas">Las Vegas (with Henderson)</a></li>
+<li><a href="/phoenix">Phoenix</a></li>
+<li><a href="/los-angeles-california">Los Angeles</a></li>
+<li><a href="/lacounty">LA County $25 program</a></li>
+</ul></div>
+</div></div>
+</div>
+<div data-menu="biz" hidden>
+<div class="hp-drop"><div class="wl-container hp-drop__inner">
+<div><p class="hp-menu__h">Business</p>
+<ul class="hp-menu-list">
+<li><a href="/welink-business">Business</a></li>
+<li><a href="/apartments">Apartments &amp; Communities</a></li>
+</ul></div>
+</div></div>
+</div>
+<div data-menu="help" hidden>
+<div class="hp-drop"><div class="wl-container hp-drop__inner">
+<div><p class="hp-menu__h">Help</p>
+<ul class="hp-menu-list">
+<li><a href="/faqs">FAQ</a></li>
+<li><a href="/contact-us">Contact</a></li>
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">How to order<span class="cl-soon__tag">Coming soon</span></a></li>
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">Outage status<span class="cl-soon__tag">Coming soon</span></a> <span class="wl-confirm">[CONFIRM: proposal only, WeLink to agree]</span></li>
+</ul></div>
+</div></div>
+</div>
+</div>
+<div class="cl-mobile">
+<nav aria-label="Main" class="wl-container" style="display: flex; align-items: center; gap: var(--wl-space-3); min-height: 64px">
+<a class="wl-header__logo" href="/" style="flex: 1 1 auto"><img src="/assets/clean-line/welink-logo-primary.svg" alt="WeLink"></a>
+<a class="hp-iconbtn" href="tel:8442859434" aria-label="Call WeLink on (844) 285-9434"><img src="/assets/clean-line/icon-phone.svg" alt=""></a>
+<button class="hp-iconbtn" type="button" aria-label="Menu" aria-expanded="false" data-toggle="mob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</nav>
+<div data-menu="mob" hidden>
+<div class="hp-mob"><div class="wl-container hp-mob__inner">
+<div><p class="hp-menu__h">Home internet</p>
+<ul class="hp-menu-list">
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">Plans and prices<span class="cl-soon__tag">Coming soon</span></a></li>
+<li><a href="/how-it-works">How it works (fixed wireless)</a></li>
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">How to order<span class="cl-soon__tag">Coming soon</span></a></li>
+</ul></div>
+<div><p class="hp-menu__h">Where we serve</p>
+<ul class="hp-menu-list hp-menu-list--sub">
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">All areas we serve<span class="cl-soon__tag">Coming soon</span></a></li>
+<li><a href="/las-vegas">Las Vegas (with Henderson)</a></li>
+<li><a href="/phoenix">Phoenix</a></li>
+<li><a href="/los-angeles-california">Los Angeles</a></li>
+<li><a href="/lacounty">LA County $25 program</a></li>
+</ul></div>
+<div><p class="hp-menu__h">Business</p>
+<ul class="hp-menu-list">
+<li><a href="/welink-business">Business</a></li>
+<li><a href="/apartments">Apartments &amp; Communities</a></li>
+</ul></div>
+<div><p class="hp-menu__h">Help</p>
+<ul class="hp-menu-list">
+<li><a href="/faqs">FAQ</a></li>
+<li><a href="/contact-us">Contact</a></li>
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">How to order<span class="cl-soon__tag">Coming soon</span></a></li>
+<li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">Outage status<span class="cl-soon__tag">Coming soon</span></a> <span class="wl-confirm">[CONFIRM: proposal only, WeLink to agree]</span></li>
+</ul></div>
+<a href="#talk" class="wl-btn wl-btn--block">Schedule Site Walk</a>
+</div></div>
+</div>
+</div>
+</header>
+<div data-scrim hidden>
+<button type="button" class="hp-scrim" aria-label="Close menu" data-close></button>
+</div>
+
+<section class="ap-hero">
+<div class="wl-container">
+<div class="ap-hero__grid">
+<div class="ap-hero__copy">
+<p class="wl-eyebrow">For property managers and owners</p>
+<h1 class="wl-h1">Fast, reliable internet for your building. No capital cost to you.</h1>
+<p class="wl-lead">WeLink brings fixed wireless internet to your building and handles installation, support, and billing with residents directly. No trenching, no torn-up parking lots, no line item on your budget.</p>
+<div class="ap-row"><a href="#talk" class="wl-btn">Schedule Site Walk</a><a href="tel:8442859434" class="wl-btn wl-btn--outline">Call (844) 285-9434</a></div>
+<p>Live in a WeLink building? <a class="wl-link" href="#residents" style="min-height: 0px">Check your unit</a></p>
+</div>
+<div class="ap-hero__art" role="img" aria-label="Line drawing of an apartment building with a small WeLink antenna on the roof, receiving a coral signal from a tower on a soft horizon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto">
+<defs>
+<linearGradient id="apw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FAEE5" stop-opacity=".32"></stop><stop offset=".6" stop-color="#9FAEE5" stop-opacity=".10"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient>
+<radialGradient id="apwarm" cx=".85" cy=".9" r=".5"><stop offset="0" stop-color="#FFBE9F" stop-opacity=".35"></stop><stop offset="1" stop-color="#FFBE9F" stop-opacity="0"></stop></radialGradient>
+</defs>
+<path d="M0 262 C70 244 130 214 210 206 C300 198 380 206 450 224 C500 236 530 232 560 222 V420 H0 Z" fill="url(#apw)"></path>
+<rect x="300" y="240" width="260" height="180" fill="url(#apwarm)"></rect>
+<path d="M0 262 C70 244 130 214 210 206 C300 198 380 206 450 224 C500 236 530 232 560 222" fill="none" stroke="#9FAEE5" stroke-width="3" stroke-linecap="round"></path>
+<circle cx="92" cy="74" r="24" fill="#FFBE9F" fill-opacity=".35" stroke="#F27A57" stroke-width="3.5"></circle>
+<g fill="#FFFFFF" fill-opacity=".6" stroke="#9FAEE5" stroke-width="3" stroke-linejoin="round"><rect x="18" y="268" width="38" height="122"></rect><rect x="60" y="232" width="34" height="158"></rect><path d="M98 390 V282 L118 262 L138 282 V390"></path><rect x="372" y="280" width="30" height="110"></rect><rect x="406" y="250" width="34" height="140"></rect></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3E6CC4" stroke-width="4">
+<path d="M486 112 L462 390 M486 112 L512 390 M486 112 V390"></path><path d="M473 232 H500 M467 306 H506 M473 232 L506 306 M500 232 L467 306" stroke-width="3"></path>
+</g>
+<circle cx="486" cy="100" r="9" fill="#FFFFFF" stroke="#F27A57" stroke-width="3.5"></circle>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 390 V164 H350 V390 Z" fill="#FFFFFF" stroke="#3E6CC4" stroke-width="4"></path>
+<path d="M142 164 H358" fill="none" stroke="#3E6CC4" stroke-width="4"></path>
+<g fill="none" stroke="#3E6CC4" stroke-width="4">
+<rect x="172" y="190" width="34" height="30"></rect><rect x="233" y="190" width="34" height="30"></rect><rect x="294" y="190" width="34" height="30"></rect>
+<rect x="172" y="240" width="34" height="30"></rect><rect x="233" y="240" width="34" height="30"></rect><rect x="294" y="240" width="34" height="30"></rect>
+<rect x="172" y="290" width="34" height="30"></rect><rect x="233" y="290" width="34" height="30"></rect><rect x="294" y="290" width="34" height="30"></rect>
+<rect x="172" y="340" width="34" height="30"></rect><rect x="294" y="340" width="34" height="30"></rect>
+<path d="M234 390 V346 H266 V390"></path>
+</g>
+<g fill="none" stroke="#3E6CC4" stroke-width="4">
+<path d="M296 164 V142 H330 V164"></path>
+<path d="M175 164 V150"></path><path d="M175 150 H200 V164"></path>
+</g>
+<path d="M250 164 V122" fill="none" stroke="#3E6CC4" stroke-width="4"></path>
+<g transform="translate(250 122) scale(3.2) translate(-24 -23)" fill="none">
+<path d="M12 12q0 13 15 14Z" stroke="#3E6CC4" stroke-width="1.25"></path><path d="M18.5 19.5l7-6" stroke="#3E6CC4" stroke-width="1.25"></path><circle cx="26.5" cy="12.5" r="1.5" fill="#FFFFFF" stroke="#3E6CC4" stroke-width="1.25"></circle>
+<path d="M28.05 6.70 A6 6 0 0 1 32.30 14.05" stroke="#F27A57" stroke-width="1.1"></path><path d="M29.22 2.36 A10.5 10.5 0 0 1 36.64 15.22" stroke="#F27A57" stroke-width="1.1"></path>
+</g>
+</g>
+<path d="M468 96 C420 40 330 36 292 74" fill="none" stroke="#F27A57" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 9"></path>
+<circle cx="313" cy="142" r="6" fill="#FFFFFF" stroke="#F27A57" stroke-width="3.5"></circle>
+</svg>
+
+</div>
+</div>
+<ul class="wl-proof ap-proof">
+<li class="wl-proof__item"><img src="/assets/clean-line/icon-roof-dish.svg" alt="">Fixed wireless, not cable</li>
+<li class="wl-proof__item"><img src="/assets/clean-line/icon-price-tag.svg" alt="">No cost to the property</li>
+<li class="wl-proof__item"><img src="/assets/clean-line/icon-apartment.svg" alt="">Not exclusive</li>
+<li class="wl-proof__item"><img src="/assets/clean-line/icon-upload-download.svg" alt="">Upload as fast as download</li>
+</ul>
+</div>
+</section>
+
+<section class="wl-section">
+<div class="wl-container">
+<div class="wl-split">
+<div class="wl-split__head">
+<h2 class="wl-h2">Why do property teams choose WeLink?</h2>
+</div>
+<div class="ap-body">
+<ul class="wl-list">
+<li class="wl-list__item"><img src="/assets/clean-line/icon-price-tag.svg" alt=""><div><h3>No cost to the property</h3><p>WeLink installs the roof equipment at no cost. WeLink is paid by the residents who choose to subscribe, so nothing is billed to the property.</p></div></li>
+<li class="wl-list__item"><img src="/assets/clean-line/icon-roof-dish.svg" alt=""><div><h3>A small antenna on the roof</h3><p>The roof antenna is about 4 inches across. Inside each home, WeLink sets up a WiFi router. There is no digging.</p></div></li>
+<li class="wl-list__item"><img src="/assets/clean-line/icon-apartment.svg" alt=""><div><h3>Residents keep their choice</h3><p>The agreement isn't exclusive. We work with properties of 4 units or more.</p></div></li>
+<li class="wl-list__item"><img src="/assets/clean-line/icon-wrench.svg" alt=""><div><h3>WeLink does the work</h3><p>WeLink installs each home, supports residents and bills them directly.</p></div></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="residents" class="wl-section wl-section--tint">
+<div class="wl-container ap-body">
+<div class="wl-section__head" style="margin-bottom: 0">
+<h2 class="wl-h2">What do residents pay?</h2>
+<p class="wl-lead">Residents pay WeLink's home prices, from $70 a month on a 2-year agreement. Installation is waived.</p>
+</div>
+<div class="wl-plans">
+<div class="ap-plancol"><article class="wl-plan"><h3 class="wl-plan__name">Fast</h3><p class="wl-plan__for">Up to 500 Mbps</p><p class="wl-price">$70 <span class="wl-price__unit">a month</span></p></article><div class="ap-incl"><p class="wl-small">Included with every plan</p><ul class="ap-checks"><li><img src="/assets/clean-line/icon-check-circle.svg" alt=""><span>Uploads as fast as downloads</span></li><li><img src="/assets/clean-line/icon-check-circle.svg" alt=""><span>Unlimited data</span></li></ul></div></div>
+<div class="ap-plancol"><article class="wl-plan"><h3 class="wl-plan__name">Faster</h3><p class="wl-plan__for">Up to 1 Gig</p><p class="wl-price">$80 <span class="wl-price__unit">a month</span></p></article><div class="ap-incl"><p class="wl-small">Included with every plan</p><ul class="ap-checks"><li><img src="/assets/clean-line/icon-check-circle.svg" alt=""><span>Free professional install</span></li><li><img src="/assets/clean-line/icon-check-circle.svg" alt=""><span>A free premium router</span></li></ul></div></div>
+<div class="ap-plancol"><article class="wl-plan"><h3 class="wl-plan__name">Fastest</h3><p class="wl-plan__for">Up to 2 Gig</p><p class="wl-price">$85 <span class="wl-price__unit">a month</span></p></article><div class="ap-incl"><p class="wl-small">Included with every plan</p><ul class="ap-checks"><li><img src="/assets/clean-line/icon-check-circle.svg" alt=""><span>A 2-year price lock</span></li><li><img src="/assets/clean-line/icon-check-circle.svg" alt=""><span>A 30-day money-back guarantee</span></li></ul></div></div>
+</div>
+<p class="wl-small ap-narrow" style="margin-top: var(--wl-space-5)">Taxes included, no hidden fees. The 2-year price lock applies to the base monthly rate for 24 months from installation. <span class="wl-confirm">[CONFIRM: router, price lock and guarantee apply to apartment residents]</span></p>
+<div class="ap-la ap-narrow">
+<h3 class="wl-h3">Buildings in Los Angeles</h3>
+<p>In the LA County program areas (East LA and Boyle Heights; South LA), households on a federal or California income subsidy program can qualify for $25 / $35 / $45 a month, and residents of LA County housing authority properties qualify automatically.</p>
+<p><a class="wl-link" href="/lacounty">See the LA County program and prices</a></p>
+</div>
+<div class="wl-note">
+<div><p style="color: var(--wl-ink)"><strong>Live in a WeLink building?</strong> Check your address to see the plans and prices for your home, or call (844) 285-9434.</p></div>
+<a href="https://signup.welink.com" class="wl-btn">Check your address</a>
+</div>
+</div>
+</section>
+
+
+<section class="wl-section">
+<div class="wl-container ap-body">
+<div class="wl-section__head" style="margin-bottom: 0">
+<h2 class="wl-h2">How does a property get connected?</h2>
+<p class="wl-lead">Setup takes about 10 business days, with installation. Exact timing is confirmed during the site survey. <span class="wl-confirm">[CONFIRM: the Fact Sheet and the questions block say about 7 business days]</span></p>
+</div>
+<ol class="wl-path">
+<li class="wl-path__step"><h3>Site survey</h3><p>We confirm line of sight and map coverage across the property. <span class="wl-confirm">[CONFIRM: whether a site walk is part of this step, and what it covers]</span></p></li>
+<li class="wl-path__step"><h3>Short agreement</h3><p>Roof access and permission to market to your residents.</p></li>
+<li class="wl-path__step"><h3>Equipment install</h3><p>Our crew mounts and tests the gear, with minimal resident disruption.</p></li>
+<li class="wl-path__step"><h3>Residents sign up</h3><p>They pick a plan and book their own installation time, weekends included.</p></li>
+</ol>
+</div>
+</section>
+
+
+<section id="talk" class="wl-section wl-section--tint">
+<div class="wl-container">
+<div class="wl-split">
+<div class="wl-split__head">
+<h2 class="wl-h2">Let's walk the property</h2>
+<p class="wl-lead">Fifteen minutes on site tells us whether your building qualifies and what coverage would look like.</p>
+</div>
+<div class="ap-walk">
+<div class="ap-walk__form">
+<div class="wl-card">
+<form class="ap-form" onsubmit="return false">
+<label class="ap-field" for="ap-name">Name<input id="ap-name" type="text" name="name" autocomplete="name"></label>
+<label class="ap-field" for="ap-title">Title<input id="ap-title" type="text" name="title" autocomplete="organization-title"></label>
+<label class="ap-field" for="ap-company">Management company<input id="ap-company" type="text" name="company" autocomplete="organization"></label>
+<label class="ap-field" for="ap-property">Property name<input id="ap-property" type="text" name="property"></label>
+<label class="ap-field ap-field--full" for="ap-address">Property address<input id="ap-address" type="text" name="address" autocomplete="street-address"></label>
+<label class="ap-field" for="ap-units">Number of units<input id="ap-units" type="text" name="units" inputmode="numeric"></label>
+<label class="ap-field" for="ap-email">Email<input id="ap-email" type="email" name="email" autocomplete="email"></label>
+<label class="ap-field" for="ap-phone">Phone<input id="ap-phone" type="tel" name="phone" autocomplete="tel"></label>
+<div class="ap-row" style="flex: 1 1 100%"><button type="submit" class="wl-btn">Schedule Site Walk</button><span>Or call customer care on <a class="wl-link" href="tel:8442859434" style="min-height: 0">(844) 285-9434</a>.</span></div>
+</form>
+</div>
+<p class="wl-small" style="margin-top: var(--wl-space-4)">Service needs a clear view from the roof to WeLink's network (line of sight) and can differ from building to building. Prices are for residential service on a 2-year agreement, taxes and fees included.</p>
+<p class="wl-small" style="margin-top: var(--wl-space-2)">In Los Angeles: Service made possible in part through funding from the American Rescue Plan Act, from the County of Los Angeles, and from a grant for Local Agency Technical Assistance from a program administered by the California Public Utilities Commission.</p>
+</div>
+<aside class="ap-walk__side" aria-label="Contact">
+<div class="wl-card ap-contact">
+<img class="ap-contact__photo" src="/assets/clean-line/david-criswell.jpg" alt="David Criswell, MDU Specialist at WeLink">
+<div>
+<p class="ap-contact__name">David Criswell</p>
+<p>MDU Specialist</p>
+<p>Direct line: <a class="wl-link" href="tel:9167409738" style="min-height: 0">(916) 740-9738</a></p>
+<p>Property team: <a class="wl-link" href="tel:8442859434" style="min-height: 0">(844) 285-9434</a></p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wl-section">
+<div class="wl-container">
+<div class="wl-split">
+<div class="wl-split__head wl-split__head--sticky">
+<h2 class="wl-h2">Questions from property teams</h2>
+<p><a class="wl-link" href="/faqs">See all questions</a></p>
+</div>
+<ul class="wl-qa">
+<li class="wl-qa__item"><h3>Does the property pay anything?</h3><p>No. WeLink installs the roof equipment at no cost, and residents pay for their own service.</p></li>
+<li class="wl-qa__item"><h3>Is the agreement exclusive?</h3><p>No. Residents choose, and can keep their current provider.</p></li>
+<li class="wl-qa__item"><h3>Is there a minimum number of units?</h3><p>Yes, 4 units.</p></li>
+<li class="wl-qa__item"><h3>What goes on the roof?</h3><p>A small antenna, about 4 inches across. WeLink installs a WiFi router inside each home. <span class="wl-confirm">[CONFIRM: how the antenna is mounted, what power it needs, and who repairs any roof damage]</span></p></li>
+<li class="wl-qa__item"><h3>Will every home get service?</h3><p>Service needs a clear view from the roof to WeLink's network, so it can differ from building to building. The address check is the only reliable answer for an address.</p></li>
+<li class="wl-qa__item"><h3>Who handles resident support and billing?</h3><p>WeLink, directly with each resident. Residents call (844) 285-9434 or email support@welink.com. Las Vegas and Phoenix: Monday to Friday, 6am to 10pm MST. Los Angeles: 24/7. <span class="wl-confirm">[CONFIRM: that your onsite team takes no internet calls]</span></p></li>
+<li class="wl-qa__item"><h3>What do residents pay?</h3><p>Home prices, from $70 a month on a 2-year agreement, with installation waived.</p></li>
+<li class="wl-qa__item"><h3>How long does setup take?</h3><p>About 7 business days, with installation.</p></li>
+</ul>
+</div>
+</div>
+</section>
+<footer class="wl-footer">
+<div class="wl-container">
+<div class="wl-footer__grid ap-footer-grid">
+<div>
+<a class="wl-footer__logo" href="/"><img src="/assets/clean-line/welink-logo-reverse.svg" alt="WeLink"></a>
+<p style="margin-top: var(--wl-space-3)">Fixed wireless internet for Las Vegas, Phoenix and Los Angeles. Fixed wireless, not cable.</p>
+</div>
+<div>
+<p class="ap-foot-h">Internet</p>
+<ul><li><a href="/">Home internet</a></li><li><a href="/welink-business">Business</a></li><li><a href="/apartments">Apartments and communities</a></li><li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">Plans and prices<span class="cl-soon__tag">Coming soon</span></a></li></ul>
+</div>
+<div>
+<p class="ap-foot-h">Where we serve</p>
+<ul><li><a href="/las-vegas">Las Vegas (incl. Henderson)</a></li><li><a href="/phoenix">Phoenix</a></li><li><a href="/los-angeles-california">Los Angeles</a></li></ul>
+</div>
+<div>
+<p class="ap-foot-h">Help</p>
+<ul><li><a href="tel:8442859434">(844) 285-9434</a></li><li><a href="mailto:support@welink.com">support@welink.com</a></li><li><a href="/faqs">FAQs</a></li><li><a href="https://customer-portal.welink.com/">My account</a></li><li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">Broadband labels<span class="cl-soon__tag">Coming soon</span></a></li><li><a class="cl-soon" aria-disabled="true" title="Not on the review site yet">Español<span class="cl-soon__tag">Coming soon</span></a></li></ul>
+</div>
+</div>
+<p class="wl-footer__base">© All rights reserved | WeLink Communications, Inc</p>
+</div>
+</footer>
+
+<div class="cl-mobile">
+<div class="ap-sticky cl-bar" data-bar role="region" aria-label="Schedule Site Walk">
+<a class="wl-btn" href="#talk">Schedule Site Walk</a>
+<a class="ap-sticky__icon" href="tel:8442859434" aria-label="Call WeLink on (844) 285-9434"><img src="/assets/clean-line/icon-phone.svg" alt=""></a>
+<button type="button" class="ap-sticky__icon" aria-label="Hide this bar" data-hidebar><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</div>
+
+</div>
+<script src="/assets/clean-line/site.js"></script>
+</body>
+</html>
