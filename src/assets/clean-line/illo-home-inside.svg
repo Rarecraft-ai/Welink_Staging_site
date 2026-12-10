@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 600 300" width="600" height="300" role="img" aria-labelledby="t"><title id="t">Inside a home with WeLink: one person on a video call on the sofa, one gaming in front of the TV, with a WiFi router and a small antenna on the roof</title>
+
+<defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FAEE5" stop-opacity=".30"></stop><stop offset=".6" stop-color="#9FAEE5" stop-opacity=".10"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient></defs>
+<rect y="-14" width="600" height="300" fill="#FFFFFF"></rect>
+<path d="M24 262 V66 L300 16 L576 66 V262 Z" fill="url(#hw)"></path>
+<g fill="none" stroke="#3E6CC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 262 V66 L300 16 L576 66 V262"></path>
+<path d="M10 262 H590"></path>
+<path d="M420 39 V20 M410 26 H430"></path>
+<rect x="60" y="88" width="90" height="62" fill="#FFFFFF"></rect><path d="M105 88 V150 M60 119 H150" stroke-opacity=".6"></path>
+<rect x="58" y="168" width="174" height="40" rx="10" fill="#FFFFFF"></rect>
+<rect x="50" y="200" width="190" height="44" rx="10" fill="#FFFFFF"></rect>
+<rect x="40" y="190" width="24" height="56" rx="8" fill="#FFFFFF"></rect><rect x="226" y="190" width="24" height="56" rx="8" fill="#FFFFFF"></rect>
+<path d="M70 246 V258 M220 246 V258"></path>
+<circle cx="110" cy="160" r="14" fill="#FFFFFF"></circle>
+<path d="M90 214 C90 184 130 184 130 214" fill="#FFFFFF"></path>
+<path d="M124 198 L140 202"></path>
+<path d="M120 205 H180"></path>
+<path d="M262 236 H292 L287 262 H267 Z" fill="#FFFFFF"></path>
+<path d="M277 236 C270 215 260 205 250 200 M277 236 C278 212 284 200 294 190 M277 236 C285 222 298 218 308 220"></path>
+<rect x="330" y="214" width="86" height="30" rx="8" fill="#FFFFFF"></rect><rect x="326" y="168" width="22" height="76" rx="8" fill="#FFFFFF"></rect><path d="M342 244 V258 M406 244 V258"></path>
+<circle cx="378" cy="170" r="14" fill="#FFFFFF"></circle>
+<path d="M358 216 C356 192 398 190 400 216" fill="#FFFFFF"></path>
+<path d="M394 202 L414 206"></path>
+<rect x="412" y="200" width="18" height="11" rx="4" fill="#FFFFFF"></rect>
+<path d="M444 262 V118 C444 100 436 92 424 94"></path><path d="M408 104 Q422 84 436 104 Z" fill="#FFFFFF"></path>
+<rect x="452" y="232" width="110" height="30" rx="3" fill="#FFFFFF"></rect>
+<path d="M506 212 V232"></path>
+<rect x="458" y="148" width="98" height="64" rx="5" fill="#FFFFFF"></rect>
+<rect x="466" y="156" width="82" height="48" rx="2" fill="#E4E9F7" stroke-width="2"></rect>
+<rect x="470" y="222" width="28" height="10" rx="3" fill="#FFFFFF"></rect>
+</g>
+<g fill="none" stroke="#F27A57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="412" y="6" width="16" height="14" rx="3" fill="#FFFFFF"></rect>
+<path d="M436 10 a10 10 0 0 1 0 14 M444 4 a18 18 0 0 1 0 26"></path>
+<circle cx="128" cy="104" r="9"></circle>
+<rect x="132" y="168" width="44" height="32" rx="3" fill="#FFE9E0" fill-opacity=".6"></rect>
+<circle cx="154" cy="179" r="5"></circle><path d="M145 196 C147 189 161 189 163 196"></path>
+<path d="M190 152 V132 M184 138 L190 132 L196 138 M204 132 V152 M198 146 L204 152 L210 146"></path>
+<path d="M362 170 C362 150 394 150 394 170"></path>
+<path d="M472 198 L490 178 L503 191 L516 179 L542 198"></path>
+<path d="M422 108 V116"></path>
+<path d="M477 216 a7 7 0 0 1 14 0 M472 212 a12 12 0 0 1 24 0"></path>
+</g>
+</svg>
