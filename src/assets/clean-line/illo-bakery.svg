@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img" aria-labelledby="t"><title id="t">A small bakery with WeLink: a bread sign, an awning, a window of baked goods, the owner in the doorway, a small antenna on the roof linked to a WeLink tower</title>
+
+<defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FAEE5" stop-opacity=".30"></stop><stop offset=".6" stop-color="#9FAEE5" stop-opacity=".10"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient></defs>
+<rect width="600" height="300" fill="#FFFFFF"></rect>
+<path d="M0 176 C150 140 300 152 420 134 C500 124 560 130 600 118 V262 H0 Z" fill="url(#bw)"></path>
+<path d="M0 176 C150 140 300 152 420 134 C500 124 560 130 600 118" fill="none" stroke="#9FAEE5" stroke-width="3" stroke-linecap="round"></path>
+<g fill="none" stroke="#9FAEE5" stroke-width="3" stroke-linejoin="round"><rect x="20" y="168" width="64" height="94" fill="#FFFFFF"></rect><path d="M34 186 h14 M58 186 h14 M34 210 h14 M58 210 h14"></path></g>
+<g fill="none" stroke="#3E6CC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 262 H590"></path><path d="M10 276 H590" stroke-opacity=".35"></path>
+<path d="M112 262 C117 212 120 164 118 120"></path>
+<path d="M118 120 C100 92 70 100 58 150 M118 120 C106 98 86 92 72 102 M118 120 C132 94 158 92 172 106 M118 120 C142 102 168 118 178 154"></path>
+<rect x="150" y="84" width="280" height="178" fill="#FFFFFF"></rect>
+<path d="M140 110 H440"></path>
+<path d="M160 140 H420 L432 166 H148 Z" fill="#FFFFFF"></path>
+<path d="M188 140 L184 166 M216 140 L214 166 M244 140 L243 166 M272 140 V166 M300 140 V166 M328 140 V166 M356 140 L357 166 M384 140 L386 166 M412 140 L416 166" stroke-opacity=".5"></path>
+<rect x="170" y="182" width="150" height="66" fill="#FFFFFF"></rect>
+<path d="M170 206 H320 M170 230 H320" stroke-opacity=".5"></path>
+<rect x="340" y="182" width="66" height="80" fill="#FFFFFF"></rect>
+<circle cx="373" cy="204" r="11" fill="#FFFFFF"></circle>
+<path d="M356 262 V238 C356 220 390 220 390 238 V262" fill="#FFFFFF"></path>
+<path d="M400 84 V60 M390 66 H410"></path>
+<path d="M506 262 L520 122 L534 262 M510 222 H530 M514 186 H526"></path>
+<path d="M446 262 L450 242 H472 L476 262 M461 242 C456 228 450 222 444 220 M461 242 C462 226 466 218 474 212"></path>
+</g>
+<g fill="none" stroke="#F27A57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="540" cy="52" r="24"></circle>
+<rect x="244" y="88" width="92" height="20" rx="10" fill="#FFFFFF"></rect>
+<path d="M276 103 C276 92 304 92 304 103 Z" fill="#FFE9E0" fill-opacity=".6"></path><path d="M284 98 l3 -3 M291 98 l3 -3 M298 99 l2 -2"></path>
+<path d="M148 166 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0 a14.2 14.2 0 0 0 28.4 0"></path>
+<ellipse cx="190" cy="200" rx="10" ry="5"></ellipse><ellipse cx="216" cy="200" rx="10" ry="5"></ellipse><ellipse cx="242" cy="200" rx="10" ry="5"></ellipse><ellipse cx="268" cy="200" rx="10" ry="5"></ellipse><ellipse cx="296" cy="200" rx="10" ry="5"></ellipse>
+<circle cx="190" cy="224" r="5"></circle><circle cx="210" cy="224" r="5"></circle><circle cx="230" cy="224" r="5"></circle><circle cx="262" cy="224" r="5"></circle><circle cx="282" cy="224" r="5"></circle><circle cx="302" cy="224" r="5"></circle>
+<path d="M364 228 H382 V252 H364 Z" fill="#FFE9E0" fill-opacity=".6"></path>
+<rect x="392" y="44" width="16" height="14" rx="3" fill="#FFFFFF"></rect>
+<path d="M514 116 C480 72 444 52 414 50" stroke-dasharray="8 8"></path>
+<circle cx="520" cy="118" r="6" fill="#FFFFFF"></circle>
+</g>
+<g fill="none" stroke="#3E6CC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M430 118 H470 M440 118 V128 M462 118 V128"></path><rect x="430" y="128" width="42" height="34" rx="8" fill="#FFFFFF"></rect></g>
+<g fill="none" stroke="#F27A57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M438 153 C438 136 464 136 464 153 Z" fill="#FFE9E0" fill-opacity=".6"></path><path d="M445 145 l4 -4 M452 145 l4 -4 M459 147 l3 -3"></path></g>
+</svg>
