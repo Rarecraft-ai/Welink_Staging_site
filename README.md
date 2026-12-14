@@ -41,6 +41,7 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
   moving headline are added at build time by [`build/media.mjs`](build/media.mjs) from
   `src/canvas/media.json` (`node build/extract-media.mjs` refreshes it from the snapshot), so a
   re-import does not lose them. `BRAND=off` ignores the Canvas pages.
+- **Brand kit, Draft 3 (14 Dec 2026):** `build/kit.mjs` and `src/assets/canvas-kit.css` apply it to the Canvas pages at build time: Banana Grotesk from WeLink's CDN, no gradients behind words or on cards, the kit logos and ground, footer hours, the "Not here yet" address state, and the kit's wording ("No data caps", not "Unlimited"). Kit files are in `src/assets/brand-kit/`.
 - **Copy or layout changes on one page:** edit that file in `src/pages/`.
 - **Preview locally:** `node build/dev.mjs`, then open http://localhost:3000. It rebuilds and
   reloads the page every time a file in `src/`, `build/` or `agentic/schema/` changes. Deploy to

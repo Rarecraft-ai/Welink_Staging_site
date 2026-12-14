@@ -15,7 +15,7 @@ WeLink is a fixed wireless internet provider. It is not a fiber provider and doe
 - Fast (up to 500 Mbps): $70 a month on a 2-year agreement, $75 a month month to month
 - Faster (up to 1 Gig): $80 a month on a 2-year agreement, $85 a month month to month
 - Fastest (up to 2 Gig): $85 a month on a 2-year agreement, $95 a month month to month
-- Upload as fast as download. Unlimited data, with no caps, throttling or overage fees.
+- Upload as fast as download. No data caps, throttling or overage fees.
 - The monthly price stays the same for 24 months from installation. Early termination: $10 for each month left on a 2-year agreement.
 - Current promotions for new customers: free installation, first router free and a 30-day money-back guarantee from activation.
 - Equipment: rooftop receiver, modem, WiFi router with mesh and parental controls, at no charge. Customers may use their own router. Second and third routers $10 a month each.
@@ -35,7 +35,7 @@ WeLink is a fixed wireless internet provider. It is not a fiber provider and doe
 - 1 Gig Business Internet: $139 a month on a 2-year agreement, $149 a month month to month. Upload as fast as download. Taxes included.
 - LA County program areas: $99 a month on both terms, for businesses whose headquarters office is within the WeLink Community Broadband Network area.
 - One-time installation fee: $99.
-- Included: WeLink Business Care (no truck roll fees, Tier 1 support, priority service), WiFi equipment, backup power device, unlimited data.
+- Included: WeLink Business Care (no truck roll fees, Tier 1 support, priority service), WiFi equipment, backup power device, no data caps.
 - Static IP: optional, $10 a month. Business phone: Ooma Office from $19.95 per user a month, billed by Ooma. Streaming TV: MyBundle TV, billed by each streaming service.
 - Sign-up: same address check and sign-up as homes. No quote form. Details: https://www.welink.com/welink-business
 

@@ -20,6 +20,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyBrand, BRAND_HEAD, writeTokenVars } from "./brand.mjs";
 import { applyMedia, MEDIA_HEAD } from "./media.mjs";
+import { applyKit, KIT_HEAD } from "./kit.mjs";
 
 // The brand layer (build/brand.mjs + src/assets/brand.css): the Clean line brand kit.
 // BRAND=off builds the plain copy of the live site.
@@ -138,7 +139,7 @@ for (const { file, rel, canvas } of entries) {
 
   let html = fs.readFileSync(file, "utf8");
   if (!html.includes("</head>")) throw new Error(`${rel}: no </head>`);
-  if (canvas) html = applyMedia(html, urlPath);
+  if (canvas) html = applyKit(applyMedia(html, urlPath));
   else if (BRAND) html = applyBrand(html, urlPath); // first, so titles and Open Graph use the new wording
 
   const inject = [
@@ -148,6 +149,7 @@ for (const { file, rel, canvas } of entries) {
     BRAND && !canvas ? BRAND_HEAD : "",
     BRAND && !canvas ? `<link rel="stylesheet" href="/assets/brand.css">` : "",
     canvas ? MEDIA_HEAD : "",
+    canvas ? KIT_HEAD : "",
     sitewide,
     pageSchema,
   ].filter(Boolean).join("\n");
