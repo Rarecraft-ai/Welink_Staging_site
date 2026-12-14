@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Business page v4: desktop (Clean line kit)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/bbe2328f46d82440c663fa95e1d2175e">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;900&display=swap">
+<style>
+body{margin:0}
+.biz-actions{display:flex;flex-wrap:wrap;gap:var(--wl-space-3);align-items:center}
+.biz-col{display:flex;flex-direction:column;gap:var(--wl-space-5)}
+.biz-narrow{max-width:820px}
+.biz-table{border-collapse:collapse;width:100%;max-width:820px;background:var(--wl-white);border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-card);font-size:1.125rem;color:var(--wl-ink)}
+.biz-table th,.biz-table td{text-align:left;padding:14px 18px;border-bottom:var(--wl-border-width) solid var(--wl-rule)}
+.biz-table thead th{background:var(--wl-panel);font-weight:var(--wl-weight-semibold)}
+.biz-table tbody th{font-weight:var(--wl-weight-semibold)}
+.biz-table tbody tr:last-child th,.biz-table tbody tr:last-child td{border-bottom:0}
+.biz-table .biz-num{font-size:1.5rem;font-weight:var(--wl-weight-bold);color:var(--wl-ink)}
+.biz-lapr{margin:0}
+.biz-note{font-size:var(--wl-text-small);color:var(--wl-body)}
+.biz-two{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:var(--wl-space-7);align-items:start}
+@media (max-width: 900px){.biz-two{grid-template-columns:repeat(1, minmax(0, 1fr))}}
+.biz-included > * + *{margin-top:var(--wl-space-4)}
+.biz-checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--wl-space-3)}
+.biz-checks li{display:flex;gap:var(--wl-space-3);align-items:flex-start;color:var(--wl-ink)}
+.biz-checks img{width:24px;height:24px;flex:none;margin-top:2px}
+.biz-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--wl-space-6)}
+.biz-footer-col{display:flex;flex-direction:column;gap:var(--wl-space-2)}
+.biz-footer-head{font-weight:var(--wl-weight-bold);font-size:var(--wl-text-eyebrow);letter-spacing:var(--wl-tracking-eyebrow);text-transform:uppercase}
+.hp-hdr{position:relative;z-index:30}
+@media (min-width:901px){.hp-hdr{position:sticky;top:0}}
+.wl-page{position:relative}
+.biz-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--wl-space-7);align-items:start}
+.biz-plan__main,.biz-plan__side{display:flex;flex-direction:column;gap:var(--wl-space-4)}
+.biz-plan__side .wl-plan__list{border-top:0;padding-top:0}
+@media (max-width:900px){.biz-plan{grid-template-columns:minmax(0,1fr);gap:var(--wl-space-4)}.biz-plan__side .wl-plan__list{border-top:var(--wl-border-width) solid var(--wl-rule);padding-top:var(--wl-space-4)}}
+.biz-sticky{position:absolute;left:0;right:0;top:772px;z-index:25;display:flex;align-items:center;gap:var(--wl-space-2);padding:var(--wl-space-3) var(--wl-space-4);background:var(--wl-white);border-top:var(--wl-border-width) solid var(--wl-rule);box-shadow:0 -4px 16px rgba(20,40,75,0.08)}
+.biz-sticky .wl-btn{flex:1 1 auto}
+.biz-sticky__icon{flex:none;width:48px;height:48px;display:grid;place-items:center;border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-sm);background:var(--wl-white);color:var(--wl-ink);padding:0}
+.biz-sticky__icon img{width:28px;height:28px}
+.hp-nav{display:flex;gap:var(--wl-space-5);margin-left:auto;align-items:center}
+.wl-page .hp-nav__top{appearance:none;background:none;border:0;padding:0 var(--wl-space-1);font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--wl-ink);font-weight:var(--wl-weight-medium);font-size:1rem;min-height:44px}
+.hp-nav__top svg{width:14px;height:14px;transition:transform .15s}
+.wl-page .hp-nav__top.is-open{color:var(--wl-line-blue)}
+.hp-nav__top.is-open svg{transform:rotate(180deg)}
+.hp-nav__top--current{box-shadow:inset 0 -3px 0 var(--wl-draw-accent)}
+.hp-drop{position:absolute;left:0;right:0;top:100%;background:var(--wl-white);border-top:var(--wl-border-width) solid var(--wl-rule);border-bottom:var(--wl-border-width) solid var(--wl-rule);box-shadow:var(--wl-shadow-card)}
+.hp-drop__inner{display:flex;flex-wrap:wrap;gap:var(--wl-space-8);padding-top:var(--wl-space-5);padding-bottom:var(--wl-space-6)}
+.wl-page .hp-menu__h{font-size:var(--wl-text-eyebrow);font-weight:var(--wl-weight-bold);letter-spacing:var(--wl-tracking-eyebrow);text-transform:uppercase;color:var(--wl-line-blue);margin-bottom:var(--wl-space-3)}
+.hp-menu-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--wl-space-2)}
+.wl-page .hp-menu-list a{color:var(--wl-ink);text-decoration:none;font-weight:var(--wl-weight-semibold)}
+.wl-page .hp-menu-list a:hover{color:var(--wl-line-blue)}
+.wl-page .hp-menu-list--sub a{font-weight:var(--wl-weight-regular)}
+.hp-scrim{position:fixed;inset:0;z-index:20;background:rgba(20,40,75,0.06);border:0;padding:0;margin:0;cursor:default}
+.hp-iconbtn{width:44px;height:44px;border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-sm);background:var(--wl-white);color:var(--wl-ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.hp-iconbtn img{width:28px;height:28px}
+.hp-mob{position:absolute;left:0;right:0;top:100%;background:var(--wl-white);border-top:var(--wl-border-width) solid var(--wl-rule);border-bottom:var(--wl-border-width) solid var(--wl-rule);box-shadow:var(--wl-shadow-card);padding:var(--wl-space-5) 0 var(--wl-space-6)}
+.hp-mob__inner{display:flex;flex-direction:column;gap:var(--wl-space-5)}
+</style>
+</helmet>
+<div class="wl-page">
+
+<header class="wl-header hp-hdr">
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<div class="wl-container wl-header__inner">
+<a class="wl-header__logo" href="Main.dc.html"><img src="/_blob/370db92a3186d6aacdd00c93a5675edd" alt="WeLink"></a>
+<nav class="hp-nav" aria-label="Main">
+<button type="button" class="hp-nav__top {{ homeCls }}" aria-expanded="{{ homeExp }}" onClick="{{ toggleHome }}">Home internet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="hp-nav__top hp-nav__top--current {{ bizCls }}" aria-current="page" aria-expanded="{{ bizExp }}" onClick="{{ toggleBiz }}">Business <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="hp-nav__top {{ helpCls }}" aria-expanded="{{ helpExp }}" onClick="{{ toggleHelp }}">Help <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</nav>
+<a href="tel:8442859434" style="color: var(--wl-ink); text-decoration: none; font-weight: var(--wl-weight-semibold); white-space: nowrap">(844) 285-9434</a>
+<a href="#" class="wl-btn">Check my address</a>
+</div>
+<sc-if value="{{ homeOpen }}" hint-placeholder-val="{{ false }}">
+<div class="hp-drop"><div class="wl-container hp-drop__inner">
+<div><p class="hp-menu__h">Home internet</p>
+<ul class="hp-menu-list">
+<li><a href="Plans.dc.html">Plans and prices</a></li>
+<li><a href="#">How it works (fixed wireless)</a></li>
+<li><a href="#">How to order</a></li>
+</ul></div>
+<div><p class="hp-menu__h">Where we serve</p>
+<ul class="hp-menu-list hp-menu-list--sub">
+<li><a href="#">All areas we serve</a></li>
+<li><a href="LasVegas.dc.html">Las Vegas (with Henderson)</a></li>
+<li><a href="#">Phoenix</a></li>
+<li><a href="#">Los Angeles</a></li>
+<li><a href="#">LA County $25 program</a></li>
+</ul></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ bizOpen }}" hint-placeholder-val="{{ false }}">
+<div class="hp-drop"><div class="wl-container hp-drop__inner">
+<div><p class="hp-menu__h">Business</p>
+<ul class="hp-menu-list">
+<li><a href="Business.dc.html">Business</a></li>
+<li><a href="Apartments.dc.html">Apartments &amp; Communities</a></li>
+</ul></div>
+</div></div>
+</sc-if>
+<sc-if value="{{ helpOpen }}" hint-placeholder-val="{{ false }}">
+<div class="hp-drop"><div class="wl-container hp-drop__inner">
+<div><p class="hp-menu__h">Help</p>
+<ul class="hp-menu-list">
+<li><a href="Faq.dc.html">FAQ</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="#">How to order</a></li>
+<li><a href="#">Outage status</a> <span class="wl-confirm">[CONFIRM: proposal only, WeLink to agree]</span></li>
+</ul></div>
+</div></div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Main" class="wl-container" style="display: flex; align-items: center; gap: var(--wl-space-3); min-height: 64px">
+<a class="wl-header__logo" href="Main.dc.html" style="flex: 1 1 auto"><img src="/_blob/370db92a3186d6aacdd00c93a5675edd" alt="WeLink"></a>
+<a class="hp-iconbtn" href="tel:8442859434" aria-label="Call WeLink on (844) 285-9434"><img src="/_blob/c5463e0f7ec813b1e1132397180ebc33" alt=""></a>
+<button class="hp-iconbtn" type="button" aria-label="Menu" aria-expanded="{{ mobExp }}" onClick="{{ toggleMob }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</nav>
+<sc-if value="{{ mobOpen }}" hint-placeholder-val="{{ false }}">
+<div class="hp-mob"><div class="wl-container hp-mob__inner">
+<div><p class="hp-menu__h">Home internet</p>
+<ul class="hp-menu-list">
+<li><a href="Plans.dc.html">Plans and prices</a></li>
+<li><a href="#">How it works (fixed wireless)</a></li>
+<li><a href="#">How to order</a></li>
+</ul></div>
+<div><p class="hp-menu__h">Where we serve</p>
+<ul class="hp-menu-list hp-menu-list--sub">
+<li><a href="#">All areas we serve</a></li>
+<li><a href="LasVegas.dc.html">Las Vegas (with Henderson)</a></li>
+<li><a href="#">Phoenix</a></li>
+<li><a href="#">Los Angeles</a></li>
+<li><a href="#">LA County $25 program</a></li>
+</ul></div>
+<div><p class="hp-menu__h">Business</p>
+<ul class="hp-menu-list">
+<li><a href="Business.dc.html">Business</a></li>
+<li><a href="Apartments.dc.html">Apartments &amp; Communities</a></li>
+</ul></div>
+<div><p class="hp-menu__h">Help</p>
+<ul class="hp-menu-list">
+<li><a href="Faq.dc.html">FAQ</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="#">How to order</a></li>
+<li><a href="#">Outage status</a> <span class="wl-confirm">[CONFIRM: proposal only, WeLink to agree]</span></li>
+</ul></div>
+<a href="#" class="wl-btn wl-btn--block">Check my address</a>
+</div></div>
+</sc-if>
+</sc-if>
+</header>
+<sc-if value="{{ anyOpen }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="hp-scrim" aria-label="Close menu" onClick="{{ closeAll }}"></button>
+</sc-if>
+
+<section class="wl-section" style="padding-top: var(--wl-space-6); padding-bottom: var(--wl-space-6)">
+<div class="wl-container">
+<div style="display: flex; flex-wrap: wrap; gap: var(--wl-space-7); align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: var(--wl-space-5)">
+<h1 class="wl-h1">Business internet built for a full day's work</h1>
+<p class="wl-lead">Video calls that don't freeze. Files that send fast. No data limits, no overage bills.</p>
+<div class="biz-actions">
+<a class="wl-btn" href="#">Check your address</a>
+<a class="wl-btn wl-btn--outline" href="tel:8442859434">Call (844) 285-9434</a>
+</div>
+</div>
+<div role="img" aria-label="Line drawing of a small business with a WeLink antenna on its roof, signal arcs from a nearby tower and a palm, on a soft horizon" style="flex: 1 1 320px; min-width: 0; max-width: 400px; margin: 0 auto; position: relative; padding-bottom: var(--wl-space-4)">
+<img src="/_blob/ea426d48940ffff0332319cfd251ec81" alt="" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%">
+<img src="/_blob/265ba8d09a98873c9d45fa555280420d" alt="" style="position: absolute; top: 0; right: 4%; width: 15%">
+<img src="/_blob/33edaf6bcfbfd2fc4288b7aa39628b65" alt="" style="position: relative; width: 82%; margin: 0 auto">
+<div style="position: relative; display: flex; align-items: flex-end; justify-content: center; gap: var(--wl-space-3)">
+<img src="/_blob/88fb1343c0ec1c70b42b0357988db3fe" alt="" style="width: 16%">
+<img src="/_blob/96cc7ac9f8b7699eaad2792ceda0a0d2" alt="" style="width: 46%">
+<img src="/_blob/6b0c0f0aa1cea02bc43df83cf2517a12" alt="" style="width: 18%">
+</div>
+</div>
+</div>
+<ul class="wl-proof" style="margin-top: var(--wl-space-5)">
+<li class="wl-proof__item"><img src="/_blob/199924fbc779c4af2d3bd5a9c333914a" alt="">Fixed wireless, not cable</li>
+<li class="wl-proof__item"><img src="/_blob/47c052db7c0d65f16c17c5643fc12fa5" alt="">Fast installation</li>
+<li class="wl-proof__item"><img src="/_blob/fe7e55d1a391e4191329abb8425685de" alt="">Unlimited data</li>
+<li class="wl-proof__item"><img src="/_blob/5c206261de9aef6a034682d15356d2c6" alt="">Upload as fast as download</li>
+</ul>
+</div>
+</section>
+<section class="wl-section">
+<div class="wl-container biz-col">
+<div class="wl-section__head" style="margin-bottom: 0">
+<p class="wl-eyebrow">Unleash the perks</p>
+<h2 class="wl-h2">Everything your business needs to stay connected.</h2>
+<p class="wl-lead">Small businesses deserve an internet connection that keeps up with their needs. WeLink delivers a better option built for growing businesses, with fair pricing, fast speeds, and dependable service designed to keep you connected so you can focus on running your business.</p>
+</div>
+<ul class="wl-list">
+<li class="wl-list__item"><img src="/_blob/1a0b7188e536684fe6871812175d9290" alt=""><div><h3>Lightning-fast speed</h3><p>Get ultra-fast 1 Gig internet delivered through our fixed wireless network. No long wait times.</p></div></li>
+<li class="wl-list__item"><img src="/_blob/5c206261de9aef6a034682d15356d2c6" alt=""><div><h3>Equal upload speed</h3><p>Send large files, host video calls, and run cloud apps with reliable speeds that keep your business moving.</p></div></li>
+<li class="wl-list__item"><img src="/_blob/fe7e55d1a391e4191329abb8425685de" alt=""><div><h3>Unlimited data</h3><p>Power your business with unlimited internet, without worrying about data caps, throttling, or overage fees.</p></div></li>
+<li class="wl-list__item"><img src="/_blob/c84e88d5ce0d278b4874689f3dc08ea3" alt=""><div><h3>Transparent pricing</h3><p>$139/mo on a 2-year agreement or $149/mo month to month, with taxes included and no hidden fees. <span class="wl-confirm">[CONFIRM: that the price won't change; the Fact Sheet gives the 24-month price lock for homes only (Dennis)]</span></p></div></li>
+<li class="wl-list__item"><img src="/_blob/47c052db7c0d65f16c17c5643fc12fa5" alt=""><div><h3>Fast installation</h3><p>No long waits or complex setups. We'll get your business connected fast, so you can stay focused on what matters.</p></div></li>
+<li class="wl-list__item"><img src="/_blob/627492fbb1bb4e56109ba9167e07d83a" alt=""><div><h3>WeLink Business Care</h3><p>Every plan includes WeLink Business Care: no truck roll fees, Tier 1 support, and priority service. <span class="wl-confirm">[CONFIRM: that "no truck roll fees" means no charge for technician visits]</span></p></div></li>
+<li class="wl-list__item"><img src="/_blob/b1bd7ca1bf8ba581b753cb71acfc7d88" alt=""><div><h3>Backup power</h3><p>A backup power device comes with your plan to keep your business online during outages. <span class="wl-confirm">[CONFIRM: how long it keeps you online in a power cut (Kelly Lee)]</span></p></div></li>
+</ul>
+</div>
+</section>
+<section id="plan" class="wl-section wl-section--tint">
+<div class="wl-container biz-col">
+<div class="wl-section__head" style="margin-bottom: 0">
+<h2 class="wl-h2">One simple plan for your business</h2>
+</div>
+<div class="wl-plans" style="grid-template-columns: minmax(0, 1fr)">
+<article class="wl-plan wl-plan--pick">
+<div class="biz-plan">
+<div class="biz-plan__main">
+<h3 class="wl-plan__name">1 Gig Business Internet</h3>
+<p class="wl-plan__for">Ideal for small offices, shops, and startups that need reliable internet for day-to-day operations. Great for video calls, cloud apps, and point-of-sale systems. <span class="wl-confirm">[CONFIRM: that point-of-sale systems work on WeLink (Kelly Lee or WeLink IT)]</span></p>
+<div><p class="wl-price">$139<span class="wl-price__unit">/mo</span></p><p class="wl-plan__term">with a 2-year agreement, or $149/mo month to month</p></div>
+<p class="biz-lapr"><strong style="color: var(--wl-ink)">In LA program areas: $99/mo</strong>, on a 2-year agreement or month to month. East LA and Boyle Heights; South LA. <span class="wl-confirm">[CONFIRM: which businesses qualify: headquarters inside the program area, boundary map link (David Criswell)]</span></p>
+</div>
+<div class="biz-plan__side">
+<ul class="wl-plan__list">
+<li><img src="/_blob/f97b8b7b84506473fe3ca73711e6b05b" alt="">WeLink Business Care, taxes included, no hidden fees</li>
+<li><img src="/_blob/f97b8b7b84506473fe3ca73711e6b05b" alt="">Unlimited data, equal upload speed, WiFi equipment and backup power</li>
+<li><img src="/_blob/f97b8b7b84506473fe3ca73711e6b05b" alt="">Installation: $99, one time</li>
+<li><img src="/_blob/f97b8b7b84506473fe3ca73711e6b05b" alt="">Static IP: optional, $10/mo more</li>
+</ul>
+<a class="wl-btn wl-btn--block" href="#">Check your address</a>
+<p class="wl-plan__label"><a href="#">Broadband facts label</a> <span class="wl-confirm">[CONFIRM: FCC label link for the business plan (WeLink to supply)]</span></p>
+</div>
+</div>
+</article>
+</div>
+<p class="wl-small biz-narrow">Service in the LA program areas is made possible in part through funding from the American Rescue Plan Act, from the County of Los Angeles, and from a grant for Local Agency Technical Assistance from a program administered by the California Public Utilities Commission.</p>
+</div>
+</section>
+<section class="wl-section">
+<div class="wl-container">
+<div class="wl-split">
+<div class="wl-split__head">
+<h2 class="wl-h2">Add phone and streaming</h2>
+<p class="wl-small">Add-ons are not billed through WeLink. Ooma Office is billed by Ooma, and MyBundle TV streaming is billed by each streaming service.</p>
+</div>
+<ul class="wl-list wl-list--one">
+<li class="wl-list__item"><img src="/_blob/c5463e0f7ec813b1e1132397180ebc33" alt=""><div><h3>Ooma Office</h3><p>Business phone service from Ooma Office, starting at $19.95 per user per month. Replace your landlines and desk phones. After you sign up, a WeLink team member will reach out to complete your Ooma Office signup. Some setups need Ooma phone hardware, or you can choose the softphone option. <span class="wl-confirm">[CONFIRM: the team member follow-up and the softphone option; neither is in the Fact Sheet (David Criswell)]</span></p></div></li>
+<li class="wl-list__item"><img src="/_blob/2dede6ac2e8d5b09349ffe77d32dd1e1" alt=""><div><h3>MyBundle TV</h3><p>Streaming TV for your business, such as the TV in your lobby or break room, through MyBundle TV. <a class="wl-link" href="#">See MyBundle TV for business</a> <span class="wl-confirm">[CONFIRM: link to MyBundle TV's business offerings]</span></p></div></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="wl-section">
+<div class="wl-container biz-col">
+<div class="wl-section__head" style="margin-bottom: 0">
+<h2 class="wl-h2">Getting started is easy</h2>
+<p class="wl-lead">Business and home customers use the same sign-up.</p>
+</div>
+<ol class="wl-path">
+<li class="wl-path__step"><h3>Check your address</h3><p>Enter your business address to confirm service. <span class="wl-confirm">[CONFIRM: business option on sign-up (Jason, WeLink IT)]</span></p></li>
+<li class="wl-path__step"><h3>Schedule installation</h3><p>We'll set up your service fast, usually within a few days. No digging, and a $99 one-time fee.</p></li>
+<li class="wl-path__step"><h3>Get connected</h3><p>1 Gig speed, unlimited data, and WeLink Business Care.</p></li>
+</ol>
+<div><a class="wl-btn" href="#">Check your address</a></div>
+</div>
+</section>
+<section class="wl-section">
+<div class="wl-container biz-col">
+<blockquote class="wl-quote"><p>WeLink is a game-changer! We switched and now have the speed we need to run our business. The install was fast, and service has been outstanding.</p><footer>Jordan P., Local Business Owner</footer></blockquote>
+<p class="wl-small">Confirmed in the tab: real customer, with permission to use the quote.</p>
+</div>
+</section>
+<section class="wl-close">
+<div class="wl-container">
+<div class="wl-close__inner">
+<h2 class="wl-h2">Let's get your business connected today</h2>
+<a class="wl-btn" href="#">Check your address</a>
+</div>
+</div>
+<div class="wl-close__art" aria-hidden="true">
+<img class="wl-close__wash" src="/_blob/ea426d48940ffff0332319cfd251ec81" alt="">
+<img src="/_blob/6b0c0f0aa1cea02bc43df83cf2517a12" alt="" style="left: 20%; width: 72px">
+<img src="/_blob/96cc7ac9f8b7699eaad2792ceda0a0d2" alt="" style="left: 42%; width: 160px">
+<img src="/_blob/88fb1343c0ec1c70b42b0357988db3fe" alt="" style="left: 72%; width: 64px">
+</div>
+</section>
+<section class="wl-section">
+<div class="wl-container">
+<div class="wl-split">
+<div class="wl-split__head wl-split__head--sticky">
+<h2 class="wl-h2">You have questions. We have answers.</h2>
+<p><a class="wl-link" href="#">See all questions <img src="/_blob/229c35cafaa6e6eb2d7c29e393125e57" alt="" style="width: 24px; height: 24px"></a></p>
+</div>
+<ul class="wl-qa">
+<li class="wl-qa__item"><h3>Can I use my own router?</h3><p>Sure, but we don't think you'll want to. The WiFi setup included with your plan will give you the best experience, and using WeLink WiFi will keep your network super fast and ultra-secure. <span class="wl-confirm">[CONFIRM: own router on business plans; the Fact Sheet says yes for homes]</span></p></li>
+<li class="wl-qa__item"><h3>I lease my space. Can I get service?</h3><p>Yes. Whether you own your space or lease it, your business could be eligible for WeLink internet. Our equipment goes on the roof, so you'll need your landlord's approval. Check your address to see if your location qualifies.</p></li>
+<li class="wl-qa__item"><h3>What equipment is included?</h3><p>Standard equipment includes one or more network receivers, one WiFi router, one high-speed modem, and a backup power device that keeps your business online during outages.</p></li>
+<li class="wl-qa__item"><h3>Do you offer TV and phone?</h3><p>Yes, through our partners. Business phone service comes from Ooma Office, starting at $19.95 per user per month. Streaming comes through MyBundle TV. More often than not, you can replace expensive cable and landline bills by switching to a VOIP phone line and TV streaming services.</p></li>
+<li class="wl-qa__item"><h3>Does WeLink offer unlimited data?</h3><p>Yes, business plans from WeLink come with unlimited data, so you can do more online without worrying about data caps. With WeLink internet at your business, you get a blazing fast, unlimited, and totally awesome internet connection.</p></li>
+<li class="wl-qa__item"><h3>How can I find out the speed of my current internet?</h3><p>That's a great question! There is a website that will tell you exactly what your internet speed is. Go to www.speedtest.net. When you see a circle that says "Go," click on "Go." Give it a few minutes, and this website will provide you with both your download and upload internet speed.</p></li>
+<li class="wl-qa__item"><h3>How large is the equipment, and where is it placed?</h3><p>Our revolutionary technology uses equipment that is much smaller than a satellite dish. The equipment is approximately 4 inches by 4 inches and is placed on the roof of your building.</p></li>
+<li class="wl-qa__item"><h3>How fast is WeLink business internet?</h3><p>WeLink business internet runs at 1 Gig.</p></li>
+<li class="wl-qa__item"><h3>How much does it cost to install?</h3><p>Installation is a $99 one-time fee.</p></li>
+<li class="wl-qa__item"><h3>Where do you offer service?</h3><p>We serve businesses in Las Vegas, Phoenix, and Los Angeles.</p></li>
+<li class="wl-qa__item"><h3>What is WeLink Business Care?</h3><p>WeLink Business Care comes with every business plan. It includes no truck roll fees, Tier 1 support, and priority service.</p></li>
+<li class="wl-qa__item"><h3>Is there a contract?</h3><p>You choose: a 2-year agreement at $139/mo, or month to month at $149/mo. Customers in the LA program areas pay $99/mo on either term.</p></li>
+<li class="wl-qa__item"><h3>Do you offer static IPs?</h3><p>Yes, a static IP is available for $10/mo more.</p></li>
+</ul>
+</div>
+</div>
+</section>
+<sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+<div class="biz-sticky" role="region" aria-label="Check your address">
+<a class="wl-btn" href="#">Check your address</a>
+<a class="biz-sticky__icon" href="tel:8442859434" aria-label="Call WeLink on (844) 285-9434"><img src="/_blob/c5463e0f7ec813b1e1132397180ebc33" alt=""></a>
+<button type="button" class="biz-sticky__icon" aria-label="Hide this bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-if>
+<footer class="wl-footer">
+<div class="wl-container">
+<div class="biz-footer-grid">
+<div class="biz-footer-col" style="grid-column: span 1">
+<a class="wl-footer__logo" href="#"><img src="/_blob/257f52e2db2c52cb2dcc2d00fdb6fd12" alt="WeLink"></a>
+<p>Fixed wireless internet for Las Vegas, Phoenix and Los Angeles. Fixed wireless, not cable.</p>
+</div>
+<div class="biz-footer-col">
+<p class="biz-footer-head">Internet</p>
+<a href="#">Home internet</a><a href="#">Business</a><a href="#">Apartments and communities</a><a href="#">Plans and prices</a>
+</div>
+<div class="biz-footer-col">
+<p class="biz-footer-head">Where we serve</p>
+<a href="#">Las Vegas (incl. Henderson)</a><a href="#">Phoenix</a><a href="#">Los Angeles</a>
+</div>
+<div class="biz-footer-col">
+<p class="biz-footer-head">Help</p>
+<a href="tel:8442859434">(844) 285-9434</a><a href="#">support@welink.com</a><a href="#">FAQs</a><a href="#">My account</a><a href="#">Broadband labels</a><a href="#">Español</a>
+</div>
+</div>
+<p class="wl-footer__base">© All rights reserved | WeLink Communications, Inc</p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"menuOpen":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":7800}}'>
+class Component extends DCLogic {
+renderVals() {
+const mobile = this.props.mobile === true;
+const st = this.state || {};
+const open = st.touched ? (st.open || null) : (this.props.menuOpen === true ? 'home' : null);
+const mob = st.mob === true;
+const toggle = (k) => () => this.setState({ open: open === k ? null : k, touched: true, mob: false });
+return {
+mobile: mobile, desktop: !mobile,
+homeOpen: open === 'home', bizOpen: open === 'biz', helpOpen: open === 'help',
+homeCls: open === 'home' ? 'is-open' : '', bizCls: open === 'biz' ? 'is-open' : '', helpCls: open === 'help' ? 'is-open' : '',
+homeExp: open === 'home' ? 'true' : 'false', bizExp: open === 'biz' ? 'true' : 'false', helpExp: open === 'help' ? 'true' : 'false',
+toggleHome: toggle('home'), toggleBiz: toggle('biz'), toggleHelp: toggle('help'),
+mobOpen: mob, mobExp: mob ? 'true' : 'false',
+toggleMob: () => this.setState({ mob: !mob, open: null, touched: true }),
+anyOpen: open !== null || mob,
+closeAll: () => this.setState({ open: null, mob: false, touched: true })
+};
+}
+}
+</script>
+</body>
+</html>

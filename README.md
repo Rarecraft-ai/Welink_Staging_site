@@ -40,6 +40,21 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
 - **Change a price or fact in the schema:** edit [`agentic/facts.json`](agentic/facts.json), run
   `python agentic/build_schema.py`, commit both.
 
+### Two views: Proposed and Current (10 Dec)
+
+The review site is built twice, and a small switch at the bottom left of every page jumps between them:
+
+- **Proposed** (`/welink-business`, `/apartments`, ...): the new pages from `src/proposed/` where one
+  exists, otherwise the live snapshot. This is the view WeLink reviews.
+- **Current** (`/current/welink-business`, ...): the live snapshot as it is. Links stay inside
+  `/current`. Pages that are new in Proposed (`/apartments`, `/faqs`) show a short "not on the live
+  site yet" note.
+
+New and redesigned pages (Suraj's content workstream) go in `src/proposed/<url>.html`. They are
+built from the Clean line wireframe canvas: the canvas source is in `content/wireframes/`, the
+approved copy in `content/<page>.md`, and the kit's stylesheet, images and menu script in
+`src/assets/clean-line/`. Only `/proposed` pages go in the target sitemap.
+
 What the snapshot removes: analytics and ad tags, the Amazon Connect chat, reCAPTCHA, the
 accessibility overlay and Google Places autocomplete (so the hero address box is empty). The build
 switches every form off, so nothing is sent to WeLink's systems. Images and fonts load from
