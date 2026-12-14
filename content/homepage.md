@@ -1,8 +1,8 @@
-> Exported 10 Dec 2026 from the "Homepage - Review" tab of "WeLink Website Staging - Draft content for pages" (Google Doc, the master copy). Approved by Suraj for staging. Edit the doc, not this file.
+> Updated 14 Dec 2026 (v4) from the "Homepage - Review" tab of "WeLink Website Staging - Draft content for pages" (Google Doc, the master copy). Approved by Suraj for staging. Edit the doc, not this file.
 
 Design artifact: [Homepage on the WeLink staging wireframes canvas](https://claude.ai/artifact/QAWnMnMXtVf2jd2Av9i7Hu#page-home)
 
-Draft v3 · 9 Dec 2026 · Suraj · Internal, not for WeLink yet. Rebuilt on Claire's homepage wireframe (brand guide, Draft 1, 7 Dec) and drawn in the Clean line design. Facts from the live WeLink Fact Sheet (read 9 Dec, no changed rows). [CONFIRM] marks facts WeLink still has to give.
+Draft v4 · 14 Dec 2026 · Suraj, visual and copy cleanup shared by Claire (Drive zip, 14 Dec). Internal, not for WeLink yet. Built on v3 (9 Dec, Suraj). Rebuilt on Claire's homepage wireframe (brand guide, Draft 1, 7 Dec) and drawn in the Clean line design. Facts from the live WeLink Fact Sheet (read 9 Dec, no changed rows). [CONFIRM] marks facts WeLink still has to give.
 
 # Page notes
 
@@ -38,47 +38,54 @@ Draft v3 · 9 Dec 2026 · Suraj · Internal, not for WeLink yet. Rebuilt on Clai
 ## Hero
 
 - Heading (H1): It's not cable.
-- Subhead: Fixed wireless for LA, Las Vegas and Phoenix. Uploads as fast as downloads.
+- Subhead: Fixed wireless for LA, Las Vegas and Phoenix. Upload as fast as you download.
 - Address field: Enter your street address
 - Button: Check your address
-- Under the button: Love it in 30 days or get your money back
+- Under the button: See if WeLink reaches you, then pick your install time. Link: See broadband facts labels
 - Image: the kit's hero drawing (docs/brand/assets/illustrations/welink-hero-clean-line.svg), in the right-hand column beside the copy. Alt text: "A small WeLink antenna on a house roof, linked to the homes nearby."
 
 ## Trust strip
 
-- Love it in 30 days or your money back
-- Price locked for 24 months
+- New customers: love it in 30 days or get your money back
+- Price locked 24 months on home plans
 - Free installation for homes
 - No data caps
 
 ## What do you need internet for?
 
-- For your home (image across the top of the card: Clean line home scene, docs/brand/drawings/welink-scene-home.svg): Stream, game and work from home, with uploads as fast as downloads. Link: See home plans and prices (/plans)
-- For your business (image across the top of the card: Clean line shop scene, docs/brand/drawings/welink-scene-business.svg): Keep orders, payments and calls moving, with priority service. Link: See business internet (/welink-business)
+- For your home (image across the top of the card: Clean line home scene, docs/brand/drawings/welink-scene-home.svg): Stream, game and work from home. Upload as fast as you download. Link: See home plans and prices (/plans)
+- For your business (image across the top of the card: Clean line shop scene, docs/brand/drawings/welink-scene-business.svg): Keep orders, payments and calls moving, with priority service. Link: See business internet (/welink-business) · Link: Internet for apartment buildings (/apartments)
 
 ## How it works
 
-- Check your address. See in seconds if WeLink reaches your address.
-- We install, free. A small antenna goes on your roof. No digging. No cable.
-- Get online: A mesh WiFi router comes with every plan, and uploads run as fast as downloads.
+- Check your address. See in seconds whether WeLink reaches your address, with the plans and prices for it. (Section line: No digging, and no cable.)
+- We install, free. A small antenna, about 4 inches across, goes on your roof. You pick the time.
+- Get online: A mesh WiFi router comes with every plan, and you upload as fast as you download.
 
 ## How much is WeLink home internet?
 
-- Subhead: Every plan: free installation, a WiFi router, price locked 24 months, 30 days to love it.
+- Subhead: Pick by how your home uses the internet. Prices for Las Vegas and Phoenix. Every plan includes free installation, a WiFi router, price locked 24 months, no data caps, taxes included, and 30 days to love it or your money back.
 - Prices for Las Vegas and Phoenix, on a 2-year agreement. Taxes included.
-- Card 1: Fast, up to 500 Mbps. For streaming and school. [CONFIRM: plan descriptions] $70 a month. $75 month to month.
-- Card 2 (Our pick for working from home): Faster, up to 1 Gig. For working and gaming at home. $80 a month. $85 month to month.
-- Card 3: Fastest, up to 2 Gig. For big households and creators. $85 a month. $95 month to month.
+- Card 1: Fast, up to 500 Mbps. For a few people online at once. [CONFIRM: plan descriptions] $70 a month. $75 month to month.
+- Card 2 (Our pick for working from home): Faster, up to 1 Gig. For a busy home that works from home. $80 a month. $85 month to month.
+- Card 3: Fastest, up to 2 Gig. For big households, gamers and creators. $85 a month. $95 month to month.
+- What you can do (14 Dec, per card): Fast: Stream shows and movies in HD · Homework and video calls · Browse, shop and scroll on every phone. Faster, plus Fast: Clear work calls while others stream · Online gaming while the house streams · Send big work files in seconds · Twice the speed of Fast for $10 more. Fastest, plus Faster: 4K streaming in several rooms at once · Download new games and updates fast · Upload long videos as fast as you download them · Twice the speed of Faster for $5 more. [CONFIRM: the "what you can do" lines, Dennis]
 - Under each price: Free installation · Price locked 24 months · 2-year term · 30 days to love it, or money back
 - Each card: Button "Check your address" · Link "Broadband facts label" [CONFIRM: label URLs; today's labels show $75, $85 and $95]
 - Los Angeles (East LA, Boyle Heights and South LA): $65, $75 or $85 a month for any household, with installation and router included. On an income support program? Pay $25, $35 or $45 with the Los Angeles County program, month to month. Links: See Los Angeles prices (/los-angeles-california) · LA County $25 program (/lacounty)
 - Link: See all WeLink plans and prices (/plans)
 
+## Cable is built for downloads. WeLink goes both ways.
+
+- Text: Cable plans usually upload much slower than they download. With WeLink, uploads run as fast as downloads, so what you send moves as fast as what you watch. [CONFIRM: the cable comparison is not in the Fact Sheet]
+- Points: Video calls that stay sharp on your end too · Work files and photo backups that send in seconds · Games and live streams that keep up with you
+- Image: a download bar and an upload bar of equal length, drawn in the Clean line style.
+
 ## Help that answers now
 
 - Call us: (844) 285-9434. Las Vegas and Phoenix: Monday to Friday, 6am to 10pm MST. Los Angeles: 24/7, in up to about 21 languages, including Spanish.
 - Outage alerts: we text or email you during an outage. Call and press 2 for a recorded update.
-- Email us: support@welink.com. We reply within 1 business day.
+- Email us: support@welink.com. We reply within 1 business day. Account: Already with WeLink? Log in to see your account and plan. Button: Log in to My Account (my.welink.com).
 
 ## Questions
 
@@ -88,6 +95,8 @@ Draft v3 · 9 Dec 2026 · Suraj · Internal, not for WeLink yet. Rebuilt on Clai
 - Is there a contract? In Las Vegas and Phoenix, you choose a 2-year agreement or month to month at a higher price. Leaving a 2-year agreement early costs $10 for each month left. LA County program plans are month to month.
 - Where does WeLink serve? Las Vegas (including Henderson), Phoenix, and East LA, Boyle Heights and South LA in Los Angeles. WeLink doesn't serve other cities. Service needs a clear view from your roof to our network, so check your address. Links: Home internet in Las Vegas and Henderson (/las-vegas) · Home internet in Phoenix (/phoenix) · Home internet in Los Angeles (/los-angeles-california)
 - I rent. Can I get WeLink? Yes, with your owner's OK for the roof equipment.
+- What do I need to sign up? Just your address and contact details. [CONFIRM: no credit check, no deposit, no documents or credit card, Dennis]
+- Is WeLink fiber? No. Fiber brings the internet to our towers, then it travels by radio to the small antenna on your roof.
 - Moving? Check your new address first. [CONFIRM: how customers move their service, Kelly Lee]
 - Link: See all WeLink questions (/faqs)
 
@@ -113,3 +122,4 @@ Draft v3 · 9 Dec 2026 · Suraj · Internal, not for WeLink yet. Rebuilt on Clai
 - Kept from v2: Fact Sheet prices and terms, the "Is it fiber? No" answer, the moving and renter answers, all open [CONFIRM] items.
 - 9 Dec (later), page 3 of the Clean line PDF: under the address field now reads 'Love it in 30 days or get your money back · Broadband labels'; trust strip and plan cards use the PDF's money-back wording; plans subhead is the PDF's 'Every plan' line; plans moved straight after the doors, with how it works below them; hero drawing is the kit's hero, large on the right. Kept: Fact Sheet plan names, month-to-month prices, the apartments door, question H2s. Hero subhead changed to the PDF's line, cut to 12 words: "Fixed wireless home and business internet in LA, Las Vegas and Phoenix." (Suraj, 9 Dec); the price now first appears in the plan cards.
 - 10 Dec (Suraj): the apartment-building card is removed from "What do you need internet for?", since Apartments & Communities sits in the header's Business menu. The hero's "Apartment buildings" link now goes straight to the apartments page.
+- 14 Dec (Suraj, visual and copy cleanup shared by Claire in the Drive zip "WeLink homepage and LA landing page (14 Dec 2026)"): the page is drawn again with an animated hero (line-drawn homes linked roof to roof) and the Banana Grotesk font. Copy synced from it: hero lead "Upload as fast as you download." (14 words, over the 12-word limit); line under the address field "See if WeLink reaches you, then pick your install time." with the broadband facts labels link back; trust strip "New customers: love it in 30 days or get your money back" and "Price locked 24 months on home plans"; apartment link back under the business door; fuller how it works lines (4-inch antenna, you pick the time); "Every plan includes" list and per-card lines; new section "Cable is built for downloads. WeLink goes both ways."; log-in link in help; two questions added ("What do I need to sign up?", "Is WeLink fiber?"). Left out of the 14 Dec page: the questions "What happens after 24 months?" and "Moving?" (both still have open [CONFIRM] items). Kept as [CONFIRM] until Dennis answers (Suraj, 14 Dec): no credit check, no deposit, no credit card, the cable upload comparison, the "what you can do" lines. The 14 Dec page keeps the earlier Fact Sheet facts and prices. Proposed site: pull request on branch content/suraj-homepage-v4.
