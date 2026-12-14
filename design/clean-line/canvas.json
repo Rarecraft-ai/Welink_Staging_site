@@ -1,0 +1,352 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T02:20:00Z"
+  },
+  "title": "WeLink website \u00b7 Clean line",
+  "launch": {
+    "view": "canvas",
+    "page": "buy"
+  },
+  "pages": [
+    {
+      "id": "buy",
+      "name": "Home and buying"
+    },
+    {
+      "id": "markets",
+      "name": "Markets"
+    },
+    {
+      "id": "help",
+      "name": "Help"
+    },
+    {
+      "id": "company",
+      "name": "Company and content"
+    },
+    {
+      "id": "shared",
+      "name": "Shared parts"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 7593,
+      "title": "Homepage",
+      "expand": "fill",
+      "page": "buy"
+    },
+    "Plans.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "Plans and prices",
+      "expand": "fill",
+      "page": "buy"
+    },
+    "Business.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 7472,
+      "title": "Business",
+      "expand": "fill",
+      "page": "buy"
+    },
+    "Apartments.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 6707,
+      "title": "Apartments & Communities",
+      "expand": "fill",
+      "page": "buy"
+    },
+    "HowToOrder.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "How to order",
+      "expand": "fill",
+      "page": "buy"
+    },
+    "WhereWeServe.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4832,
+      "title": "Where we serve",
+      "expand": "fill",
+      "page": "markets"
+    },
+    "LasVegas.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "Las Vegas",
+      "expand": "fill",
+      "page": "markets"
+    },
+    "Phoenix.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "Phoenix",
+      "expand": "fill",
+      "page": "markets"
+    },
+    "LosAngeles.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 5119,
+      "title": "Los Angeles",
+      "expand": "fill",
+      "page": "markets"
+    },
+    "LACounty.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 6213,
+      "title": "LA County program",
+      "expand": "fill",
+      "page": "markets"
+    },
+    "Faq.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "FAQs",
+      "expand": "fill",
+      "page": "help"
+    },
+    "Contact.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2799,
+      "title": "Contact",
+      "expand": "fill",
+      "page": "help"
+    },
+    "HowItWorks.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 5201,
+      "title": "How it works",
+      "expand": "fill",
+      "page": "help"
+    },
+    "About.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 4576,
+      "title": "About",
+      "expand": "fill",
+      "page": "company"
+    },
+    "Careers.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 3736,
+      "title": "Careers",
+      "expand": "fill",
+      "page": "company"
+    },
+    "MediaKit.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 5288,
+      "title": "Media kit",
+      "expand": "fill",
+      "page": "company"
+    },
+    "NetworkHomes.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 5007,
+      "title": "Network homes",
+      "expand": "fill",
+      "page": "company"
+    },
+    "Blog.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 3317,
+      "title": "Blog",
+      "expand": "fill",
+      "page": "company"
+    },
+    "Article.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 3976,
+      "title": "Article template",
+      "expand": "fill",
+      "page": "company"
+    },
+    "Legal.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "Legal template",
+      "expand": "fill",
+      "page": "company"
+    },
+    "Header.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 77,
+      "title": "Header (shared, interim)",
+      "page": "shared"
+    },
+    "Footer.dc.html": {
+      "x": 0,
+      "y": 197,
+      "w": 1440,
+      "h": 500,
+      "title": "Footer (shared, interim)",
+      "page": "shared"
+    },
+    "Components.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 7249,
+      "title": "Building blocks (Claire's brand kit, Draft 3)",
+      "page": "shared",
+      "expand": "fill"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Plans.dc.html",
+    "Business.dc.html",
+    "Apartments.dc.html",
+    "HowToOrder.dc.html",
+    "WhereWeServe.dc.html",
+    "LasVegas.dc.html",
+    "Phoenix.dc.html",
+    "LosAngeles.dc.html",
+    "LACounty.dc.html",
+    "Faq.dc.html",
+    "Contact.dc.html",
+    "HowItWorks.dc.html",
+    "About.dc.html",
+    "Careers.dc.html",
+    "MediaKit.dc.html",
+    "NetworkHomes.dc.html",
+    "Blog.dc.html",
+    "Article.dc.html",
+    "Legal.dc.html",
+    "Header.dc.html",
+    "Footer.dc.html",
+    "Components.dc.html"
+  ],
+  "notes": {
+    "t-buy": {
+      "x": 0,
+      "y": -420,
+      "text": "Home and buying",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "buy"
+    },
+    "t-markets": {
+      "x": 0,
+      "y": -420,
+      "text": "Markets",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "markets"
+    },
+    "t-help": {
+      "x": 0,
+      "y": -420,
+      "text": "Help",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "help"
+    },
+    "t-company": {
+      "x": 0,
+      "y": -420,
+      "text": "Company and content",
+      "kind": "title1",
+      "maxW": 10560,
+      "page": "company"
+    },
+    "t-shared": {
+      "x": 0,
+      "y": -420,
+      "text": "Shared parts",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "shared"
+    },
+    "hf": {
+      "x": 0,
+      "y": 817,
+      "w": 420,
+      "text": "Header and footer are shared components: every page imports them, so a change here updates all pages. Content is Suraj's interim version; to be revised.",
+      "page": "shared",
+      "fill": "blue"
+    },
+    "confirm": {
+      "x": -520,
+      "y": 0,
+      "w": 420,
+      "text": "Yellow \"To confirm\" tags mark Suraj's [CONFIRM] items: facts WeLink still has to give. They are for reviewers and come out before launch.",
+      "page": "buy",
+      "fill": "orange"
+    },
+    "kit": {
+      "fill": "blue",
+      "page": "buy",
+      "text": "14 Dec: rebuilt to Claire's brand kit (Draft 3). Colour only in the ground under the drawings; tinted folds are rounded islands; a coral signal thread runs between folds; drawings, icons and logos are the kit's own. Font: Banana Grotesk where installed, Arial on this canvas.",
+      "w": 420,
+      "x": -520,
+      "y": 320
+    }
+  },
+  "designSystems": [
+    {
+      "title": "WeLink Clean line",
+      "namespace": "welink",
+      "artifact": "https://claude.ai/artifact/5x9J2N7YXU55GvetNWqgyb",
+      "version": "1796783011-4481",
+      "copiedAt": "2026-12-09T02:36:00Z"
+    }
+  ],
+  "attachments": {},
+  "noteOrder": [
+    "t-buy",
+    "t-markets",
+    "t-help",
+    "t-company",
+    "t-shared",
+    "hf",
+    "confirm",
+    "kit"
+  ]
+}

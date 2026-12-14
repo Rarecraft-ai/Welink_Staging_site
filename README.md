@@ -34,14 +34,16 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
   The look is in [`src/assets/brand.css`](src/assets/brand.css), the wording, logos and drawings
   in [`build/brand.mjs`](build/brand.mjs), the kit's files in `src/assets/kit/`.
   `BRAND=off node build/build.mjs` builds the plain copy of the live site.
-- **Canvas pages:** the Clean line pages designed in Claude Design are imported with
-  `node build/import-canvas.mjs "<folder with the Canvas .html files>"` into `src/canvas/` (20 pages).
-  On the same URL they replace the snapshot page; the technical layer (canonical, noindex, schema,
-  Open Graph) still applies. The live site's leadership photos, customer videos and quotes, and the
-  moving headline are added at build time by [`build/media.mjs`](build/media.mjs) from
-  `src/canvas/media.json` (`node build/extract-media.mjs` refreshes it from the snapshot), so a
-  re-import does not lose them. `BRAND=off` ignores the Canvas pages.
-- **Brand kit, Draft 3 (14 Dec 2026):** `build/kit.mjs` and `src/assets/canvas-kit.css` apply it to the Canvas pages at build time: Banana Grotesk from WeLink's CDN, no gradients behind words or on cards, the kit logos and ground, footer hours, the "Not here yet" address state, and the kit's wording ("No data caps", not "Unlimited"). Kit files are in `src/assets/brand-kit/`.
+- **Clean line design pages:** the website design (Claude design project "WeLink website · Clean line",
+  built to Claire's brand kit Draft 3) is kept in `design/clean-line/`: one `<Name>.dc.html` per page,
+  the shared Header and Footer, and `welink-site.css`. `node build/import-design.mjs` turns it into
+  `src/canvas/` (20 pages) and `src/assets/welink-site.css`. To take a newer design, replace the
+  files in `design/clean-line/` and re-run it. On the same URL these pages replace the snapshot page;
+  the technical layer (canonical, noindex, schema, Open Graph) still applies. At build time
+  [`build/media.mjs`](build/media.mjs) adds the live site's leadership photos and customer videos
+  (from `src/canvas/media.json`; `node build/extract-media.mjs` refreshes it), and
+  [`build/kit.mjs`](build/kit.mjs) adds the Banana Grotesk font files and the "Not here yet" address
+  check. `BRAND=off` ignores these pages. Kit files are in `src/assets/brand-kit/`.
 - **Copy or layout changes on one page:** edit that file in `src/pages/`.
 - **Preview locally:** `node build/dev.mjs`, then open http://localhost:3000. It rebuilds and
   reloads the page every time a file in `src/`, `build/` or `agentic/schema/` changes. Deploy to

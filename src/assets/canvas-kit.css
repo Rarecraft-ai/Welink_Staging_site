@@ -1,7 +1,5 @@
-/* WeLink brand kit, Draft 3 (14 Dec 2026), applied over the Canvas Clean line pages.
-   Loaded after the page's own CSS (build/kit.mjs). Where the older Canvas pages differ from the
-   kit this sheet wins: Banana Grotesk, 18px cards, no gradient behind words or on cards,
-   the thin rail only on the recommended plan and highlight bars. */
+/* Added to the Clean line design pages by build/kit.mjs. The design's own stylesheet is
+   src/assets/welink-site.css (build/import-design.mjs); this only carries what it can't. */
 
 /* Banana Grotesk: WeLink's own font, loaded from WeLink's CDN as the live site does. */
 @font-face{font-family:"Banana Grotesk";font-weight:400;font-style:normal;font-display:swap;src:url(https://cdn.prod.website-files.com/68767b50c9782c37ad9c3b2c/6879ca71f0a3ba6cc67b0178_MNKYBananaGrotesk-Regular.woff) format("woff")}
@@ -10,45 +8,7 @@
 @font-face{font-family:"Banana Grotesk";font-weight:700;font-style:normal;font-display:swap;src:url(https://cdn.prod.website-files.com/68767b50c9782c37ad9c3b2c/6879ca715d129ad8ad6383a3_MNKYBananaGrotesk-Bold.woff) format("woff")}
 @font-face{font-family:"Banana Grotesk";font-weight:800;font-style:normal;font-display:swap;src:url(https://cdn.prod.website-files.com/68767b50c9782c37ad9c3b2c/6879ca71481bbf0655e68c6c_MNKYBananaGrotesk-Extrabold.woff) format("woff")}
 
-:root {
-  --font-sans: "Banana Grotesk", Arial, Helvetica, sans-serif;
-  --radius-card: 18px;
-  --wl-rail: linear-gradient(90deg, #5C88DA, #9FAEE5, #FFBE9F, #FF8D6D);
-  --gradient: var(--wl-rail);
-  --wl-ground: url("/assets/brand-kit/ground/welink-ground-gradient-1920x240.png");
-}
-body, .wl-page { font-family: var(--font-sans); }
-/* Headlines are Extrabold in the kit (the page CSS asks for 900) */
-.wl-h1 { font-weight: 800; }
-
-/* ---- Four backgrounds only: white, blue tint, panel tint, Midnight. No gradient behind words. ---- */
-.wl-band { background: var(--blue-tint); }
-.wl-card--soft { background: var(--blue-tint); border-color: var(--border); }
-.wl-door__art { background: var(--blue-tint); }
-.wl-aside { background: var(--blue-tint); }
-.wl-article__aside { background: var(--panel); }
-.wl-post__art { background: var(--blue-tint); }
-.wl-close { background: var(--white); }
-.wl-close__small { background: var(--panel); }
-
-/* ---- The ground: color only under the drawing, fading out below the base line ---- */
-.wl-hero__ground { background: var(--wl-ground) no-repeat bottom / 100% 100%; }
-.wl-close__art::before { background: var(--wl-ground) no-repeat bottom / 100% 100%; }
-
-/* ---- The thin rail: only the recommended plan card, which also gets the 2px blue outline ---- */
-.wl-plan--pick { border-color: var(--line-blue); box-shadow: inset 0 0 0 1px var(--line-blue), var(--shadow-lift); }
-.wl-plan--pick::before { background: var(--wl-rail); }
-
-/* ---- Customer quote cards from the live site: white, no rail ---- */
-.wl-tcard::before { content: none; }
-.wl-video::after { content: none; }
-
-/* ---- Footer: Midnight, reverse logo, one phone number with hours ---- */
-.wl-hours { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #C9D2EA; }
-
-/* ---- Not here yet: the address came back outside the service area ---- */
-.wl-nothere { display: none; margin-top: 14px; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--white); text-align: left; }
-.wl-nothere:target, .wl-nothere.is-open { display: block; }
-.wl-nothere h2, .wl-nothere h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--ink); }
-.wl-nothere p { margin: 0 0 14px; color: var(--body); font-size: 16px; line-height: 1.5; }
-.wl-nothere__row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+/* Not here yet, shown under the address field after a check (the design's .wl-nothere block) */
+.wl-nothere--live { margin-top: 20px; text-align: left; }
+.wl-nothere--live[hidden] { display: none; }
+.wl-close .wl-nothere--live { margin: 20px auto 0; }

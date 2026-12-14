@@ -5,9 +5,8 @@
 // thumbnails stay on WeLink's own CDN; videos load from YouTube only after a click.
 //
 //   About, Apartments  leadership photos in the empty "Photo" / "Headshot" slots
-//   Home               "What WeLink customers say": customer videos, a slow scrolling row
-//                      of quotes, and the "Switch to a faster / better / less expensive
-//                      internet experience" line that moves on the live site
+//   Home               the customer videos, in the design's "Customer stories" fold (the
+//                      design already has the quotes as a moving row)
 //   Phoenix            the Phoenix customer quote
 //   Network homes      the customer videos
 //
@@ -58,25 +57,6 @@ function videoCard(v) {
 const videoRow = (label) =>
   `<ul class="wl-videos" aria-label="${esc(label)}">${shown(media.videos).map(videoCard).join("")}</ul>`;
 
-const quoteCard = (q, hidden) =>
-  `<figure class="wl-tcard"${hidden ? ' aria-hidden="true"' : ""}><blockquote>${esc(q.text)}</blockquote><figcaption>${esc(q.who || "WeLink customer")}</figcaption></figure>`;
-
-function quoteMarquee() {
-  const qs = shown(media.quotes);
-  const set = (hidden) => `<div class="wl-marquee__set">${qs.map((q) => quoteCard(q, hidden)).join("")}</div>`;
-  // The second set only makes the loop seamless; it is hidden from screen readers and
-  // from keyboard users, and dropped when motion is reduced.
-  return `<div class="wl-marquee" role="region" aria-label="Customer quotes"><div class="wl-marquee__track">${set(false)}${set(true).replace(/<figure /g, '<figure inert ')}</div></div>`;
-}
-
-const customersSection = () => `<section class="wl-section wl-band" id="customers"><div class="wl-container wl-stack"><div class="wl-head wl-head--center"><h2 class="wl-h2">What WeLink customers say</h2><p class="wl-answer">Neighbors who switched, in their own words.</p></div>${videoRow("Customer videos")}${quoteMarquee()}<p class="wl-small wl-center"><span class="wl-confirm">which customers agreed to be quoted, and names for the quotes that have none, WeLink</span></p></div></section>`;
-
-const switchSection = () => {
-  const words = media.rotating || ["faster", "better", "less expensive"];
-  const full = `Switch to a ${words.join(", ")} internet experience`;
-  return `<section class="wl-section wl-section--tight"><div class="wl-container wl-stack wl-center"><h2 class="wl-h2 wl-switch"><span class="wl-switch__sr">${esc(full)}</span><span aria-hidden="true">Switch to a <span class="wl-rotor">${words.map((w) => `<span>${esc(w)}</span>`).join("")}</span> internet experience</span></h2><div class="wl-actions wl-actions--center"><a class="wl-btn" href="${SIGNUP}">Check your address</a></div></div></section>`;
-};
-
 // ---- Where each piece goes -------------------------------------------------------------
 
 // Opening tag of the <section> that contains the given heading text.
@@ -88,7 +68,7 @@ function sectionStart(html, headingText) {
 function leadershipPhotos(html) {
   const byName = new Map(shown(media.leaders).map((l) => [norm(l.name), l]));
   return html.replace(
-    /<div class="wl-person__photo" data-picture-slot=""( style="[^"]*")?>(?:Photo|Headshot)<\/div>(<p[^>]*>)([^<]*)/g,
+    /<div class="wl-person__photo" data-picture-slot(?:="")?( style="[^"]*")?>(?:Photo|Headshot)<\/div>(<p[^>]*>)([^<]*)/g,
     (m, style, p, name) => {
       const l = byName.get(norm(name));
       if (!l) return m;
@@ -112,8 +92,10 @@ export function applyMedia(html, urlPath) {
   if (urlPath === "/about-us" || urlPath === "/apartments") html = leadershipPhotos(html);
   if (urlPath === "/phoenix") html = phoenixQuote(html);
   if (urlPath === "/") {
-    const i = sectionStart(html, "Help that answers now");
-    if (i > 0) html = html.slice(0, i) + customersSection() + switchSection() + html.slice(i);
+    // The design's "Customer stories" fold already carries the quotes as a moving row; the
+    // customer videos go above it, in the same fold.
+    const i = html.indexOf('<div class="wl-stories">');
+    if (i > 0) html = html.slice(0, i) + videoRow("Customer videos") + `<p class="wl-small wl-center"><span class="wl-confirm">which customers agreed to be on video, WeLink</span></p>` + html.slice(i);
   }
   if (urlPath === "/network-homes") {
     const i = sectionStart(html, 'id="apply"');

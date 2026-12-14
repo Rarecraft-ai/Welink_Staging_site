@@ -1,4 +1,4 @@
-/* The live site's people, customer quotes and videos, in the Clean line. Built by
+/* The live site's people and customer videos, in the Clean line design. Built by
    build/media.mjs; uses the tokens from the Canvas pages (--ink, --body, --border ...). */
 
 .wl-center { text-align: center; justify-content: center; align-items: center; }
@@ -14,47 +14,14 @@
 .wl-video, .wl-video__frame { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; border-radius: var(--radius-card); overflow: hidden; background: var(--panel); box-shadow: var(--shadow-card); }
 .wl-video img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; transition: transform .35s ease; }
 .wl-video:hover img { transform: scale(1.03); }
-.wl-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,40,75,0) 55%, rgba(20,40,75,.45) 100%); pointer-events: none; }
 .wl-video__play { position: absolute; z-index: 1; left: 14px; bottom: 14px; width: 52px; height: 52px; border-radius: 50%; background: var(--white); color: var(--ink); display: flex; align-items: center; justify-content: center; padding-left: 3px; box-shadow: 0 4px 14px rgba(20,40,75,.25); transition: transform .15s ease; }
 .wl-video:hover .wl-video__play { transform: scale(1.06); }
 .wl-page a.wl-video { color: var(--ink); text-decoration: none; }
 .wl-vcard__eyebrow { margin: 10px 0 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--coral-text); }
 .wl-vcard__title { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--ink); }
 
-/* ---------- Quotes: a slow, scrolling row ---------- */
-.wl-marquee { overflow: hidden; margin: 0 calc(var(--gutter) * -1); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.wl-marquee__track { display: flex; width: max-content; animation: wl-marquee 70s linear infinite; }
-.wl-marquee:hover .wl-marquee__track, .wl-marquee:focus-within .wl-marquee__track { animation-play-state: paused; }
-.wl-marquee__set { display: flex; gap: 20px; padding-right: 20px; }
-.wl-tcard { position: relative; flex: none; width: 360px; margin: 0; padding: 32px 28px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--white); box-shadow: var(--shadow-card); overflow: hidden; }
-.wl-tcard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--gradient); }
-.wl-tcard blockquote { font-size: 17px; line-height: 1.55; color: var(--body); }
-.wl-tcard figcaption { font-size: 15px; font-weight: 700; color: var(--ink); }
-@keyframes wl-marquee { to { transform: translateX(-50%); } }
-
-/* ---------- "Switch to a faster / better / less expensive ..." ---------- */
-.wl-switch { max-width: 900px; }
-.wl-switch__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.wl-rotor { display: inline-grid; vertical-align: bottom; overflow: hidden; color: var(--line-blue); }
-.wl-rotor > span { grid-area: 1 / 1; opacity: 0; transform: translateY(60%); animation: wl-rotor 9s infinite; }
-.wl-rotor > span:nth-child(2) { animation-delay: 3s; }
-.wl-rotor > span:nth-child(3) { animation-delay: 6s; }
-@keyframes wl-rotor {
-  0% { opacity: 0; transform: translateY(60%); }
-  6%, 28% { opacity: 1; transform: translateY(0); }
-  34%, 100% { opacity: 0; transform: translateY(-60%); }
-}
-
 /* ---------- Less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .wl-marquee { margin: 0; overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .wl-marquee__track { animation: none; }
-  .wl-marquee__set + .wl-marquee__set { display: none; }
   .wl-video img, .wl-video__play { transition: none; }
-  .wl-switch__sr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
-  .wl-switch > [aria-hidden="true"] { display: none; }
 }
 
-@media (max-width: 960px) {
-  .wl-tcard { width: 300px; }
-}
