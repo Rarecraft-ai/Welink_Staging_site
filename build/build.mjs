@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyBrand, BRAND_HEAD, writeTokenVars } from "./brand.mjs";
+import { applyMedia, MEDIA_HEAD } from "./media.mjs";
 
 // The brand layer (build/brand.mjs + src/assets/brand.css): the Clean line brand kit.
 // BRAND=off builds the plain copy of the live site.
@@ -113,14 +114,23 @@ const redirects = readRedirects();
 const redirected = new Set(redirects.map((r) => r.from));
 const sitewide = schemaFile("sitewide");
 const pagesDir = path.join(SRC, "pages");
+// The Clean line pages designed in Canvas (build/import-canvas.mjs). On the same URL they
+// replace the snapshot page. They already carry the brand, so applyBrand and brand.css skip them.
+const canvasDir = path.join(SRC, "canvas");
+const canvasFiles = BRAND && fs.existsSync(canvasDir) ? walk(canvasDir).filter((f) => f.endsWith(".html")) : [];
+const toUrl = (rel) => (rel === "index.html" ? "/" : "/" + rel.replace(/.html$/, ""));
+const canvasUrls = new Set(canvasFiles.map((f) => toUrl(path.relative(canvasDir, f).split(path.sep).join("/"))));
+const entries = [
+  ...walk(pagesDir).map((file) => ({ file, rel: path.relative(pagesDir, file).split(path.sep).join("/"), canvas: false })),
+  ...canvasFiles.map((file) => ({ file, rel: path.relative(canvasDir, file).split(path.sep).join("/"), canvas: true })),
+].filter((e) => e.canvas || !canvasUrls.has(toUrl(e.rel)));
 const indexable = [];
 let count = 0;
 let withSchema = 0;
 let skipped = 0;
 
-for (const file of walk(pagesDir)) {
-  const rel = path.relative(pagesDir, file).split(path.sep).join("/");
-  const urlPath = rel === "index.html" ? "/" : "/" + rel.replace(/\.html$/, "");
+for (const { file, rel, canvas } of entries) {
+  const urlPath = toUrl(rel);
   if (redirected.has(urlPath)) { skipped++; continue; }
   const slug = urlPath.split("/").pop();
   const pageSchema = urlPath === "/" ? "" : schemaFile(slug);
@@ -128,14 +138,16 @@ for (const file of walk(pagesDir)) {
 
   let html = fs.readFileSync(file, "utf8");
   if (!html.includes("</head>")) throw new Error(`${rel}: no </head>`);
-  if (BRAND) html = applyBrand(html, urlPath); // first, so titles and Open Graph use the new wording
+  if (canvas) html = applyMedia(html, urlPath);
+  else if (BRAND) html = applyBrand(html, urlPath); // first, so titles and Open Graph use the new wording
 
   const inject = [
     `<meta name="robots" content="noindex, nofollow">`,
     `<link rel="canonical" href="${PROD}${urlPath}">`,
     openGraph(html, urlPath),
-    BRAND ? BRAND_HEAD : "",
-    BRAND ? `<link rel="stylesheet" href="/assets/brand.css">` : "",
+    BRAND && !canvas ? BRAND_HEAD : "",
+    BRAND && !canvas ? `<link rel="stylesheet" href="/assets/brand.css">` : "",
+    canvas ? MEDIA_HEAD : "",
     sitewide,
     pageSchema,
   ].filter(Boolean).join("\n");
@@ -165,6 +177,6 @@ const llms = read(path.join(ROOT, "agentic/llms.txt"));
 if (llms) fs.writeFileSync(path.join(OUT, "llms.txt"), llms + "\n");
 
 console.log(
-  `built ${count} pages${BRAND ? " in the Clean line brand" : " (plain live copy)"} (${withSchema} with page-level schema, ${skipped} redirected, ` +
+  `built ${count} pages${BRAND ? ` in the Clean line brand (${canvasFiles.length} of them from Canvas)` : " (plain live copy)"} (${withSchema} with page-level schema, ${skipped} redirected, ` +
   `${indexable.length} in the target sitemap) -> site/`
 );

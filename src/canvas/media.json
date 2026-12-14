@@ -1,0 +1,108 @@
+{
+  "note": "Taken from the live welink.com snapshot. Edit here to correct a name or hide an item (set hide: true).",
+  "leaders": [
+    {
+      "name": "David Criswell",
+      "title": "VP of Sales",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/69828c48ca6f4cd223a2bb43_WeLink_David-Criswel_01.png"
+    },
+    {
+      "name": "Whitney Fenzel",
+      "title": "VP of Marketing",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68cddec3afafe4b82484e5ba_headshot_whintey-fenzel.png"
+    },
+    {
+      "name": "Jason Jensen",
+      "title": "Chief Information Officer",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68afe60df3d03664faf2f653_Jason%20Jensen.png"
+    },
+    {
+      "name": "Kelly Lee",
+      "title": "Director of Customer Resolutions",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/6a42e98ea4ccec411918a666_Kelly_Lee.png"
+    },
+    {
+      "name": "Sheena LeMaster",
+      "title": "Director, People and Talent",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68cd854d99fd5a0365686c6e_1687390395414.png"
+    },
+    {
+      "name": "Dennis O’Connell",
+      "title": "Chief Executive Officer",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68afe565f3d03664faf2de54_Dennis%20O%E2%80%99Connell.png"
+    },
+    {
+      "name": "Jason Pierce",
+      "title": "SVP of Finance",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68afe5e7e76eb46fd4468427_Jason%20Pierce.png"
+    },
+    {
+      "name": "Nate Sumbot",
+      "title": "General Counsel",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/6a42e953d2bcab5d6062ea3d_Nate_Sumbot.png"
+    },
+    {
+      "name": "Steve Vaca",
+      "title": "VP of Network Engineering and Operations",
+      "photo": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68afe7339089d438d5bc11ad_Steve%20Vaca.png"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Switched to WeLink after issues with my previous provider, and I couldn’t be happier. The team was helpful and professional. The service has been fast and reliable, and I feel more confident in my home security setup now. Highly recommend!",
+      "who": "Kadin C."
+    },
+    {
+      "text": "WeLink has been exactly what my family needed—fast speeds without breaking the budget. We finally ditched Cox and CenturyLink (yes, both!) and are saving about $200 a month. The service is reliable and affordable. Thank you, WeLink!",
+      "who": "Cory G."
+    },
+    {
+      "text": "We love WeLink’s consistent fast speeds, and prices. Our previous provider had constant outages and raised their prices every year with horrible customer service. I'm so happy that I switched over to WeLink.",
+      "who": "Crystal C."
+    },
+    {
+      "text": "As a photographer, I rely on fast upload speeds—and Cox wasn’t cutting it. Switching to WeLink was seamless, and I got my first month free. Everyone was easy to work with, and now I’m seeing over 1 Gbps up and down. Total game-changer!",
+      "who": null
+    },
+    {
+      "text": "I’ve had WeLink for over 2 years with mostly reliable service. Living in an older neighborhood without fiber, it’s been a lifesaver—fast and consistent with great coverage throughout my home. Definitely worth trying!",
+      "who": null
+    },
+    {
+      "text": "Tried WeLink’s free month and had no complaints. The Wi-Fi runs smoothly with no lag for me or my roommate. We're on the most affordable plan and sticking with it. Great service all around—very happy customer here!",
+      "who": null
+    }
+  ],
+  "videos": [
+    {
+      "id": "UOip8r3vdKk",
+      "thumb": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68a591dde7e84cbaf55ef767_Thumbnail%20Video.png",
+      "title": "Customer Testimonial: Switching to WeLink Our Honest Review and Experience"
+    },
+    {
+      "id": "6sTeLtvyYFM",
+      "thumb": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68a591b2fa72cf8cfc195cca_Video%20Thumbnail%202.png",
+      "title": "Customer Testimonial: Why We Switched to WeLink"
+    },
+    {
+      "id": "2b01Ds74CNI",
+      "thumb": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68a5929960a6078d3bf2f595_Video%20Testimony.png",
+      "title": "Customer Testimonial: From Cable to WeLink, Our Best Decision Yet!"
+    },
+    {
+      "id": "oXd3ysstxTQ",
+      "thumb": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68a59267fe4f75bdc210c959_Video%20Testimonial.png",
+      "title": "Customer Testimonial: We Switched to WeLink for Affordable, Fast, and Reliable Internet!"
+    },
+    {
+      "id": "FqrSSr8zNd0",
+      "thumb": "https://cdn.prod.website-files.com/6879cf314ca36362aaadd087/68a5922f05d4562eb216247e_Video%20Thumbnail%203.png",
+      "title": "Customer Testimonial: Reliable, Affordable, and Lightning-Fast Internet"
+    }
+  ],
+  "rotating": [
+    "faster",
+    "better",
+    "less expensive"
+  ]
+}

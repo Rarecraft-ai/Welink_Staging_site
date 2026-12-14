@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where WeLink Serves: Las Vegas, Phoenix, Los Angeles | WeLink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;900&display=swap">
+<style data-dc-design-system-vars="">@layer{:root{--ink:#14284b;--body:#3a4862;--muted:#66728c;--line-blue:#3e6cc4;--coral-text:#c24e2a;--coral-line:#f27a57;--on-dark:#ffffff;--white:#ffffff;--blue-tint:#f1f5fd;--panel:#f6f8fd;--border:#d8deeb;--rule:#e7eaf2;--draw-fill:#e4e9f7;--draw-fill-2:#d5def5;--welink-blue:#5c88da;--periwinkle:#9faee5;--soft-peach:#ffbe9f;--coral:#ff8d6d;--midnight:#2f384c;--shadow-card:0 1px 2px rgba(20,40,75,0.06), 0 8px 24px rgba(20,40,75,0.06);--focus-ring:0 0 0 3px rgba(62,108,196,0.45);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;--container:1200px;--radius-sm:8px;--radius-md:12px;--radius-card:16px;--radius-pill:999px;--icon:48px;--control-height:48px;--rail-height:4px;--font-sans:"Albert Sans", Arial, Helvetica, sans-serif;--text-h1:900 56px/1.1 var(--font-sans);--text-h2:700 40px/1.1 var(--font-sans);--text-h3:600 24px/1.25 var(--font-sans);--text-card-title:600 20px/1.25 var(--font-sans);--text-price:600 48px/1 var(--font-sans);--text-lead:400 20px/1.55 var(--font-sans);--text-body-text:400 18px/1.55 var(--font-sans);--text-button-text:600 16px/1 var(--font-sans);--text-small:400 14px/1.45 var(--font-sans);--text-eyebrow:700 13px/1.3 var(--font-sans);}}</style>
+<style>/* WeLink website, Clean line. One stylesheet for every page.
+   Tokens from the WeLink Clean line design system (welink-tokens.css, 8 Dec 2026).
+   Class names follow the Webflow build: wl-<block>, wl-<block>--<variant>, wl-<block>__<part>. */
+
+:root {
+  --ink: #14284B; --body: #3A4862; --muted: #66728C; --line-blue: #3E6CC4; --coral-text: #C24E2A;
+  --coral-line: #F27A57; --white: #FFFFFF; --blue-tint: #F1F5FD; --panel: #F6F8FD; --border: #D8DEEB;
+  --rule: #E7EAF2; --welink-blue: #5C88DA; --periwinkle: #9FAEE5; --soft-peach: #FFBE9F; --coral: #FF8D6D;
+  --midnight: #2F384C; --confirm-bg: #FFF4C2; --confirm-ink: #5C4A00;
+  --font: "Albert Sans", Arial, Helvetica, sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-card: 16px; --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(20,40,75,0.06), 0 8px 24px rgba(20,40,75,0.06);
+  --shadow-lift: 0 2px 4px rgba(20,40,75,0.05), 0 16px 40px rgba(20,40,75,0.08);
+  --focus-ring: 0 0 0 3px rgba(62,108,196,0.45);
+  --gradient: linear-gradient(90deg, #5C88DA 0%, #9FAEE5 33%, #FFBE9F 66%, #FF8D6D 100%);
+  --section-y: 88px; --gutter: 32px;
+}
+
+/* ---------- Page ---------- */
+.wl-page { overflow-x: clip; font-family: var(--font); font-size: 18px; line-height: 1.55; color: var(--body); background: var(--white); -webkit-font-smoothing: antialiased; }
+.wl-page *, .wl-page *::before, .wl-page *::after { box-sizing: border-box; }
+.wl-page a { color: var(--line-blue); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.wl-page a:hover { color: var(--ink); }
+.wl-page img { max-width: 100%; }
+.wl-page h1, .wl-page h2, .wl-page h3, .wl-page h4, .wl-page p, .wl-page ul, .wl-page ol, .wl-page figure, .wl-page blockquote { margin: 0; }
+.wl-page :focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 6px; }
+
+.wl-container { width: 100%; max-width: 1264px; margin: 0 auto; padding: 0 var(--gutter); }
+.wl-container--narrow { max-width: 880px; }
+.wl-section { padding: var(--section-y) 0; position: relative; }
+.wl-section--tight { padding: 64px 0; }
+.wl-section--flush-top { padding-top: 0; }
+/* Tint band: fades in and out of white, so no hard edge between folds */
+.wl-band { background: linear-gradient(180deg, var(--white) 0, var(--blue-tint) 96px, var(--blue-tint) calc(100% - 96px), var(--white) 100%); }
+.wl-stack { display: flex; flex-direction: column; gap: 48px; }
+
+/* ---------- Type ---------- */
+.wl-h1 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 900; color: var(--ink); }
+.wl-h1--page { font-size: clamp(2.375rem, 1.7rem + 2.2vw, 3.5rem); }
+.wl-h2 { font-size: clamp(1.875rem, 1.5rem + 1.3vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; font-weight: 700; color: var(--ink); }
+.wl-h3 { font-size: 22px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+.wl-h4 { font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.wl-lead { font-size: clamp(1.125rem, 1.05rem + .3vw, 1.3125rem); line-height: 1.5; color: var(--body); }
+.wl-answer { font-size: 20px; line-height: 1.5; color: var(--body); max-width: 760px; }
+.wl-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--line-blue); }
+.wl-eyebrow--coral { color: var(--coral-text); }
+.wl-small { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.wl-note { font-size: 16px; line-height: 1.6; color: var(--body); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.wl-head { display: flex; flex-direction: column; gap: 14px; max-width: 780px; }
+.wl-head--center { margin: 0 auto; text-align: center; align-items: center; }
+.wl-prose { max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
+.wl-prose h2 { font-size: 30px; line-height: 1.2; font-weight: 700; color: var(--ink); margin-top: 20px; }
+.wl-prose h3 { font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--ink); margin-top: 12px; }
+.wl-prose ul, .wl-prose ol { padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.wl-prose li::marker { color: var(--coral-line); }
+
+/* [CONFIRM] marker: visible to reviewers, never shipped */
+.wl-confirm { display: inline-block; max-width: 100%; vertical-align: baseline; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--confirm-ink); background: var(--confirm-bg); border: 1px solid #F1D86A; border-radius: 6px; padding: 1px 7px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.wl-confirm::before { content: "To confirm: "; font-weight: 700; }
+.wl-confirm-block { display: block; margin-top: 4px; }
+
+/* ---------- Buttons and links ---------- */
+.wl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 28px; border-radius: var(--radius-pill); border: 1.5px solid var(--ink); background: var(--ink); color: var(--white); font: 600 16px/1 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s ease, box-shadow .15s ease; }
+.wl-page a.wl-btn { color: var(--white); text-decoration: none; }
+.wl-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(20,40,75,0.18); }
+.wl-btn--outline, .wl-page a.wl-btn--outline { background: transparent; color: var(--ink); }
+.wl-btn--block { display: flex; width: 100%; }
+.wl-btn--sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.wl-phone { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: var(--ink); text-decoration: none; min-height: 44px; }
+.wl-page a.wl-phone { color: var(--ink); text-decoration: none; }
+.wl-phone img { width: 28px; height: 28px; }
+.wl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.wl-link { font-weight: 600; font-size: 17px; display: inline-flex; align-items: center; min-height: 44px; }
+.wl-links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+
+/* ---------- Address check ---------- */
+.wl-address { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 540px; }
+.wl-address__field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 6px 6px 24px; border: 1px solid var(--border); border-radius: 34px; background: var(--white); box-shadow: var(--shadow-lift); }
+.wl-address__field input { flex: 1 1 200px; min-width: 0; min-height: 48px; border: 0; outline: none; background: transparent; font: inherit; font-size: 17px; color: var(--ink); }
+.wl-address__field input::placeholder { color: var(--muted); }
+.wl-address__note { font-size: 15px; color: var(--muted); }
+.wl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Hero: copy left, drawing right, both standing on one full-width horizon ---------- */
+.wl-hero { position: relative; overflow: hidden; background: var(--white); }
+.wl-hero__ground { position: absolute; left: 0; right: 0; bottom: 0; height: 340px; background: url("/assets/canvas/390673168dd5.svg") no-repeat bottom / 100% 100%; pointer-events: none; }
+.wl-hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; gap: 32px; padding-top: 72px; }
+.wl-hero__copy { display: flex; flex-direction: column; gap: 24px; padding-bottom: 120px; }
+.wl-hero__art { position: relative; align-self: end; margin-right: calc(var(--gutter) * -1); }
+.wl-hero__art img { display: block; width: 100%; height: auto; }
+.wl-hero--page .wl-hero__inner { padding-top: 56px; }
+.wl-hero--page .wl-hero__copy { padding-bottom: 132px; gap: 20px; }
+.wl-hero--page .wl-hero__ground { height: 280px; }
+.wl-hero--page .wl-hero__art { display: flex; justify-content: flex-end; padding-bottom: 24px; }
+.wl-hero--page .wl-hero__art img { width: auto; max-width: 100%; max-height: 380px; }
+.wl-hero--page .wl-hero__under { margin-top: 0; }
+.wl-hero__under { position: relative; padding: 0 0 40px; }
+.wl-crumbs { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-page .wl-crumbs a { color: var(--muted); text-decoration: none; }
+.wl-hero--plain .wl-hero__inner { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+.wl-hero--plain .wl-hero__copy { padding-bottom: 88px; max-width: 820px; }
+.wl-hero--plain .wl-hero__ground { height: 220px; opacity: .8; }
+
+/* Proof strip: sits on the faded end of the horizon, no rules */
+.wl-proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; }
+.wl-proof li { display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.wl-proof img { width: 44px; height: 44px; flex: none; }
+
+/* Jump links */
+.wl-jump { display: flex; flex-wrap: wrap; gap: 10px; }
+.wl-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--white); font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.wl-page .wl-jump a { color: var(--ink); text-decoration: none; }
+
+/* ---------- Cards ---------- */
+.wl-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.wl-grid--2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.wl-grid--4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.wl-card { display: flex; flex-direction: column; gap: 16px; padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--white); }
+.wl-card--soft { border-color: transparent; background: linear-gradient(180deg, var(--blue-tint) 0%, var(--white) 70%); }
+.wl-card__icon { width: 56px; height: 56px; }
+.wl-card p { font-size: 17px; }
+
+/* Door card: drawing across the top, fading into the card */
+.wl-door { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 20px; background: var(--white); overflow: hidden; }
+.wl-door__art { position: relative; height: 230px; background: linear-gradient(180deg, var(--white) 0%, var(--blue-tint) 100%); display: flex; align-items: flex-end; justify-content: center; padding: 20px 24px 0; }
+.wl-door__art img { height: 100%; width: auto; max-width: 100%; }
+.wl-door__body { display: flex; flex-direction: column; gap: 10px; padding: 28px 32px 32px; }
+.wl-door__body h3 { font-size: 26px; }
+
+/* Plan cards */
+.wl-plans { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: stretch; }
+.wl-plan { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--white); }
+.wl-plan__top { display: flex; flex-direction: column; gap: 4px; min-height: 124px; justify-content: flex-start; }
+.wl-plan:not(.wl-plan--pick) .wl-plan__top { padding-top: 25px; }
+.wl-plan__pick { font-size: 14px; font-weight: 700; color: var(--coral-text); }
+.wl-plan__name { font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.wl-plan__speed { font-size: 16px; color: var(--body); }
+.wl-plan__price { color: var(--ink); font-weight: 600; line-height: 1; display: flex; align-items: baseline; gap: 2px; }
+.wl-plan__price b { font-size: 52px; font-weight: 700; letter-spacing: -0.03em; }
+.wl-plan__price span { font-size: 18px; }
+.wl-plan__term { font-size: 15px; color: var(--muted); margin-top: 6px; }
+.wl-plan ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 16px; flex: 1 1 auto; }
+.wl-plan li { display: flex; gap: 10px; align-items: flex-start; }
+.wl-plan li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--coral-line); }
+.wl-plan__label { align-self: center; font-size: 14px; font-weight: 600; }
+.wl-plan--pick { border: 1.5px solid var(--line-blue); box-shadow: var(--shadow-lift); overflow: hidden; }
+.wl-plan--pick::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--gradient); }
+
+/* Data table in a scroll box */
+.wl-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--white); }
+.wl-table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 640px; }
+.wl-table th, .wl-table td { text-align: left; padding: 18px 22px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.wl-table thead th { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+.wl-table tbody tr:last-child td, .wl-table tbody tr:last-child th { border-bottom: 0; }
+.wl-table tbody th { font-weight: 700; color: var(--ink); }
+.wl-table .wl-num { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* Icon list (wl-list) */
+.wl-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px 48px; }
+.wl-list__item { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+.wl-list__item img { width: 48px; height: 48px; grid-row: span 2; }
+.wl-list__item h3 { font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--ink); padding-top: 2px; }
+.wl-list__item p { font-size: 17px; }
+
+/* Numbered path (wl-path): steps joined by a dotted coral line */
+.wl-path { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; position: relative; counter-reset: step; }
+.wl-path li { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.wl-path li::before { counter-increment: step; content: counter(step); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--white); border: 2px solid var(--line-blue); color: var(--ink); font-weight: 700; font-size: 18px; position: relative; z-index: 1; }
+.wl-path li:not(:last-child)::after { content: ""; position: absolute; top: 24px; left: 60px; right: -20px; border-top: 2.5px dashed var(--coral-line); opacity: .7; }
+.wl-path h3 { font-size: 19px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.wl-path p { font-size: 17px; }
+
+/* Split: copy and a drawing side by side */
+.wl-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.wl-split__art { position: relative; padding-bottom: 8px; }
+.wl-split__art::before { content: ""; position: absolute; left: -12%; right: -12%; bottom: 0; height: 52%; background: url("/assets/canvas/390673168dd5.svg") no-repeat bottom / 100% 100%; }
+.wl-split__art img { position: relative; width: 100%; height: auto; display: block; }
+.wl-path--v { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.wl-path--v li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 20px; }
+.wl-path--v li::before { grid-row: span 2; }
+.wl-path--v li:not(:last-child)::after { top: 56px; left: 23px; right: auto; bottom: -24px; border-top: 0; border-left: 2.5px dashed var(--coral-line); }
+.wl-path--v h3 { padding-top: 11px; }
+
+/* Ledger (wl-ledger): label, price, what it covers */
+.wl-ledger { border-top: 1px solid var(--rule); }
+.wl-ledger__row { display: grid; grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.3fr) minmax(0, 4fr); gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.wl-ledger__label { font-weight: 700; color: var(--ink); }
+.wl-ledger__value { font-weight: 700; color: var(--ink); font-size: 20px; }
+.wl-ledger__desc { font-size: 17px; }
+.wl-ledger__group { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 28px 0 8px; border-bottom: 1px solid var(--rule); }
+
+/* Stat (wl-stat) with drawing */
+.wl-stat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.wl-stat__num { font-size: clamp(4rem, 3rem + 4vw, 7rem); line-height: .95; font-weight: 900; letter-spacing: -0.04em; color: var(--ink); }
+.wl-stat__label { font-size: 20px; color: var(--body); margin-top: 8px; }
+.wl-stat__art img { width: 100%; height: auto; display: block; }
+
+/* Aside (wl-aside): a soft panel with an icon */
+.wl-aside { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding: 36px 40px; border-radius: 20px; background: linear-gradient(120deg, var(--blue-tint) 0%, #FFF6F1 100%); }
+.wl-aside img { width: 72px; height: 72px; }
+.wl-aside__body { display: flex; flex-direction: column; gap: 8px; }
+.wl-aside__body h2, .wl-aside__body h3 { font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+
+/* Contact strip (wl-contact) */
+.wl-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.wl-contact__item { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; align-content: start; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--white); }
+.wl-contact__item img { width: 44px; height: 44px; grid-row: span 3; }
+.wl-contact__item h3 { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.wl-contact__item .wl-big { display: block; font-size: 21px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.wl-page .wl-contact__item a.wl-big { color: var(--ink); text-decoration: none; }
+.wl-contact__item p { font-size: 16px; }
+
+/* Quote (wl-quote) */
+.wl-quote { position: relative; max-width: 880px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+.wl-quote blockquote { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.35; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.wl-quote__mark { width: 56px; height: 4px; border-radius: 2px; background: var(--gradient); }
+.wl-quote cite { font-style: normal; font-size: 16px; color: var(--muted); }
+
+/* Questions (wl-qa): visible answers, two columns */
+.wl-qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 0 56px; }
+.wl-qa__item { padding: 24px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+.wl-qa__item h3 { font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.wl-qa__item p { font-size: 17px; }
+.wl-qa--one { grid-template-columns: minmax(0, 1fr); }
+
+/* FAQ page: theme tiles and theme blocks */
+.wl-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.wl-tiles a { display: flex; align-items: center; min-height: 64px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--white); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 16px; line-height: 1.3; }
+.wl-page .wl-tiles a { color: var(--ink); text-decoration: none; }
+.wl-theme { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr); gap: 32px 64px; padding: 56px 0; border-top: 1px solid var(--rule); }
+.wl-theme__side { display: flex; flex-direction: column; gap: 16px; align-self: start; }
+.wl-theme__side h2 { font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.wl-theme .wl-qa__item:first-child { border-top: 0; padding-top: 0; }
+
+/* Forms */
+.wl-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+.wl-field { display: flex; flex-direction: column; gap: 6px; }
+.wl-field--full { grid-column: 1 / -1; }
+.wl-field label { font-size: 15px; font-weight: 600; color: var(--ink); }
+.wl-field input, .wl-field select, .wl-field textarea { min-height: 50px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; font-size: 17px; color: var(--ink); background: var(--white); }
+.wl-field textarea { min-height: 130px; resize: vertical; }
+.wl-panel { padding: 40px; border-radius: 24px; background: var(--white); border: 1px solid var(--border); box-shadow: var(--shadow-lift); }
+
+/* Person card */
+.wl-person { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 20px; align-items: center; padding: 24px; border-radius: var(--radius-card); background: var(--panel); }
+.wl-person__photo { width: 96px; height: 96px; border-radius: 50%; background: var(--blue-tint); border: 1px dashed var(--periwinkle); display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--muted); text-align: center; grid-row: span 3; }
+
+/* Close on the horizon (wl-close) */
+.wl-close { position: relative; overflow: hidden; padding: 72px 0 0; text-align: center; background: linear-gradient(180deg, var(--white) 0%, var(--white) 30%, #F4F6FD 100%); }
+.wl-close__inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.wl-close .wl-address { margin: 8px auto 0; }
+.wl-close__art { position: relative; margin-top: 56px; height: 200px; }
+.wl-close__art::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: url("/assets/canvas/390673168dd5.svg") no-repeat bottom / 100% 100%; }
+.wl-close__art img { position: relative; display: block; height: 170px; width: auto; margin: 0 auto; }
+.wl-close__small { position: relative; padding: 24px 0 40px; background: #F4F6FD; }
+
+/* Grant credit and small print */
+.wl-fine { font-size: 14px; line-height: 1.55; color: var(--muted); max-width: 900px; }
+
+/* Article and legal */
+.wl-article { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: start; }
+.wl-article__aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 20px; background: linear-gradient(180deg, var(--blue-tint), var(--white)); }
+.wl-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--muted); }
+.wl-tag { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--blue-tint); color: var(--line-blue); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.wl-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.wl-post { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
+.wl-post__art { aspect-ratio: 16 / 9; border-radius: var(--radius-card); background: linear-gradient(160deg, var(--blue-tint), #FFF3EC); display: flex; align-items: center; justify-content: center; }
+.wl-post__art img { width: 64px; height: 64px; }
+.wl-post h3 { font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.wl-page a.wl-post { text-decoration: none; }
+.wl-toc { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.wl-toc a { padding: 6px 0; }
+.wl-legal { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
+.wl-legal__nav { position: sticky; top: 24px; }
+
+/* ---------- Phone and tablet ---------- */
+@media (max-width: 960px) {
+  :root { --section-y: 72px; --gutter: 20px; }
+  .wl-hero__inner { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 40px; }
+  .wl-hero__copy { padding-bottom: 0; }
+  .wl-hero--page .wl-hero__copy, .wl-hero--plain .wl-hero__copy { padding-bottom: 24px; }
+  .wl-hero--page .wl-hero__art { justify-content: center; }
+  .wl-hero--page .wl-hero__art img { max-height: 260px; }
+  .wl-hero--page .wl-hero__under { margin-top: 0; }
+  .wl-hero__art { margin: 0 -8px; max-width: 560px; justify-self: center; }
+  .wl-hero__ground { height: 200px; }
+  .wl-stat, .wl-article, .wl-legal, .wl-split { grid-template-columns: minmax(0, 1fr); }
+  .wl-path--v li:not(:last-child)::after { display: block; }
+  .wl-theme { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 40px 0; }
+  .wl-aside { grid-template-columns: minmax(0, 1fr); padding: 28px 24px; }
+  .wl-aside img { width: 56px; height: 56px; }
+  .wl-aside > .wl-btn, .wl-aside > a.wl-btn { grid-column: 1 / -1; justify-self: start; }
+  .wl-ledger__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .wl-ledger__desc { grid-column: 1 / -1; }
+  .wl-form { grid-template-columns: minmax(0, 1fr); }
+  .wl-path li:not(:last-child)::after { display: none; }
+  .wl-qa { grid-template-columns: minmax(0, 1fr); }
+  .wl-article__aside, .wl-legal__nav { position: static; }
+}
+</style>
+
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wl-page">
+<header style="position:relative;z-index:5;background:rgba(255,255,255,.92);border-bottom:1px solid #E7EAF2;font-family:'Albert Sans', Arial, Helvetica, sans-serif"><div style="max-width:1264px;margin:0 auto;padding:14px 32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px"><a href="/" aria-label="WeLink home" style="display:flex;align-items:center;min-height:44px"><img src="/assets/canvas/7e65971bf8d2.svg" alt="WeLink" width="173" height="27" style="display:block;height:27px;width:auto"></a><nav aria-label="Main" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 30px;flex:1 1 auto"><a href="/plans" style="display:inline-flex;align-items:center;min-height:44px;color:#14284B;text-decoration:none;font-size:16px;font-weight:600">Home internet<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="margin-left:6px"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#3E6CC4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="/welink-business" style="display:inline-flex;align-items:center;min-height:44px;color:#14284B;text-decoration:none;font-size:16px;font-weight:600">Business<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="margin-left:6px"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#3E6CC4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="/faqs" style="display:inline-flex;align-items:center;min-height:44px;color:#14284B;text-decoration:none;font-size:16px;font-weight:600">Help<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="margin-left:6px"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#3E6CC4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></nav><div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px"><a href="tel:+18442859434" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#14284B;text-decoration:none;font-size:16px;font-weight:600"><img src="/assets/canvas/4e56149feea0.svg" alt="" width="26" height="26">(844) 285-9434</a><a href="https://signup.welink.com" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:#14284B;color:#FFFFFF;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap">Check your address</a></div></div></header>
+<main>
+<section class="wl-hero wl-hero--page"><div class="wl-hero__ground" aria-hidden="true"></div><div class="wl-container wl-hero__inner"><div class="wl-hero__copy"><nav class="wl-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Where we serve</span></nav><h1 class="wl-h1 wl-h1--page">Where WeLink serves</h1><p class="wl-lead">Las Vegas (with Henderson), Phoenix and Los Angeles. No other market.</p><form class="wl-address" action="https://signup.welink.com" method="get"><label for="addr-14" class="wl-sr">Your street address</label><div class="wl-address__field"><input id="addr-14" name="address" type="text" placeholder="Enter your street address" autocomplete="street-address"><button class="wl-btn" type="submit">Check your address</button></div><p class="wl-address__note">Service needs a clear view from your roof to WeLink's network, so the address check is the only sure answer for an address.</p></form></div><div class="wl-hero__art"><img src="/assets/canvas/c5561e9e748e.svg" alt="Three location pins over homes: Las Vegas, Phoenix and Los Angeles"></div></div><div class="wl-container wl-hero__under"><ul class="wl-proof"><li><img src="/assets/canvas/152f7ce6d06e.svg" alt="" width="44" height="44">Free installation for homes</li><li><img src="/assets/canvas/25f99e15757b.svg" alt="" width="44" height="44">Unlimited data</li><li><img src="/assets/canvas/06ed43f6c45a.svg" alt="" width="44" height="44">Upload as fast as download</li><li><img src="/assets/canvas/92bc91e0c1a6.svg" alt="" width="44" height="44">30-day money-back guarantee</li></ul></div></section><section class="wl-section wl-band"><div class="wl-container wl-stack"><div class="wl-head"><h2 class="wl-h2">Three markets, one number</h2><p class="wl-answer">WeLink is fixed wireless home and business internet. The same support number works everywhere: (844) 285-9434.</p></div><div class="wl-grid"><article class="wl-door"><div class="wl-door__art"><img src="/assets/canvas/13ff163feec9.svg" alt=""></div><div class="wl-door__body"><h3 class="wl-h3">Las Vegas and Henderson</h3><p>Home plans from $70 a month on a 2-year agreement. Henderson has the same plans and prices, on the Las Vegas page. Support Monday to Friday, 6am to 10pm MST.</p><a class="wl-link" href="/las-vegas">Home internet in Las Vegas →</a></div></article><article class="wl-door"><div class="wl-door__art"><img src="/assets/canvas/25ac9c295fb5.svg" alt=""></div><div class="wl-door__body"><h3 class="wl-h3">Phoenix</h3><p>Home plans from $70 a month on a 2-year agreement, the same prices as Las Vegas. Support Monday to Friday, 6am to 10pm MST.</p><a class="wl-link" href="/phoenix">Home internet in Phoenix →</a></div></article><article class="wl-door"><div class="wl-door__art"><img src="/assets/canvas/ed4effbce446.svg" alt=""></div><div class="wl-door__body"><h3 class="wl-h3">Los Angeles</h3><p>East LA and Boyle Heights, and South LA. From $65 a month, or $25 for households on an income support program. Support 24/7, in up to about 21 languages.</p><a class="wl-link" href="/los-angeles-california">Home internet in Los Angeles →</a></div></article></div></div></section><section class="wl-section"><div class="wl-container wl-stack"><div class="wl-head"><h2 class="wl-h2">How coverage works</h2></div><div class="wl-list"><div class="wl-list__item"><img src="/assets/canvas/6d3e605eb058.svg" alt=""><h3>A clear view of the network</h3><p>WeLink brings internet from fiber to its towers and sends it wirelessly to a small radio on your roof, about 4 inches across. Coverage can differ from building to building.</p></div><div class="wl-list__item"><img src="/assets/canvas/ca4d1372a892.svg" alt=""><h3>Check your address</h3><p>signup.welink.com checks an address in real time and shows the plans and prices for it.</p></div><div class="wl-list__item"><img src="/assets/canvas/79167c9e060c.svg" alt=""><h3>Businesses and buildings</h3><p>Small businesses and apartment buildings in all three markets use the same address check. <a href="/welink-business">Business internet</a> · <a href="/apartments">Apartments</a></p></div><div class="wl-list__item"><img src="/assets/canvas/e07a2042f2cb.svg" alt=""><h3>Other cities</h3><p>WeLink doesn't serve other cities. The address check is the only sure answer for an address.</p></div></div></div></section><section class="wl-section wl-band"><div class="wl-container wl-stack"><div class="wl-head"><h2 class="wl-h2">Support by market</h2></div><div class="wl-table-wrap"><sc-raw-table class="wl-table"><sc-raw-caption class="wl-sr">Support hours by market</sc-raw-caption><sc-raw-thead><sc-raw-tr><sc-raw-th scope="col">Market</sc-raw-th><sc-raw-th scope="col">Phone hours</sc-raw-th><sc-raw-th scope="col">Email reply</sc-raw-th></sc-raw-tr></sc-raw-thead><sc-raw-tbody><sc-raw-tr><sc-raw-th scope="row">Las Vegas (with Henderson)</sc-raw-th><sc-raw-td class="">Monday to Friday, 6am to 10pm MST</sc-raw-td><sc-raw-td class="">Within 1 business day</sc-raw-td></sc-raw-tr><sc-raw-tr><sc-raw-th scope="row">Phoenix</sc-raw-th><sc-raw-td class="">Monday to Friday, 6am to 10pm MST</sc-raw-td><sc-raw-td class="">Within 1 business day</sc-raw-td></sc-raw-tr><sc-raw-tr><sc-raw-th scope="row">Los Angeles</sc-raw-th><sc-raw-td class="">24/7</sc-raw-td><sc-raw-td class="">Within 1 business day</sc-raw-td></sc-raw-tr></sc-raw-tbody></sc-raw-table></div><p class="wl-small"><span class="wl-confirm">page copy to be drafted by Suraj; this version is built from the Fact Sheet only</span></p></div></section><section class="wl-close"><div class="wl-container wl-close__inner"><h2 class="wl-h2">Check your address</h2><p class="wl-lead">See whether WeLink reaches you, and the plans and prices for your address.</p><form class="wl-address" action="https://signup.welink.com" method="get"><label for="addr-15" class="wl-sr">Your street address</label><div class="wl-address__field"><input id="addr-15" name="address" type="text" placeholder="Enter your street address" autocomplete="street-address"><button class="wl-btn" type="submit">Check your address</button></div></form></div><div class="wl-close__art" aria-hidden="true"><img src="/assets/canvas/5d3f052e9005.svg" alt=""></div><div class="wl-close__small"><div class="wl-container"><p class="wl-fine">Service needs a clear view from the roof to WeLink's network (line of sight) and can differ from building to building.</p></div></div></section>
+</main>
+<footer style="position:relative;background:#2F384C;color:#FFFFFF;font-family:'Albert Sans', Arial, Helvetica, sans-serif"><div aria-hidden="true" style="height:4px;background:linear-gradient(90deg,#5C88DA 0%,#9FAEE5 33%,#FFBE9F 66%,#FF8D6D 100%)"></div><div style="max-width:1264px;margin:0 auto;padding:64px 32px 36px;display:flex;flex-direction:column;gap:48px"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:40px 32px"><div style="display:flex;flex-direction:column;gap:18px;grid-column:span 1"><img src="/assets/canvas/538f9046c352.svg" alt="WeLink" width="173" height="27" style="height:27px;width:auto;align-self:flex-start"><p style="margin:0;font-size:16px;line-height:1.55;color:#FFFFFF">WeLink. Fixed wireless internet for Las Vegas, Phoenix and Los Angeles.</p><div style="display:flex;flex-direction:column;gap:2px;font-size:16px"><p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C9D2EA">Contact</p><a href="tel:+18442859434" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">(844) 285-9434</a><a href="mailto:support@welink.com" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">support@welink.com</a></div></div><nav aria-label="Internet" style="display:flex;flex-direction:column;gap:2px;font-size:16px"><p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C9D2EA">Internet</p><a href="/plans" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Home internet</a><a href="/plans" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Plans</a><a href="/where-we-serve" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Where we serve</a><a href="/welink-business" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Business</a><a href="/apartments" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Apartments</a></nav><nav aria-label="Help" style="display:flex;flex-direction:column;gap:2px;font-size:16px"><p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C9D2EA">Help</p><a href="/faqs" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">FAQ</a><a href="/contact-us" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Contact</a><a href="/how-to-order" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">How to order</a><a href="/faqs#moving" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Moving?</a><a href="#" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Broadband labels</a><a href="#" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Customer sign-in</a></nav><nav aria-label="WeLink" style="display:flex;flex-direction:column;gap:2px;font-size:16px"><p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C9D2EA">WeLink</p><a href="/about-us" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">About</a><a href="/careers" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Careers</a><a href="/media-kit" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Media kit</a><a href="/network-homes" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Network homes</a><a href="#" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Español</a></nav></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#FFFFFF"><p style="margin:0">© 2026 WeLink Communications, Inc. Fixed wireless, not cable.</p><div style="display:flex;flex-wrap:wrap;gap:4px 24px"><a href="/privacy" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Privacy</a><a href="/terms-of-use" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Terms of use</a><a href="/network-management-policy" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;min-height:32px">Network management</a></div></div></div></footer>
+</div>
+</body>
+</html>

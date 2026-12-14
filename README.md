@@ -34,6 +34,13 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
   The look is in [`src/assets/brand.css`](src/assets/brand.css), the wording, logos and drawings
   in [`build/brand.mjs`](build/brand.mjs), the kit's files in `src/assets/kit/`.
   `BRAND=off node build/build.mjs` builds the plain copy of the live site.
+- **Canvas pages:** the Clean line pages designed in Claude Design are imported with
+  `node build/import-canvas.mjs "<folder with the Canvas .html files>"` into `src/canvas/` (20 pages).
+  On the same URL they replace the snapshot page; the technical layer (canonical, noindex, schema,
+  Open Graph) still applies. The live site's leadership photos, customer videos and quotes, and the
+  moving headline are added at build time by [`build/media.mjs`](build/media.mjs) from
+  `src/canvas/media.json` (`node build/extract-media.mjs` refreshes it from the snapshot), so a
+  re-import does not lose them. `BRAND=off` ignores the Canvas pages.
 - **Copy or layout changes on one page:** edit that file in `src/pages/`.
 - **Preview locally:** `node build/dev.mjs`, then open http://localhost:3000. It rebuilds and
   reloads the page every time a file in `src/`, `build/` or `agentic/schema/` changes. Deploy to
