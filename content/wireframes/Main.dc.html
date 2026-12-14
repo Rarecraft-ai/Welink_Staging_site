@@ -112,11 +112,11 @@ section.sec{padding:80px 0}section.sec.sec--tight{padding-top:56px;padding-botto
 @keyframes ncUp{0%{transform:translateY(8px);opacity:.25}50%{opacity:1}100%{transform:translateY(-8px);opacity:.25}}
 @keyframes ncFlow{to{stroke-dashoffset:-9}}
 @media (prefers-reduced-motion:reduce){.btn,.door,.plan,.help>div{transition:none}.btn:hover,.door:hover,.plan:hover,.help>div:hover{transform:none}.nc .nc__draw>*{stroke-dashoffset:0;animation:none!important}.nc .nc__arrows .a,.nc .nc__sig{opacity:1;animation:none!important}.nc .a path,.nc__sig path{animation:none!important}}
-body.still .nc .nc__draw>*{stroke-dashoffset:0;animation:none!important}body.still .nc .nc__arrows .a,body.still .nc .nc__sig{opacity:1;animation:none!important}body.still .nc .a path,body.still .nc__sig path{animation:none!important}
+.still .nc .nc__draw>*{stroke-dashoffset:0;animation:none!important}.still .nc .nc__arrows .a,.still .nc .nc__sig{opacity:1;animation:none!important}.still .nc .a path,.still .nc__sig path{animation:none!important}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 .bar{transition:box-shadow .3s ease}body.scrolled .bar{box-shadow:0 6px 22px #14284B14}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-body.still .rv{opacity:1;transform:none;transition:none}
+.still .rv{opacity:1;transform:none;transition:none}
 .faq{max-width:820px}
 .faq details{border-bottom:1px solid var(--wl-rule);padding:18px 0}
 .faq summary{cursor:pointer;font-weight:500;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -179,7 +179,7 @@ footer .tag{color:#D8DEEB;margin:14px 0 0;max-width:30ch}
 
 </style>
 </helmet>
-
+<div class="still">
 <header class="bar"><div class="wrap">
   <a href="/" aria-label="WeLink home"><svg role="img" aria-label="WeLink" style="height:26px;width:auto;display:block" viewBox="0 0 155 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest">
 <g clip-path="url(#clip0_0_802)">
@@ -382,7 +382,7 @@ footer .tag{color:#D8DEEB;margin:14px 0 0;max-width:30ch}
 </div></footer>
 <div class="demo"></div>
 
-
+</div>
 </x-dc>
 </body>
 </html>

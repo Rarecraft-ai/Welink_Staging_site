@@ -6,24 +6,24 @@ Draft v4 · 14 Dec 2026 · Suraj, visual and copy cleanup shared by Claire (Driv
 
 # Page notes
 
-- Purpose: organic conversion. Two doors, Home and Business, from one page; apartments are reached from the header's Business menu and the hero link.
+- Purpose: organic conversion. Two doors, Home and Business, from one page; apartments are reached from the header's Business menu and the "Internet for apartment buildings" link under the business door.
 - Personas: H1 cable switcher (main), H3 and H4 LA households, B1 small business, M2 property manager.
 - Main question: what is WeLink, where does it serve, what does it cost? Main action: Check your address (signup.welink.com), with the phone number beside it.
-- Section order follows Claire's wireframe and page 3 of the Clean line PDF: hero, trust strip, two doors, how it works, home plans, help, questions. A bottom call to action is added.
-- Word count (data, not a limit): about 550 words of page copy, hero to bottom call to action, without header, footer, labels and placeholders; questions block about 220. Recommended for a conversion page: 600.
-- H1: "It's not cable." (Claire's line). The homepage H1 may be short and catchy; the title, meta description and subhead carry the keywords. If Dennis picks another line from the "Homepage headings" tab, it replaces the H1 only.
+- Section order follows Claire's wireframe and page 3 of the Clean line PDF: hero, trust strip, two doors, home plans, how it works, "Cable is built for downloads" (new in v4), help, questions. A bottom call to action is added. v4 (14 Dec) follows the Claire cleanup page; the header menus on it are page anchors, not the shared header.
+- Word count (data, not a limit): about 832 words of page copy on the 14 Dec page, hero to bottom call to action, without header and footer; questions block about 209 of them. v3 was about 550 plus 220 for the questions. Recommended for a conversion page: 600.
+- H1: "It's not cable." (Claire's line). The homepage H1 may be short and catchy; the title, meta description and subhead carry the keywords. If Dennis picks another line from the "Homepage headings" tab, it replaces the H1 only. The v4 hero lead is 14 words (limit 12) and the H1 is 4 words without the market; both stand as shared by Claire (Suraj, 14 Dec: set aside the fixes list).
 - Reliability: the 99.9% figure is on the page again (Suraj, 9 Dec, per the Clean line kit). Claire's "Text us" and "Service status" cards wait for WeLink: the Fact Sheet says there's no status page, and texting is unconfirmed.
-- Synthetic persona test, not customer research (9 Dec, v3 first draft, Claude Sonnet, one run per persona): H1 Tom 8, H3 Lupe 6 (weak card), H4 Ray 6 (hypothesis), B1 Marisol 5, M2 Marcus 3 out of 18. Fixes applied after the test, not re-run. Gaps left are WeLink [CONFIRM] items: reliability and weather, price after 24 months, proof, texting.
+- Synthetic persona test, not customer research (9 Dec, v3 first draft, Claude Sonnet, one run per persona): H1 Tom 8, H3 Lupe 6 (weak card), H4 Ray 6 (hypothesis), B1 Marisol 5, M2 Marcus 3 out of 18. Fixes applied after the test, not re-run. v4 (14 Dec) was not persona-tested; the page was checked against the Fact Sheet only (prices, hours, installation, reliability, no "nationwide", "fiber" only in the "Is WeLink fiber? No" answer). Gaps left are WeLink [CONFIRM] items: reliability and weather, price after 24 months, proof, texting.
 - Skills used: copywriting, copy-editing, cro, ai-seo, seo-content, seo-page, frontend-design (wireframe), welink-business-personas.
 **Search and schema**
 
 - URL: / (kept). Breadcrumb: none on the homepage.
 - Page title (58 characters): Fixed Wireless Internet in Las Vegas, Phoenix, LA | WeLink
-- Meta description (141 characters): WeLink is fixed wireless home internet in Las Vegas, Henderson, Phoenix and Los Angeles. Free installation, no data caps, 30 days money back.
-- Open Graph: title "WeLink: it's not cable"; description as the meta; image: the Clean line street drawing with the roof antenna.
+- Meta description (161 characters, one over the usual 160): WeLink is fixed wireless home internet in Las Vegas, Henderson, Phoenix and Los Angeles. Free installation for homes, no data caps, uploads as fast as downloads.
+- Open Graph: title "WeLink: fixed wireless internet in Las Vegas, Phoenix and LA"; description "It's not cable. Uploads as fast as downloads, no data caps, free installation for homes."; image: the Clean line street drawing with the roof antenna.
 - Links out: /plans, /las-vegas, /phoenix, /los-angeles-california, /lacounty, /welink-business, /apartments, /how-it-works, /faqs, signup.welink.com. Links in: every page (logo, header, footer).
 - Keywords: welink internet, welink, we link, we link internet, welink communications, welink internet reviews. Left to other pages: city terms (/las-vegas, /phoenix), "welink internet plans" (/plans), fixed wireless explainer terms (/how-it-works), customer service (/contact-us).
-- Schema: Organization and WebSite (site-wide), FAQPage on the questions that have a full answer. Draft JSON-LD for Aakash: docs/content/homepage-v3-schema.json.
+- Schema: Organization and WebSite (site-wide), FAQPage on the questions that have a full answer. Draft JSON-LD for Aakash: docs/content/homepage-v4-schema.json (v4, 14 Dec; adds "Is WeLink fiber?", leaves out the sign-up question until Dennis answers). The staging page carries its own JSON-LD with an FAQPage; in PR 4 its sign-up answer keeps only the confirmed part.
 - AI questions and the line that answers each: What is WeLink? "Fixed wireless home and business internet in LA, Las Vegas and Phoenix." Where does WeLink serve? "Las Vegas (including Henderson), Phoenix, and East LA, Boyle Heights and South LA in Los Angeles. WeLink doesn't serve other cities." How much is it? "$70, $80 or $85 a month on a 2-year agreement" and the LA line. Is WeLink fiber? "No. Fiber brings the internet to our towers, then it travels by radio to the antenna on your roof." Is there an installation fee? "Free installation for homes"; business "$99 installation". Homes or businesses? The two doors.
 
 # Page copy
