@@ -126,7 +126,8 @@ body{margin:0}
 .ar-table caption{caption-side:bottom;text-align:left;padding-top:var(--wl-space-3);font-size:var(--wl-text-small);color:var(--wl-muted)}
 @media (max-width:700px){
  .ar-table,.ar-table tbody,.ar-table tr,.ar-table th,.ar-table td{display:block;width:auto}
- .ar-table{border:0;overflow:visible}
+ .ar-table{border:0;overflow:visible;display:flex;flex-direction:column}
+ .ar-table caption{display:block;order:2;padding-top:0}
  .ar-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .ar-table tbody tr{border:var(--wl-border-width) solid var(--wl-border);border-radius:var(--wl-radius-md);margin-bottom:var(--wl-space-3);overflow:hidden}
  .ar-table tbody th{width:auto;background:var(--wl-panel);border-top:0;padding:var(--wl-space-3) var(--wl-space-4)}
@@ -161,7 +162,7 @@ body{margin:0}
 .wl-faq__item summary h3{font:inherit;margin:0;color:inherit}
 .ar-related{font-size:var(--wl-text-small);color:var(--wl-muted)}
 @media (max-width:900px){.ar-hero__grid{grid-template-columns:1fr}.ar-hero__art{max-width:460px;margin:0 auto}.ar-kinds,.ar-places{grid-template-columns:1fr}}
-@media (max-width:560px){.ar-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--wl-space-5)}.ar-steps li:nth-child(3)::before{display:none}.ar-facts__row{grid-template-columns:1fr;gap:2px}.ar-panel{padding:var(--wl-space-5)}}
+@media (max-width:560px){.wl-page .ar-up__svg{width:100%}.ar-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--wl-space-5)}.ar-steps li:nth-child(3)::before{display:none}.ar-facts__row{grid-template-columns:1fr;gap:2px}.ar-panel{padding:var(--wl-space-5)}}
 </style>
 </head>
 <!-- Built from Aakash's "AEO page copy (staging)" tab (14 Dec 2026) in the WeLink blog Doc, on the Clean line kit. Generator: Luna. Brief: "Brief for Aakash" tab. -->
