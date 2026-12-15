@@ -182,5 +182,8 @@
     "internet-data-caps-is-your-isp-charging-you-for-going-over-on-your-monthly-limit"
   ],
   "_articles_note": "Article schema for the 6 articles the plan refreshes in January. Headline and date are read from the page; set 'updated' per article (YYYY-MM-DD) when it is refreshed.",
-  "articles_updated": {}
+  "articles_updated": {},
+  "new_articles": {
+    "what-is-fixed-wireless-internet": "2026-12-15"
+  }
 }
