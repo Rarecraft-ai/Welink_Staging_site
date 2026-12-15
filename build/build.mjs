@@ -119,37 +119,82 @@ const pagesDir = path.join(SRC, "pages");
 // replace the snapshot page. They already carry the brand, so applyBrand and brand.css skip them.
 const canvasDir = path.join(SRC, "canvas");
 const canvasFiles = BRAND && fs.existsSync(canvasDir) ? walk(canvasDir).filter((f) => f.endsWith(".html")) : [];
-const toUrl = (rel) => (rel === "index.html" ? "/" : "/" + rel.replace(/.html$/, ""));
-const canvasUrls = new Set(canvasFiles.map((f) => toUrl(path.relative(canvasDir, f).split(path.sep).join("/"))));
-const entries = [
-  ...walk(pagesDir).map((file) => ({ file, rel: path.relative(pagesDir, file).split(path.sep).join("/"), canvas: false })),
-  ...canvasFiles.map((file) => ({ file, rel: path.relative(canvasDir, file).split(path.sep).join("/"), canvas: true })),
-].filter((e) => e.canvas || !canvasUrls.has(toUrl(e.rel)));
 const indexable = [];
 let count = 0;
 let withSchema = 0;
 let skipped = 0;
 
-for (const { file, rel, canvas } of entries) {
-  const urlPath = toUrl(rel);
+// Two views of the site (Suraj, 10 Dec):
+//   Proposed (/...)          src/proposed/<page>.html where one exists, else the live snapshot.
+//   Current  (/current/...)  the live snapshot as it is; pages that only exist in Proposed get a short note.
+// A small switch on every page jumps to the same page in the other view.
+const proposedDir = path.join(SRC, "proposed");
+const relOf = (dir, f) => path.relative(dir, f).split(path.sep).join("/");
+const snapshot = new Map(walk(pagesDir).map((f) => [relOf(pagesDir, f), f]));
+const proposed = new Map(fs.existsSync(proposedDir) ? walk(proposedDir).map((f) => [relOf(proposedDir, f), f]) : []);
+const urlOf = (rel) => (rel === "index.html" ? "/" : "/" + rel.replace(/\.html$/, ""));
+const CURRENT = "/current";
+
+const newPageNote = (urlPath) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not on the live site yet | WeLink review site</title>
+<meta name="description" content="This page is new in the proposed site. welink.com has no page at ${urlPath} today.">
+<style>body{margin:0;font-family:system-ui,sans-serif;color:#14284B;background:#fff}main{max-width:560px;margin:18vh auto;padding:0 16px}a{color:#3B54C4}</style>
+</head><body><main><h1>Not on the live site yet</h1>
+<p>${urlPath} is a new page in the proposed site. welink.com has no page here today${urlPath === "/faqs" ? " (the live /faqs page is password-protected)" : ""}.</p>
+<p><a href="${urlPath}">See the proposed page</a></p></main></body></html>`;
+
+function viewSwitch(view, urlPath, changed) {
+  const cur = urlPath === "/" ? `${CURRENT}/` : CURRENT + urlPath;
+  const pill = (label, href, on) => on
+    ? `<span style="padding:6px 12px;border-radius:999px;background:#14284B;color:#fff">${label}</span>`
+    : `<a href="${href}" style="padding:6px 12px;border-radius:999px;color:#14284B;text-decoration:none">${label}</a>`;
+  return `<div class="rv-switch" role="navigation" aria-label="Review site view" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 2px 12px rgba(20,40,75,.25);font:600 13px/1 system-ui,sans-serif">` +
+    pill("Proposed", urlPath, view === "proposed") + pill("Current", cur, view === "current") +
+    (changed ? `<span style="padding:0 10px 0 6px;font-weight:500;color:#C24E2A">Changed page</span>` : "") +
+    `</div><style>body:has(.cl-bar.is-shown) .rv-switch{bottom:88px!important}</style>`;
+}
+
+// In the Current view, links between pages stay in the Current view.
+const toCurrent = (html) =>
+  html.replace(/href="\/(?!\/|assets\/|current\/)([^"]*)"/g, (m, p) => `href="${CURRENT}/${p}"`);
+
+// In the Proposed view a Clean line design page (src/canvas) wins, then src/proposed, then the
+// snapshot with the brand layer. The Current view is always the plain snapshot.
+const canvas = new Map(canvasFiles.map((f) => [relOf(canvasDir, f), f]));
+
+const builds = [];
+for (const rel of new Set([...snapshot.keys(), ...proposed.keys(), ...canvas.keys()])) {
+  const urlPath = urlOf(rel);
+  const changed = proposed.has(rel) || canvas.has(rel);
+  const kind = canvas.has(rel) ? "canvas" : proposed.has(rel) ? "proposed" : "snapshot";
+  builds.push({ rel, urlPath, view: "proposed", kind, file: canvas.get(rel) || proposed.get(rel) || snapshot.get(rel), changed });
+  builds.push({ rel: `current/${rel}`, urlPath, view: "current", kind: "current", file: snapshot.get(rel), changed });
+}
+
+for (const { rel, urlPath, view, kind, file, changed } of builds) {
+  const isCanvas = kind === "canvas";
+  const branded = BRAND && kind === "snapshot";
   if (redirected.has(urlPath)) { skipped++; continue; }
   const slug = urlPath.split("/").pop();
   const pageSchema = urlPath === "/" ? "" : schemaFile(slug);
-  if (pageSchema) withSchema++;
+  if (pageSchema && view === "proposed") withSchema++;
 
-  let html = fs.readFileSync(file, "utf8");
+  let html = file ? fs.readFileSync(file, "utf8") : newPageNote(urlPath);
   if (!html.includes("</head>")) throw new Error(`${rel}: no </head>`);
-  if (canvas) html = applyKit(applyMedia(html, urlPath));
-  else if (BRAND) html = applyBrand(html, urlPath); // first, so titles and Open Graph use the new wording
+  if (isCanvas) html = applyKit(applyMedia(html, urlPath));
+  else if (branded) html = applyBrand(html, urlPath); // first, so titles and Open Graph use the new wording
+  if (view === "current") html = toCurrent(html);
+  html = html.replace(/<body([^>]*)>/, (m) => `${m}\n${viewSwitch(view, urlPath, changed)}`);
 
   const inject = [
     `<meta name="robots" content="noindex, nofollow">`,
     `<link rel="canonical" href="${PROD}${urlPath}">`,
     openGraph(html, urlPath),
-    BRAND && !canvas ? BRAND_HEAD : "",
-    BRAND && !canvas ? `<link rel="stylesheet" href="/assets/brand.css">` : "",
-    canvas ? MEDIA_HEAD : "",
-    canvas ? KIT_HEAD : "",
+    branded ? BRAND_HEAD : "",
+    branded ? `<link rel="stylesheet" href="/assets/brand.css">` : "",
+    isCanvas ? MEDIA_HEAD : "",
+    isCanvas ? KIT_HEAD : "",
     sitewide,
     pageSchema,
   ].filter(Boolean).join("\n");
@@ -160,12 +205,16 @@ for (const { file, rel, canvas } of entries) {
   const out = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
-  if (!noindex.has(urlPath)) indexable.push(urlPath);
+  if (view === "proposed" && !noindex.has(urlPath)) indexable.push(urlPath);
   count++;
 }
 
-// Netlify redirects. Source pages are not built, so a plain 301 applies.
-fs.writeFileSync(path.join(OUT, "_redirects"), redirects.map((r) => `${r.from}  ${r.to}  301`).join("\n") + "\n");
+// Netlify redirects. Source pages are not built, so a plain 301 applies. Same rules inside /current.
+const rules = redirects.flatMap((r) => [
+  `${r.from}  ${r.to}  301`,
+  ...(r.from.startsWith("/") && r.to.startsWith("/") ? [`${CURRENT}${r.from}  ${CURRENT}${r.to}  301`] : []),
+]);
+fs.writeFileSync(path.join(OUT, "_redirects"), rules.join("\n") + "\n");
 
 // The review site itself stays out of search. The production draft is agentic/robots.txt.
 fs.writeFileSync(path.join(OUT, "robots.txt"), "User-agent: *\nDisallow: /\n");
@@ -179,6 +228,6 @@ const llms = read(path.join(ROOT, "agentic/llms.txt"));
 if (llms) fs.writeFileSync(path.join(OUT, "llms.txt"), llms + "\n");
 
 console.log(
-  `built ${count} pages${BRAND ? ` in the Clean line brand (${canvasFiles.length} of them from Canvas)` : " (plain live copy)"} (${withSchema} with page-level schema, ${skipped} redirected, ` +
-  `${indexable.length} in the target sitemap) -> site/`
+  `built ${count} pages in two views (${canvas.size} Clean line design pages, ${proposed.size} proposed pages; ` +
+  `${withSchema} with page-level schema, ${skipped} redirected, ${indexable.length} in the target sitemap) -> site/`
 );

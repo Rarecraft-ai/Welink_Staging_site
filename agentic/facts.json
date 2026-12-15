@@ -260,5 +260,8 @@
     "payout": "31 days after installation, after the first payment is made",
     "yearly_limit": "None",
     "amounts": null
+  },
+  "new_articles": {
+    "what-is-fixed-wireless-internet": "2026-12-15"
   }
 }

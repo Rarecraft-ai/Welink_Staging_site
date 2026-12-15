@@ -1,3 +1,5 @@
+# WeLink review site: a plain Node script (no framework, no dependencies)
+# renders the welink.com snapshot in src/ into static pages in site/.
 [build]
   command = "node build/build.mjs && node build/check.mjs"
   publish = "site"

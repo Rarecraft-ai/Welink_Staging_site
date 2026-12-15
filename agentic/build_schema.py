@@ -288,6 +288,41 @@ for slug in F.get("articles_to_refresh", []):
     art["dateModified"] = updated or published
     write(slug, [art, crumbs(("Blog", "/blog"), (headline, path))])
 
+# New articles written for the proposed site: Article + FAQPage + BreadcrumbList, read from the page
+# itself (H1, meta description, dates, and the FAQ <details> blocks), so the schema always matches the copy.
+from html import unescape
+
+PROPOSED = HERE.parent / "src" / "proposed"
+for slug, published in F.get("new_articles", {}).items():
+    page = PROPOSED / "articles" / f"{slug}.html"
+    if not page.exists():
+        print("skipped new article (no page):", slug)
+        continue
+    html = page.read_text(encoding="utf-8")
+    strip = lambda x: re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", x))).strip()
+    headline = strip(re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S).group(1))
+    description = unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
+    path = f"/articles/{slug}"
+    qa = re.findall(r'<details class="wl-faq__item"><summary><h3>(.*?)</h3></summary><p>(.*?)</p></details>', html, re.S)
+    write(slug, [
+        {
+            "@type": "Article",
+            "@id": f"{url(path)}#article",
+            "headline": headline,
+            "description": description,
+            "url": url(path),
+            "mainEntityOfPage": url(path),
+            "author": ORG,
+            "publisher": ORG,
+            "inLanguage": "en-US",
+            "datePublished": published,
+            "dateModified": F.get("articles_updated", {}).get(slug, published),
+        },
+        {"@type": "FAQPage", "url": url(path), "mainEntity": [
+            {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]},
+        crumbs(("Blog", "/blog"), (headline, path)),
+    ])
+
 # llms.txt: plain-text summary for AI tools, built from the same facts
 mk = F["markets"]
 hp = F["home_plans"]
@@ -354,7 +389,9 @@ add("## Refer a neighbor")
 add(f"- Refer at {ref['url']}. Rewards are paid {ref['payout']}. No yearly limit. In LA County program areas, rewards apply to standard-rate plans only.\n")
 add("## Key pages")
 for label, path in [("Plans and prices", "/plans"), ("Where we serve", "/where-we-serve"), ("How to order", "/how-to-order"),
-                    ("How it works", "/how-it-works"), ("FAQ", "/faqs"), ("Contact", "/contact-us")]:
+                    ("How it works", "/how-it-works"),
+                    ("What is fixed wireless internet? (vs cable, 5G and satellite)", "/articles/what-is-fixed-wireless-internet"),
+                    ("FAQ", "/faqs"), ("Contact", "/contact-us")]:
     add(f"- {label}: {url(path)}")
 llms = "\n".join(L) + "\n"
 (HERE / "llms.txt").write_text(llms, encoding="utf-8")

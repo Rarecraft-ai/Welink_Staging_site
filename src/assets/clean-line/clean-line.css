@@ -1,0 +1,416 @@
+/* WeLink Clean line design system for canvas wireframes: tokens.css + components.css from docs/brand (10 Dec 2026, fold frame). */
+/* ==========================================================================
+   WeLink design tokens: Clean line (version 1)
+   Brand kit draft, 8 Dec 2026. Prepared by Rarecraft for the WeLink website build.
+   Sources: WeLink media kit (brand colours, logo), Claire's directions (font: Albert Sans), Claire's WeLink brand
+   guide Draft 1 (web text colours, rules), WeLink Growth Review 4 Dec 2026
+   (drawing colours, type feel). Open questions are listed in the brand kit doc.
+   ========================================================================== */
+
+:root {
+  /* ---- WeLink brand colours (official) ---- */
+  --wl-blue:        #5C88DA;  /* logo, gradient start. 3.5:1 on white: not for body text */
+  --wl-periwinkle:  #9FAEE5;
+  --wl-peach:       #FFBE9F;
+  --wl-coral:       #FF8D6D;  /* accents only, never text */
+  --wl-midnight:    #2F384C;  /* footer, dark panels */
+
+  /* ---- Text and buttons (Clean line) ---- */
+  --wl-ink:         #14284B;  /* headlines, main button fill. 14.6:1 on white */
+  --wl-body:        #3A4862;  /* body text. 9.2:1 */
+  --wl-muted:       #66728C;  /* small print, on white only. 4.8:1 */
+  --wl-line-blue:   #3E6CC4;  /* links, eyebrows, icon strokes. 5.1:1 */
+  --wl-coral-text:  #C24E2A;  /* coral words, on white only. 4.75:1 */
+  --wl-on-dark:     #FFFFFF;
+
+  /* ---- Surfaces and lines ---- */
+  --wl-white:       #FFFFFF;
+  --wl-blue-tint:   #F1F5FD;  /* section tint */
+  --wl-panel:       #F6F8FD;  /* cards and panels */
+  --wl-border:      #D8DEEB;  /* card borders, inputs */
+  --wl-rule:        #E7EAF2;  /* table rules, dividers */
+
+  /* ---- Drawing colours (icons, line drawings) ---- */
+  --wl-draw-line:   #3E6CC4;
+  --wl-draw-accent: #F27A57;  /* coral arcs and accents, as in the growth review */
+  --wl-draw-fill:   #E4E9F7;
+  --wl-draw-fill-2: #D5DEF5;
+
+  /* ---- Gradient: use as light (rails, highlight bars, hero horizon), never behind text ---- */
+  --wl-gradient:          linear-gradient(90deg, #5C88DA 0%, #9FAEE5 33%, #FFBE9F 66%, #FF8D6D 100%);
+  --wl-gradient-logo:     linear-gradient(90deg, #FF8D6D 0%, #5C88DA 100%); /* as in the live logo W */
+  --wl-horizon-wash:      linear-gradient(180deg, rgba(159,174,229,0.35) 0%, rgba(255,190,159,0.18) 55%, rgba(255,255,255,0) 100%);
+  --wl-rail-height:       4px;
+
+  /* ---- Type ---- */
+  /* Albert Sans is the brand font, as set in Claire's Clean line directions.
+     It replaces Banana Grotesk, the font on the current welink.com. Free from Google Fonts
+     (SIL Open Font License); self-host the variable file or load weights 400;600;700;900. */
+  --wl-font:        "Albert Sans", Arial, Helvetica, sans-serif;
+
+  --wl-weight-regular:  400;
+  --wl-weight-medium:   500;
+  --wl-weight-semibold: 600;
+  --wl-weight-bold:     700;
+  --wl-weight-black:    900;  /* H1 only */
+
+  /* Sizes: mobile to desktop. Body never below 16px. */
+  --wl-text-display: clamp(2.5rem, 1.6rem + 3.6vw, 3.5rem);   /* 40 to 56px, H1 */
+  --wl-text-h2:      clamp(2rem, 1.6rem + 1.6vw, 2.5rem);     /* 32 to 40px */
+  --wl-text-h3:      clamp(1.375rem, 1.25rem + 0.5vw, 1.5rem); /* 22 to 24px */
+  --wl-text-h4:      1.25rem;                                 /* 20px, card titles */
+  --wl-text-lead:    clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); /* 18 to 20px */
+  --wl-text-body:    clamp(1rem, 0.96rem + 0.2vw, 1.125rem);  /* 16 to 18px */
+  --wl-text-small:   0.875rem;                                /* 14px, captions and legal only */
+  --wl-text-eyebrow: 0.8125rem;                               /* 13px, caps, tracked */
+  --wl-text-price:   clamp(2.5rem, 2rem + 2vw, 3rem);         /* 40 to 48px */
+
+  --wl-leading-tight: 1.1;   /* display, h2 */
+  --wl-leading-snug:  1.25;  /* h3, h4 */
+  --wl-leading-body:  1.55;
+  --wl-tracking-display: -0.02em;
+  --wl-tracking-eyebrow: 0.14em;
+
+  /* ---- Space (4px base) ---- */
+  --wl-space-1:  4px;
+  --wl-space-2:  8px;
+  --wl-space-3:  12px;
+  --wl-space-4:  16px;
+  --wl-space-5:  24px;
+  --wl-space-6:  32px;
+  --wl-space-7:  48px;
+  --wl-space-8:  64px;
+  --wl-space-9:  96px;
+  --wl-space-10: 128px;
+  --wl-section-y: clamp(64px, 8vw, 128px);  /* generous white space between sections */
+  --wl-container: 1200px;
+  --wl-gutter:    clamp(20px, 4vw, 32px);
+
+  /* ---- Shape ---- */
+  --wl-radius-sm:   8px;
+  --wl-radius-md:   12px;
+  --wl-radius-card: 16px;
+  --wl-radius-pill: 999px;
+  --wl-border-width: 1px;
+  --wl-shadow-card: 0 1px 2px rgba(20,40,75,0.06), 0 8px 24px rgba(20,40,75,0.06);
+
+  /* ---- Icons ---- */
+  --wl-icon-size:   48px;   /* drawn on a 48px grid */
+  --wl-icon-stroke: 2px;
+
+  /* ---- Controls ---- */
+  --wl-control-height: 48px;  /* at least 44px tap target */
+  --wl-focus-ring: 0 0 0 3px rgba(62,108,196,0.45);
+}
+
+/* ---- Starter styles (optional) ---- */
+body { font-family: var(--wl-font); font-size: var(--wl-text-body); line-height: var(--wl-leading-body); color: var(--wl-body); background: var(--wl-white); }
+h1 { font-size: var(--wl-text-display); line-height: var(--wl-leading-tight); letter-spacing: var(--wl-tracking-display); font-weight: var(--wl-weight-black); color: var(--wl-ink); }
+h2 { font-size: var(--wl-text-h2); line-height: var(--wl-leading-tight); font-weight: var(--wl-weight-bold); color: var(--wl-ink); }
+h3 { font-size: var(--wl-text-h3); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); }
+a  { color: var(--wl-line-blue); text-underline-offset: 3px; }
+
+.wl-eyebrow { font-size: var(--wl-text-eyebrow); font-weight: var(--wl-weight-bold); letter-spacing: var(--wl-tracking-eyebrow); text-transform: uppercase; color: var(--wl-line-blue); }
+.wl-eyebrow--coral { color: var(--wl-coral-text); }
+
+/* Main button: "Check your address". Navy pill, white text, sentence case. */
+.wl-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--wl-space-2); min-height: var(--wl-control-height); padding: 0 var(--wl-space-5); border-radius: var(--wl-radius-pill); border: 1.5px solid var(--wl-ink); background: var(--wl-ink); color: var(--wl-on-dark); font: var(--wl-weight-semibold) 1rem/1 var(--wl-font); text-decoration: none; cursor: pointer; }
+.wl-btn:focus-visible { outline: none; box-shadow: var(--wl-focus-ring); }
+.wl-btn--outline { background: transparent; color: var(--wl-ink); }
+
+/* Address field: pill input with the button inside, as in the Clean line homepage */
+.wl-address { display: flex; align-items: center; gap: var(--wl-space-2); padding: 6px 6px 6px var(--wl-space-5); border: var(--wl-border-width) solid var(--wl-border); border-radius: var(--wl-radius-pill); background: var(--wl-white); }
+.wl-address input { flex: 1; border: 0; font: inherit; color: var(--wl-ink); min-height: 44px; }
+
+.wl-card { background: var(--wl-white); border: var(--wl-border-width) solid var(--wl-border); border-radius: var(--wl-radius-card); padding: var(--wl-space-6); }
+.wl-card--tint { background: var(--wl-panel); }
+/* Highlighted plan: gradient rail on top */
+.wl-card--pick { position: relative; overflow: hidden; box-shadow: var(--wl-shadow-card); }
+.wl-card--pick::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--wl-rail-height); background: var(--wl-gradient); }
+
+.wl-rail { height: var(--wl-rail-height); border-radius: 2px; background: var(--wl-gradient); }
+.wl-footer { background: var(--wl-midnight); color: var(--wl-on-dark); }
+/* ==========================================================================
+   WeLink components: Clean line
+   Built by Rarecraft, 9 Dec 2026, from the WeLink brand kit (Clean line, 8 Dec).
+   Load tokens.css first: <link rel="stylesheet" href="tokens.css"> then this file.
+   tokens.css already holds the starter styles for .wl-btn, .wl-address, .wl-card,
+   .wl-card--pick, .wl-rail and .wl-footer; this file completes them and adds the
+   rest. Uses only --wl-* tokens: no raw colours here.
+   Class names follow the Webflow build: wl-<block>, --<variant>, __<part>.
+   Spec: clean-line-kit.md. Preview: preview.html.
+   ========================================================================== */
+
+/* ---- Page ---- */
+.wl-page { font-family: var(--wl-font); font-size: var(--wl-text-body); line-height: var(--wl-leading-body); color: var(--wl-body); background: var(--wl-white); margin: 0; -webkit-font-smoothing: antialiased; }
+.wl-page *, .wl-page *::before, .wl-page *::after { box-sizing: border-box; }
+.wl-page img, .wl-page svg { max-width: 100%; height: auto; display: block; }
+.wl-page h1, .wl-page h2, .wl-page h3, .wl-page h4, .wl-page p { margin: 0; }
+.wl-page :focus-visible { outline: none; box-shadow: var(--wl-focus-ring); border-radius: var(--wl-radius-sm); }
+
+.wl-container { max-width: var(--wl-container); margin: 0 auto; padding: 0 var(--wl-gutter); }
+.wl-section { padding: var(--wl-section-y) 0; }
+.wl-section--tint { background: var(--wl-blue-tint); }
+.wl-section__head { max-width: 720px; margin-bottom: var(--wl-space-7); }
+.wl-section__head > * + * { margin-top: var(--wl-space-3); }
+.wl-stack > * + * { margin-top: var(--wl-space-4); }
+
+/* ---- Type ---- */
+.wl-h1 { font-size: var(--wl-text-display); line-height: var(--wl-leading-tight); letter-spacing: var(--wl-tracking-display); font-weight: var(--wl-weight-black); color: var(--wl-ink); }
+.wl-h2 { font-size: var(--wl-text-h2); line-height: var(--wl-leading-tight); font-weight: var(--wl-weight-bold); color: var(--wl-ink); }
+.wl-h3 { font-size: var(--wl-text-h3); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); }
+.wl-card-title { font-size: var(--wl-text-h4); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); }
+.wl-lead { font-size: var(--wl-text-lead); line-height: 1.45; color: var(--wl-body); }
+.wl-small { font-size: var(--wl-text-small); line-height: 1.45; color: var(--wl-muted); } /* white backgrounds only */
+.wl-price { font-size: var(--wl-text-price); line-height: 1; font-weight: var(--wl-weight-semibold); color: var(--wl-ink); letter-spacing: var(--wl-tracking-display); }
+.wl-price__unit { font-size: var(--wl-text-body); font-weight: var(--wl-weight-regular); color: var(--wl-body); letter-spacing: 0; }
+.wl-link { color: var(--wl-line-blue); font-weight: var(--wl-weight-semibold); text-decoration: none; display: inline-flex; align-items: center; gap: var(--wl-space-1); min-height: 44px; }
+.wl-link:hover { text-decoration: underline; }
+
+/* ---- Button (completes the tokens.css starter) ---- */
+.wl-btn { white-space: nowrap; transition: background-color .15s, color .15s; }
+.wl-btn:hover { background: var(--wl-midnight); border-color: var(--wl-midnight); }
+.wl-btn--outline:hover { background: var(--wl-blue-tint); color: var(--wl-ink); border-color: var(--wl-ink); }
+.wl-btn--block { width: 100%; }
+
+/* ---- Address field (completes the starter) ---- */
+.wl-address { max-width: 560px; box-shadow: var(--wl-shadow-card); }
+.wl-address input { background: transparent; outline: none; min-width: 0; }
+.wl-address input::placeholder { color: var(--wl-muted); }
+.wl-address:focus-within { box-shadow: var(--wl-focus-ring); border-color: var(--wl-line-blue); }
+.wl-address__note { margin-top: var(--wl-space-3); font-size: var(--wl-text-small); color: var(--wl-muted); }
+.wl-address__note a { color: var(--wl-line-blue); }
+@media (max-width: 560px) {
+  .wl-address { flex-direction: column; align-items: stretch; border-radius: var(--wl-radius-card); padding: var(--wl-space-2); }
+  .wl-address input { padding: 0 var(--wl-space-3); }
+  .wl-address .wl-btn { width: 100%; }
+}
+
+/* ---- Header ---- */
+.wl-header { background: var(--wl-white); border-bottom: var(--wl-border-width) solid var(--wl-rule); }
+.wl-header__inner { display: flex; align-items: center; gap: var(--wl-space-6); min-height: 72px; }
+.wl-header__logo img { height: 28px; width: auto; }
+.wl-header__nav { display: flex; gap: var(--wl-space-5); margin-left: auto; }
+.wl-header__nav a { color: var(--wl-ink); text-decoration: none; font-weight: var(--wl-weight-medium); font-size: 1rem; }
+.wl-header__nav a:hover { color: var(--wl-line-blue); }
+.wl-header__nav .wl-header__moving { color: var(--wl-line-blue); }
+@media (max-width: 900px) { .wl-header__nav { display: none; } .wl-header .wl-btn { margin-left: auto; } }
+
+/* ---- Hero ---- */
+.wl-hero { position: relative; padding: var(--wl-space-9) 0 0; overflow: hidden; }
+.wl-hero__copy { max-width: 640px; position: relative; z-index: 1; }
+.wl-hero__copy > * + * { margin-top: var(--wl-space-5); }
+.wl-hero__art { margin-top: var(--wl-space-7); }
+.wl-hero__art img { width: 100%; }
+
+/* ---- Proof strip ---- */
+.wl-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--wl-space-5); list-style: none; margin: 0; padding: var(--wl-space-6) 0; border-top: var(--wl-border-width) solid var(--wl-rule); border-bottom: var(--wl-border-width) solid var(--wl-rule); }
+.wl-proof__item { display: flex; align-items: center; gap: var(--wl-space-3); color: var(--wl-ink); font-weight: var(--wl-weight-semibold); line-height: 1.3; }
+.wl-proof__item img { width: var(--wl-icon-size); height: var(--wl-icon-size); flex: none; }
+@media (max-width: 900px) { .wl-proof { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .wl-proof { grid-template-columns: 1fr; } }
+
+/* ---- Card (completes the starter) ---- */
+.wl-card > * + * { margin-top: var(--wl-space-3); }
+
+/* ---- Door cards ---- */
+.wl-doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--wl-space-5); }
+.wl-door { display: flex; flex-direction: column; gap: var(--wl-space-3); background: var(--wl-white); border: var(--wl-border-width) solid var(--wl-border); border-radius: var(--wl-radius-card); padding: var(--wl-space-6); text-decoration: none; color: inherit; transition: box-shadow .15s, border-color .15s; }
+.wl-door:hover { box-shadow: var(--wl-shadow-card); border-color: var(--wl-line-blue); }
+.wl-door__icon { width: var(--wl-icon-size); height: var(--wl-icon-size); }
+.wl-door .wl-link { margin-top: auto; }
+
+/* ---- Plan cards ---- */
+.wl-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--wl-space-5); align-items: stretch; }
+.wl-plan { position: relative; display: flex; flex-direction: column; gap: var(--wl-space-4); background: var(--wl-white); border: var(--wl-border-width) solid var(--wl-border); border-radius: var(--wl-radius-card); padding: var(--wl-space-6); overflow: hidden; }
+.wl-plan__name { font-size: var(--wl-text-h3); font-weight: var(--wl-weight-bold); color: var(--wl-ink); }
+.wl-plan__for { color: var(--wl-body); }
+.wl-plan__term { font-size: var(--wl-text-small); color: var(--wl-body); }
+.wl-plan__list { list-style: none; margin: 0; padding: var(--wl-space-4) 0 0; border-top: var(--wl-border-width) solid var(--wl-rule); display: grid; gap: var(--wl-space-2); }
+.wl-plan__list li { display: flex; gap: var(--wl-space-2); align-items: flex-start; color: var(--wl-ink); }
+.wl-plan__list img { width: 24px; height: 24px; flex: none; }
+.wl-plan .wl-btn { margin-top: auto; }
+.wl-plan__label { font-size: var(--wl-text-small); text-align: center; }
+.wl-plan__label a { color: var(--wl-line-blue); }
+.wl-plan__tag { display: inline-block; align-self: flex-start; font-size: var(--wl-text-eyebrow); font-weight: var(--wl-weight-bold); letter-spacing: var(--wl-tracking-eyebrow); text-transform: uppercase; color: var(--wl-coral-text); }
+.wl-plan--pick { box-shadow: var(--wl-shadow-card); border-color: var(--wl-line-blue); }
+.wl-plan--pick::before { content: ""; position: absolute; inset: 0 0 auto 0; height: var(--wl-rail-height); background: var(--wl-gradient); }
+
+/* ---- Coverage message (address not covered yet) ---- */
+.wl-coverage { background: var(--wl-white); border: var(--wl-border-width) solid var(--wl-border); border-radius: var(--wl-radius-card); padding: var(--wl-space-6); max-width: 560px; }
+.wl-coverage > * + * { margin-top: var(--wl-space-3); }
+.wl-coverage__actions { display: flex; flex-wrap: wrap; gap: var(--wl-space-3); align-items: center; }
+
+/* ---- Steps (how it works) ---- */
+.wl-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--wl-space-6); list-style: none; margin: 0; padding: 0; counter-reset: wl-step; }
+.wl-steps li { counter-increment: wl-step; }
+.wl-steps li::before { content: counter(wl-step); display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--wl-radius-pill); border: 2px solid var(--wl-line-blue); color: var(--wl-line-blue); font-weight: var(--wl-weight-bold); margin-bottom: var(--wl-space-3); }
+
+/* ---- FAQ ---- */
+.wl-faq { max-width: 800px; }
+.wl-faq__item { border-bottom: var(--wl-border-width) solid var(--wl-rule); }
+.wl-faq__item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--wl-space-4); padding: var(--wl-space-5) 0; font-size: var(--wl-text-h4); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); }
+.wl-faq__item summary::-webkit-details-marker { display: none; }
+.wl-faq__item summary::after { content: "+"; color: var(--wl-line-blue); font-weight: var(--wl-weight-regular); font-size: 1.5rem; line-height: 1; }
+.wl-faq__item[open] summary::after { content: "–"; }
+.wl-faq__item p { padding-bottom: var(--wl-space-5); max-width: 680px; }
+
+/* ---- Help options ---- */
+.wl-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--wl-space-5); }
+
+/* ---- Footer (completes the starter) ---- */
+.wl-footer { padding: var(--wl-space-8) 0 var(--wl-space-6); }
+.wl-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--wl-space-6); }
+.wl-footer__logo img { height: 28px; width: auto; }
+.wl-footer p, .wl-footer li, .wl-footer a { color: var(--wl-on-dark); }
+.wl-footer h4 { color: var(--wl-on-dark); font-size: var(--wl-text-eyebrow); letter-spacing: var(--wl-tracking-eyebrow); text-transform: uppercase; margin: 0 0 var(--wl-space-3); }
+.wl-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--wl-space-2); }
+.wl-footer a { text-decoration: none; }
+.wl-footer a:hover { text-decoration: underline; }
+.wl-footer__base { margin-top: var(--wl-space-7); padding-top: var(--wl-space-5); border-top: 1px solid rgba(255,255,255,0.16); font-size: var(--wl-text-small); }
+@media (max-width: 700px) { .wl-footer__grid { grid-template-columns: 1fr; } }
+
+/* ---- [CONFIRM] chip: open items stay visible in wireframes and staging ---- */
+.wl-confirm { display: inline; padding: 1px 6px; border: 1.5px dashed var(--wl-coral-text); border-radius: var(--wl-radius-sm); color: var(--wl-coral-text); background: var(--wl-white); font-size: 0.875em; font-weight: var(--wl-weight-semibold); }
+
+/* ==========================================================================
+   Fold patterns (added 10 Dec 2026, Suraj): fewer boxes.
+   Boxes only for choices and actions (plan cards, doors, address field,
+   coverage message, forms, price tables). Everything below is unboxed:
+   white space, type and thin rule lines do the work. At most two tint
+   bands per page (plans and the final call to action).
+   ========================================================================== */
+
+/* ---- Split: heading on the left, content on the right ---- */
+.wl-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--wl-space-7) var(--wl-space-8); align-items: start; }
+.wl-split__head > * + * { margin-top: var(--wl-space-3); }
+.wl-split__head--sticky { position: sticky; top: var(--wl-space-6); }
+@media (max-width: 900px) { .wl-split { grid-template-columns: 1fr; gap: var(--wl-space-6); } .wl-split__head--sticky { position: static; } }
+
+/* ---- Icon list: icon, short heading, one line; rows split by rules ---- */
+.wl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--wl-space-7); }
+.wl-list--one { grid-template-columns: 1fr; }
+.wl-list__item { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--wl-space-4); padding: var(--wl-space-5) 0; border-top: var(--wl-border-width) solid var(--wl-rule); }
+.wl-list__item img { width: 32px; height: 32px; }
+.wl-list__item h3 { font-size: var(--wl-text-h4); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); margin: 0 0 var(--wl-space-1); }
+.wl-list__item p { margin: 0; color: var(--wl-body); }
+@media (max-width: 700px) { .wl-list { grid-template-columns: 1fr; } }
+
+/* ---- Ledger: what's included and what costs extra, like a clear bill ---- */
+.wl-ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wl-space-7); }
+.wl-ledger__title { font-size: var(--wl-text-eyebrow); font-weight: var(--wl-weight-bold); letter-spacing: var(--wl-tracking-eyebrow); text-transform: uppercase; color: var(--wl-line-blue); margin: 0 0 var(--wl-space-2); }
+.wl-ledger__rows { list-style: none; margin: 0; padding: 0; border-bottom: var(--wl-border-width) solid var(--wl-rule); }
+.wl-ledger__row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--wl-space-3); align-items: baseline; padding: var(--wl-space-4) 0; border-top: var(--wl-border-width) solid var(--wl-rule); color: var(--wl-ink); }
+.wl-ledger__row img { width: 24px; height: 24px; align-self: center; }
+.wl-ledger__row small { display: block; font-size: var(--wl-text-small); color: var(--wl-body); }
+.wl-ledger__value { font-weight: var(--wl-weight-semibold); white-space: nowrap; }
+@media (max-width: 700px) { .wl-ledger { grid-template-columns: 1fr; } }
+
+/* ---- Stat: one big number that proves the point ---- */
+.wl-stat { display: flex; flex-direction: column; gap: var(--wl-space-2); }
+.wl-stat__num { font-size: clamp(3.5rem, 2.5rem + 4vw, 5rem); line-height: 1; font-weight: var(--wl-weight-semibold); letter-spacing: var(--wl-tracking-display); color: var(--wl-ink); }
+.wl-stat__label { font-size: var(--wl-text-lead); color: var(--wl-body); max-width: 32ch; }
+
+/* ---- Signal path: steps on the coral dotted signal line ---- */
+.wl-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--wl-space-6); position: relative; counter-reset: wl-path; }
+.wl-path::before { content: ""; position: absolute; left: 24px; right: 24px; top: 23px; border-top: 2px dotted var(--wl-draw-accent); }
+.wl-path__step { position: relative; counter-increment: wl-path; }
+.wl-path__step::before { content: counter(wl-path); position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--wl-radius-pill); background: var(--wl-white); border: 2px solid var(--wl-line-blue); color: var(--wl-line-blue); font-weight: var(--wl-weight-bold); font-size: 1.125rem; margin-bottom: var(--wl-space-4); }
+.wl-path__step img { width: 48px; height: 48px; margin-bottom: var(--wl-space-3); }
+.wl-path__step h3 { font-size: var(--wl-text-h4); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); margin: 0 0 var(--wl-space-2); }
+.wl-path__step p { margin: 0; }
+@media (max-width: 700px) {
+  .wl-path { grid-template-columns: 1fr; gap: var(--wl-space-5); }
+  .wl-path::before { left: 23px; right: auto; top: 24px; bottom: 24px; border-top: 0; border-left: 2px dotted var(--wl-draw-accent); }
+  .wl-path__step { padding-left: 72px; min-height: 48px; }
+  .wl-path__step::before { position: absolute; left: 0; top: 0; margin: 0; }
+}
+
+/* ---- Contact strip: the action and the real contact, split by thin lines ---- */
+.wl-contact { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.wl-contact__item { padding: var(--wl-space-2) var(--wl-space-6); border-left: var(--wl-border-width) solid var(--wl-rule); }
+.wl-contact__item:first-child { border-left: 0; padding-left: 0; }
+.wl-contact__item img { width: 32px; height: 32px; margin-bottom: var(--wl-space-3); }
+.wl-contact__label { font-size: var(--wl-text-eyebrow); font-weight: var(--wl-weight-bold); letter-spacing: var(--wl-tracking-eyebrow); text-transform: uppercase; color: var(--wl-line-blue); margin: 0 0 var(--wl-space-2); }
+.wl-contact__value { font-size: var(--wl-text-h3); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); text-decoration: none; display: inline-block; min-height: 44px; }
+.wl-contact__value:hover { color: var(--wl-line-blue); }
+.wl-contact__note { margin: 0; font-size: var(--wl-text-small); color: var(--wl-body); }
+@media (max-width: 700px) { .wl-contact__item { border-left: 0; border-top: var(--wl-border-width) solid var(--wl-rule); padding: var(--wl-space-5) 0; } .wl-contact__item:first-child { border-top: 0; padding-top: 0; } }
+
+/* ---- Pull quote: one customer in their words (with consent) ---- */
+.wl-quote { margin: 0; max-width: 820px; }
+.wl-quote::before { content: ""; display: block; width: 48px; height: 2px; background: var(--wl-draw-accent); margin-bottom: var(--wl-space-5); }
+.wl-quote p { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.35; font-weight: var(--wl-weight-medium); color: var(--wl-ink); margin: 0; }
+.wl-quote footer { margin-top: var(--wl-space-4); color: var(--wl-body); font-size: 1rem; }
+
+/* ---- Aside strip: a one-line side topic (Moving?) with a small drawing ---- */
+.wl-aside { display: flex; flex-wrap: wrap; align-items: center; gap: var(--wl-space-5) var(--wl-space-7); padding: var(--wl-space-6) 0; border-top: var(--wl-border-width) solid var(--wl-rule); border-bottom: var(--wl-border-width) solid var(--wl-rule); }
+.wl-aside__art { flex: 0 0 auto; display: flex; align-items: flex-end; gap: var(--wl-space-2); }
+.wl-aside__art img { height: 72px; width: auto; }
+.wl-aside__body { flex: 1 1 320px; }
+.wl-aside__body > * + * { margin-top: var(--wl-space-2); }
+
+/* ---- Questions in a split: heading left, open answers right ---- */
+.wl-qa { list-style: none; margin: 0; padding: 0; border-bottom: var(--wl-border-width) solid var(--wl-rule); }
+.wl-qa__item { padding: var(--wl-space-5) 0; border-top: var(--wl-border-width) solid var(--wl-rule); }
+.wl-qa__item h3 { font-size: var(--wl-text-h4); line-height: var(--wl-leading-snug); font-weight: var(--wl-weight-semibold); color: var(--wl-ink); margin: 0 0 var(--wl-space-2); }
+.wl-qa__item p { margin: 0; max-width: 64ch; }
+
+/* ---- Plain columns (neighborhoods, short lists) ---- */
+.wl-columns { list-style: none; margin: 0; padding: 0; columns: 3 180px; column-gap: var(--wl-space-6); }
+.wl-columns li { break-inside: avoid; padding: var(--wl-space-2) 0; color: var(--wl-ink); }
+
+/* ---- Close: the final call to action, on the soft horizon ---- */
+.wl-close { position: relative; text-align: center; padding: var(--wl-section-y) 0 0; overflow: hidden; }
+.wl-close__inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: var(--wl-space-5); }
+.wl-close .wl-address { width: 100%; text-align: left; }
+.wl-close__art { position: relative; margin-top: var(--wl-space-7); height: 200px; }
+.wl-close__art img { position: absolute; bottom: 0; height: auto; }
+.wl-close__wash { left: 0; width: 100%; height: 100% !important; object-fit: cover; }
+
+/* ==========================================================================
+   Fold frame (Suraj, 10 Dec, "heading on top"): every fold is built the same.
+   Heading on top, left-aligned (H2, then a one-line answer, then content).
+   Same space above and below every fold, one thin line between white folds.
+   Two content widths only: three across or two across, same gaps.
+   Every item: a line on top, one 32px icon or a step number, a 20px heading,
+   one line of text. No pattern nested inside another. Exceptions: the hero
+   and the centred close. These rules override the earlier blocks above.
+   ========================================================================== */
+.wl-page { --wl-section-y: clamp(64px, 7vw, 96px); }
+
+/* Rhythm: one padding, one divider between white folds */
+.wl-section { padding: var(--wl-section-y) 0; }
+.wl-section:not(.wl-section--tint) + .wl-section:not(.wl-section--tint) { padding-top: 0; }
+.wl-section:not(.wl-section--tint) + .wl-section:not(.wl-section--tint) > .wl-container::before { content: ""; display: block; height: 1px; background: var(--wl-rule); margin-bottom: var(--wl-section-y); }
+
+/* Heading on top, always in the same place */
+.wl-section .wl-h2 { max-width: 720px; margin-bottom: var(--wl-space-7); }
+.wl-section__head, .wl-split__head { max-width: 720px; margin-bottom: var(--wl-space-7); }
+.wl-section__head .wl-h2, .wl-split__head .wl-h2 { margin-bottom: 0; }
+.wl-split { display: block; }
+.wl-split__head--sticky { position: static; }
+
+/* Two content widths, one gap */
+.wl-plans, .wl-doors, .wl-contact, .wl-help { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--wl-space-6); }
+.wl-path { gap: var(--wl-space-6); }
+.wl-list, .wl-ledger { column-gap: var(--wl-space-7); }
+.wl-qa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--wl-space-7); border-bottom: 0; }
+.wl-qa__item p { max-width: none; }
+@media (max-width: 700px) { .wl-qa { grid-template-columns: 1fr; } }
+
+/* One item shape: line on top, 32px icon, 20px heading, one line */
+.wl-door__icon, .wl-path__step img { width: 32px; height: 32px; }
+.wl-ledger__row { grid-template-columns: 32px minmax(0, 1fr) auto; }
+.wl-ledger__row img { width: 32px; height: 32px; }
+.wl-contact__item, .wl-contact__item:first-child { border-left: 0; border-top: var(--wl-border-width) solid var(--wl-rule); padding: var(--wl-space-5) 0 0; }
+.wl-contact { column-gap: var(--wl-space-6); row-gap: var(--wl-space-5); }
+.wl-contact__value { font-size: var(--wl-text-h4); }
+
+/* A short follow-on line inside a fold (replaces nested strips) */
+.wl-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--wl-space-4) var(--wl-space-6); margin-top: var(--wl-space-7); padding-top: var(--wl-space-5); border-top: var(--wl-border-width) solid var(--wl-rule); }
+.wl-note > div { flex: 1 1 420px; }
+.wl-note > div > * + * { margin-top: var(--wl-space-2); }
+
+/* An aside used as a fold's content sits inside the fold's own lines */
+.wl-section .wl-aside { border: 0; padding: 0; }

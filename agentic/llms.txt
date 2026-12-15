@@ -67,5 +67,6 @@ WeLink is a fixed wireless internet provider. It is not a fiber provider and doe
 - Where we serve: https://www.welink.com/where-we-serve
 - How to order: https://www.welink.com/how-to-order
 - How it works: https://www.welink.com/how-it-works
+- What is fixed wireless internet? (vs cable, 5G and satellite): https://www.welink.com/articles/what-is-fixed-wireless-internet
 - FAQ: https://www.welink.com/faqs
 - Contact: https://www.welink.com/contact-us
