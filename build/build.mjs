@@ -166,13 +166,20 @@ for (const { rel, urlPath, view, file, changed } of builds) {
   if (view === "current") html = toCurrent(html);
   html = html.replace(/<body([^>]*)>/, (m) => `${m}\n${viewSwitch(view, urlPath, changed)}`);
 
+  // Pages that bring their own head tags (Claire's HTML, 16 Dec) keep their own JSON-LD; we only
+  // swap their canonical and robots tags for ours so there is one of each and the site stays noindex.
+  const ownSchema = /application\/ld\+json/.test(html);
+  html = html
+    .replace(/<link rel="canonical"[^>]*>\s*/g, "")
+    .replace(/<meta name="robots"[^>]*>\s*/g, "");
+
   const inject = [
     `<meta name="robots" content="noindex, nofollow">`,
     `<link rel="canonical" href="${PROD}${urlPath}">`,
     openGraph(html, urlPath),
     `<link rel="stylesheet" href="/assets/brand.css">`,
-    sitewide,
-    pageSchema,
+    ownSchema && /"@type":\s*"Organization"/.test(html) ? "" : sitewide,
+    ownSchema ? "" : pageSchema,
   ].filter(Boolean).join("\n");
 
   html = markSpanish(fixPrivacyLink(html));
