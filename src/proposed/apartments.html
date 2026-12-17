@@ -176,6 +176,9 @@ footer address{font-style:normal;margin-top:8px}
 .crumbs{font-size:15px;color:var(--wl-muted);margin:0 0 14px}
 .crumbs a{color:var(--wl-body);text-decoration:none}.crumbs a:hover{color:var(--wl-coral-text);text-decoration:underline}
 .crumbs .sep{margin:0 8px;color:#9FAEE5}
+
+/* hero art sits inside the 1200px content column on wide screens, not against the window edge */
+@media (min-width:901px){.hero__art{right:max(-2%,calc((100% - 1200px) / 2));-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 90%,#0000);mask:linear-gradient(90deg,#0000,#000 14%,#000 90%,#0000)}.hero::after{left:max(0px,calc((100% - 1200px) / 2));right:max(0px,calc((100% - 1200px) / 2))}}
 </style></head><body>
 <a href="#main" class="skip" style="position:absolute;left:-999px">Skip to content</a>
 <header class="bar"><div class="wrap">
