@@ -159,6 +159,14 @@ footer .tag{color:#D8DEEB;margin:14px 0 0;max-width:30ch}
 .others{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding:24px 0;border-top:1px solid var(--wl-rule);border-bottom:1px solid var(--wl-rule)}
 .others p{margin:0;font-weight:500}
 @media (max-width:900px){.plans{grid-template-columns:1fr}.plan__for{min-height:0}.price-table th,.price-table td{padding:14px 12px}.price-table .per{font-size:0}.price-table .per::after{content:"/mo";font-size:15px;color:var(--wl-body)}.price-table tbody th span{font-size:14px}}
+
+/* footer: column labels are not headings (no H2 to H4 jump); contact details in <address> */
+footer .fh{font-weight:500;font-size:15px;margin:0 0 12px;color:#fff}
+footer address{font-style:normal;margin-top:8px}
+/* visible breadcrumb, matching the BreadcrumbList schema */
+.crumbs{font-size:15px;color:var(--wl-muted);margin:0 0 14px}
+.crumbs a{color:var(--wl-body);text-decoration:none}.crumbs a:hover{color:var(--wl-coral-text);text-decoration:underline}
+.crumbs .sep{margin:0 8px;color:#9FAEE5}
 </style></head><body>
 <a href="#main" class="skip" style="position:absolute;left:-999px">Skip to content</a>
 <header class="bar"><div class="wrap">
@@ -193,6 +201,7 @@ footer .tag{color:#D8DEEB;margin:14px 0 0;max-width:30ch}
 <circle class="pad pad1" cx="826" cy="636" r="4.2" fill="#FF8D6D"/><circle class="pad pad2" cx="838" cy="627" r="4.2" fill="#FF8D6D"/>
 <g stroke="#3E6CC4" stroke-width="2.2" stroke-linecap="round"><path class="typ typ1" pathLength="1" d="M262 506 h52"/><path class="typ typ2" pathLength="1" d="M262 520 h68"/><path class="typ typ3" pathLength="1" d="M262 534 h38"/></g></g></g></svg></div>
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Plans and prices</span></nav>
     <span class="kicker">Home internet in Las Vegas, Phoenix and Los Angeles</span>
     <h1 id="h1">Internet plans and prices</h1>
     <p class="answer">WeLink home internet starts at $70 a month in Las Vegas and Phoenix, taxes included. In Los Angeles, plans start at $65, or $25 on the LA County program.</p>
@@ -309,9 +318,9 @@ footer .tag{color:#D8DEEB;margin:14px 0 0;max-width:30ch}
 </defs>
 </svg>
 <p class="tag">Fixed wireless internet for Las Vegas, Phoenix and Los Angeles.</p></div>
-  <div><h4>Internet</h4><ul><li><a href="/plans">Home internet plans</a></li><li><a href="/where-we-serve">Where we serve</a></li><li><a href="/welink-business">Business</a></li><li><a href="/apartments">Apartments</a></li><li><a href="/how-it-works">How it works</a></li></ul></div>
-  <div><h4>Help</h4><ul><li><a href="/faqs">Questions</a></li><li><a href="/contact-us">Contact</a></li><li><a href="/how-to-order">How to order</a></li><li><a href="#broadband-labels">Broadband facts labels</a></li><li><a href="https://my.welink.com/">Log in to My Account</a></li></ul></div>
-  <div><h4>WeLink</h4><ul><li><a href="/about-us">About</a></li><li><a href="/careers">Careers</a></li><li><a href="tel:8442859434">(844) 285-9434</a></li><li><a href="mailto:support@welink.com">support@welink.com</a></li></ul></div>
+  <div><p class="fh">Internet</p><ul><li><a href="/plans">Home internet plans</a></li><li><a href="/where-we-serve">Where we serve</a></li><li><a href="/welink-business">Business</a></li><li><a href="/apartments">Apartments</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/articles/what-is-fixed-wireless-internet">What is fixed wireless?</a></li></ul></div>
+  <div><p class="fh">Help</p><ul><li><a href="/faqs">Questions</a></li><li><a href="/contact-us">Contact</a></li><li><a href="/how-to-order">How to order</a></li><li><a href="#broadband-labels">Broadband facts labels</a></li><li><a href="https://my.welink.com/">Log in to My Account</a></li></ul></div>
+  <div><p class="fh">WeLink</p><ul><li><a href="/about-us">About</a></li><li><a href="/careers">Careers</a></li></ul><address><ul><li><a href="tel:8442859434">(844) 285-9434</a></li><li><a href="mailto:support@welink.com">support@welink.com</a></li></ul></address></div>
 </div></footer>
 <script>
 (function(){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;

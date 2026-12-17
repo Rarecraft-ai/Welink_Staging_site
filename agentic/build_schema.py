@@ -18,7 +18,8 @@ OUT = HERE / "schema"
 OUT.mkdir(exist_ok=True)
 
 SITE = F["site"]
-ORG = {"@id": f"{SITE}/#organization"}
+# Same @id as Claire's pages, so every page describes one organisation (playbook: entity consistency)
+ORG = {"@id": f"{SITE}/#org"}
 
 
 def url(path):
@@ -304,7 +305,10 @@ for slug, published in F.get("new_articles", {}).items():
     description = unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
     path = f"/articles/{slug}"
     qa = re.findall(r'<details class="wl-faq__item"><summary><h3>(.*?)</h3></summary><p>(.*?)</p></details>', html, re.S)
-    write(slug, [
+    # The breadcrumb's last item uses the page's own visible breadcrumb label when it has one
+    vis = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', html, re.S)
+    label = strip(re.split(r"</a>\s*(?:<span>[^<]*</span>)?", vis.group(1))[-1]) if vis else headline
+    nodes = [
         {
             "@type": "Article",
             "@id": f"{url(path)}#article",
@@ -318,10 +322,13 @@ for slug, published in F.get("new_articles", {}).items():
             "datePublished": published,
             "dateModified": F.get("articles_updated", {}).get(slug, published),
         },
-        {"@type": "FAQPage", "url": url(path), "mainEntity": [
-            {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]},
-        crumbs(("Blog", "/blog"), (headline, path)),
-    ])
+    ]
+    # FAQPage only when the page's FAQ uses the old markup; Claire's pages carry their own FAQPage
+    if qa:
+        nodes.append({"@type": "FAQPage", "url": url(path), "mainEntity": [
+            {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]})
+    nodes.append(crumbs(("Blog", "/blog"), (label, path)))
+    write(slug, nodes)
 
 # llms.txt: plain-text summary for AI tools, built from the same facts
 mk = F["markets"]
@@ -391,7 +398,12 @@ add("## Key pages")
 for label, path in [("Plans and prices", "/plans"), ("Where we serve", "/where-we-serve"), ("How to order", "/how-to-order"),
                     ("How it works", "/how-it-works"),
                     ("What is fixed wireless internet? (vs cable, 5G and satellite)", "/articles/what-is-fixed-wireless-internet"),
-                    ("FAQ", "/faqs"), ("Contact", "/contact-us")]:
+                    ("Streaming TV marketplace", "/streaming-services-marketplace"),
+                    ("FAQ", "/faqs"), ("Outages and service updates", "/outages"), ("Contact", "/contact-us")]:
+    add(f"- {label}: {url(path)}")
+add("\n## Company")
+for label, path in [("About WeLink", "/about-us"), ("Network Homes (host equipment, get a discount)", "/network-homes"),
+                    ("Careers", "/careers"), ("Media kit", "/media-kit")]:
     add(f"- {label}: {url(path)}")
 llms = "\n".join(L) + "\n"
 (HERE / "llms.txt").write_text(llms, encoding="utf-8")

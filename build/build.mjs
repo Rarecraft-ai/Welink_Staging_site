@@ -36,6 +36,27 @@ const OG_IMAGE = `${ASSET_BASE}/assets/og/welink-og.png`;
 
 const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8").trim() : "");
 const schemaFile = (name) => read(path.join(ROOT, "agentic/schema", `${name}.html`));
+
+// For a page that brings its own JSON-LD: the nodes of our schema whose @type the page does not
+// already have (for example Article and BreadcrumbList on Claire's article, which has only FAQPage).
+const typesIn = (node, out = new Set()) => {
+  if (Array.isArray(node)) node.forEach((n) => typesIn(n, out));
+  else if (node && typeof node === "object") {
+    [].concat(node["@type"] || []).forEach((t) => out.add(t));
+    Object.values(node).forEach((v) => typesIn(v, out));
+  }
+  return out;
+};
+const jsonLd = (html) => [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+function missingSchema(html, schema) {
+  if (!schema) return "";
+  const have = typesIn(jsonLd(html));
+  const nodes = jsonLd(schema).flatMap((d) => d["@graph"] || [d])
+    .filter((n) => ![].concat(n["@type"] || []).some((t) => have.has(t)));
+  return nodes.length
+    ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": nodes })}</script>`
+    : "";
+}
 const facts = JSON.parse(read(path.join(ROOT, "agentic/facts.json")));
 
 const FORM_GUARD = `<script>
@@ -203,7 +224,7 @@ for (const { rel, urlPath, view, kind, file, changed } of builds) {
     isCanvas ? MEDIA_HEAD : "",
     isCanvas ? KIT_HEAD : "",
     ownSchema && /"@type":\s*"Organization"/.test(html) ? "" : sitewide,
-    ownSchema ? "" : pageSchema,
+    ownSchema ? missingSchema(html, pageSchema) : pageSchema,
   ].filter(Boolean).join("\n");
 
   html = markSpanish(fixPrivacyLink(html));
