@@ -159,16 +159,16 @@ function viewSwitch(view, urlPath, changed) {
 const toCurrent = (html) =>
   html.replace(/href="\/(?!\/|assets\/|current\/)([^"]*)"/g, (m, p) => `href="${CURRENT}/${p}"`);
 
-// In the Proposed view a Clean line design page (src/canvas) wins, then src/proposed, then the
-// snapshot with the brand layer. The Current view is always the plain snapshot.
+// In the Proposed view Claire's page (src/proposed) wins, then the Clean line design page
+// (src/canvas), then the snapshot with the brand layer. The Current view is always the plain snapshot.
 const canvas = new Map(canvasFiles.map((f) => [relOf(canvasDir, f), f]));
 
 const builds = [];
 for (const rel of new Set([...snapshot.keys(), ...proposed.keys(), ...canvas.keys()])) {
   const urlPath = urlOf(rel);
   const changed = proposed.has(rel) || canvas.has(rel);
-  const kind = canvas.has(rel) ? "canvas" : proposed.has(rel) ? "proposed" : "snapshot";
-  builds.push({ rel, urlPath, view: "proposed", kind, file: canvas.get(rel) || proposed.get(rel) || snapshot.get(rel), changed });
+  const kind = proposed.has(rel) ? "proposed" : canvas.has(rel) ? "canvas" : "snapshot";
+  builds.push({ rel, urlPath, view: "proposed", kind, file: proposed.get(rel) || canvas.get(rel) || snapshot.get(rel), changed });
   builds.push({ rel: `current/${rel}`, urlPath, view: "current", kind: "current", file: snapshot.get(rel), changed });
 }
 
@@ -187,6 +187,13 @@ for (const { rel, urlPath, view, kind, file, changed } of builds) {
   if (view === "current") html = toCurrent(html);
   html = html.replace(/<body([^>]*)>/, (m) => `${m}\n${viewSwitch(view, urlPath, changed)}`);
 
+  // Pages that bring their own head tags (Claire's HTML, 16 Dec) keep their own JSON-LD; we only
+  // swap their canonical and robots tags for ours so there is one of each and the site stays noindex.
+  const ownSchema = /application\/ld\+json/.test(html);
+  html = html
+    .replace(/<link rel="canonical"[^>]*>\s*/g, "")
+    .replace(/<meta name="robots"[^>]*>\s*/g, "");
+
   const inject = [
     `<meta name="robots" content="noindex, nofollow">`,
     `<link rel="canonical" href="${PROD}${urlPath}">`,
@@ -195,8 +202,8 @@ for (const { rel, urlPath, view, kind, file, changed } of builds) {
     branded ? `<link rel="stylesheet" href="/assets/brand.css">` : "",
     isCanvas ? MEDIA_HEAD : "",
     isCanvas ? KIT_HEAD : "",
-    sitewide,
-    pageSchema,
+    ownSchema && /"@type":\s*"Organization"/.test(html) ? "" : sitewide,
+    ownSchema ? "" : pageSchema,
   ].filter(Boolean).join("\n");
 
   html = markSpanish(fixPrivacyLink(html));

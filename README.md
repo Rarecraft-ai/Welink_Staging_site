@@ -51,6 +51,16 @@ welink.com --node build/snapshot.mjs--> src/pages/*.html  (73 pages)
 - **Change a price or fact in the schema:** edit [`agentic/facts.json`](agentic/facts.json), run
   `python agentic/build_schema.py`, commit both.
 
+### Proposed pages are Claire's HTML (16 Dec)
+
+The 19 pages and the blog article in `src/proposed/` are Claire's HTML from `welink-site-pages-draft.zip` and
+`welink-fixed-wireless-article.html`, copied as given. Only these changes were made: font and media-kit file
+paths point to `src/assets/clean-line/fonts/` and `src/assets/media-kit/`; the C2PA metadata blob is stripped
+from the inline logos; the Business page's `/privacy-policy` link is `/privacy`. The build keeps each page's own
+JSON-LD (no second copy from `agentic/schema/`) and swaps its canonical and robots tags for the review site's.
+`content/*.md` are text extracts of these pages. The zip's `streaming-tv` is built at the live URL
+`/streaming-services-marketplace`. To change a page, edit its HTML here, then regenerate its `content/` file.
+
 ### Two views: Proposed and Current (10 Dec)
 
 The review site is built twice, and a small switch at the bottom left of every page jumps between them:
