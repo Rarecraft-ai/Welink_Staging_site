@@ -434,6 +434,17 @@ section.sec:not(.tint)+.cta>.wrap:first-child{border-top:1px solid var(--wl-rule
 }
 @layer system{
 @media (min-width:901px){
-  .wl-hero>svg{width:auto;aspect-ratio:1000/680;justify-self:start;max-width:100%}
+  .wl-hero>svg{width:auto;aspect-ratio:830/580;justify-self:start;max-width:100%}
 }
+}
+@layer system{
+@media (min-width:901px){
+  /* Every drawing is at least 440px tall (taller when the copy is taller). Short copy sits centred
+     beside it, so any spare space splits evenly above and below the words, not in a corner. */
+  .hero,.wl-hero{grid-template-rows:minmax(calc(440px + var(--hero-top) + 72px),auto)}
+  .hero>.wrap,.wl-hero>.wl-hero__copy{align-self:center}
+}
+}
+@layer system{
+@media (max-width:900px){.wl-hero>svg{width:100%;right:0;left:0}}
 }
