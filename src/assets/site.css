@@ -426,3 +426,15 @@ section.sec:not(.tint)+.cta>.wrap:first-child{border-top:1px solid var(--wl-rule
 @layer system{
 @media (max-width:900px){.wl-kicker{white-space:normal;width:auto}}
 }
+@layer system{
+/* Hero drawing as the hero's background (22:47 review): it fills the hero top to bottom and
+   reaches left under the copy, so the space below the words is the drawing's ground, not white.
+   A soft white glow sits behind the words only, so lines never cross the text. */
+@media (min-width:901px){
+  .hero__art,.wl-hero>svg{top:auto;bottom:0;height:calc(var(--fold) - 56px);right:var(--edge);left:auto;width:min(calc(100% - 2 * var(--edge)),calc((var(--fold) - 56px) * 1.38));-webkit-mask:linear-gradient(90deg,#0000,#000 10%);mask:linear-gradient(90deg,#0000,#000 10%)}
+  .wl-hero>svg{height:calc(100% - 24px);width:min(calc(100% - 2 * var(--edge)),calc((var(--fold) - 120px) * 1.47))}
+  .hero__art{align-items:flex-end}
+  .hero::after,.wl-hero::after{display:block;content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse 600px 400px at calc(var(--edge) + 240px) calc(var(--pad,160px) + 200px),#fff 58%,rgba(255,255,255,.7) 76%,rgba(255,255,255,0) 100%)}
+}
+}
