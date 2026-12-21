@@ -12,7 +12,7 @@ East LA, Boyle Heights and South LA
 
 # Low-cost internet in LA County
 
-Qualifying homes pay from $25 a month, month to month. No documents and no payment method needed to sign up.
+Qualifying homes in East LA, Boyle Heights and South LA pay from $25 a month, month to month. No documents and no payment method needed to sign up.
 
 Your street address
 
