@@ -62,19 +62,33 @@ WeLink is a fixed wireless internet provider. It is not a fiber provider and doe
 ## Refer a neighbor
 - Refer at https://welink.aklamio.com. Rewards are paid 31 days after installation, after the first payment is made. No yearly limit. In LA County program areas, rewards apply to standard-rate plans only.
 
-## Key pages
+## Pages: Home internet
 - Plans and prices: https://www.welink.com/plans
-- Where we serve: https://www.welink.com/where-we-serve
-- How to order: https://www.welink.com/how-to-order
 - How it works: https://www.welink.com/how-it-works
-- What is fixed wireless internet? (vs cable, 5G and satellite): https://www.welink.com/articles/what-is-fixed-wireless-internet
-- Streaming TV marketplace: https://www.welink.com/streaming-services-marketplace
-- FAQ: https://www.welink.com/faqs
-- Outages and service updates: https://www.welink.com/outages
-- Contact: https://www.welink.com/contact-us
+- How to order: https://www.welink.com/how-to-order
 
-## Company
-- About WeLink: https://www.welink.com/about-us
+## Pages: Where we serve
+- Las Vegas, including Henderson: https://www.welink.com/las-vegas
+- Phoenix: https://www.welink.com/phoenix
+- Los Angeles: https://www.welink.com/los-angeles-california
+- LA County program: https://www.welink.com/lacounty
+- All service areas: https://www.welink.com/where-we-serve
+
+## Pages: Business
+- Business internet: https://www.welink.com/welink-business
+- Apartments and communities: https://www.welink.com/apartments
 - Network Homes (host equipment, get a discount): https://www.welink.com/network-homes
+
+## Pages: Support
+- Questions (FAQ): https://www.welink.com/faqs
+- Contact: https://www.welink.com/contact-us
+- Outages and service updates: https://www.welink.com/outages
+
+## Pages: About WeLink
+- About: https://www.welink.com/about-us
 - Careers: https://www.welink.com/careers
 - Media kit: https://www.welink.com/media-kit
+
+## Pages: Guides and more
+- What is fixed wireless internet? (vs cable, 5G and satellite): https://www.welink.com/articles/what-is-fixed-wireless-internet
+- Streaming TV marketplace: https://www.welink.com/streaming-services-marketplace

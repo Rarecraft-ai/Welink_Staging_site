@@ -394,17 +394,22 @@ add(f"- Hours: {hours}")
 add(f"- {svc['portal']}.\n")
 add("## Refer a neighbor")
 add(f"- Refer at {ref['url']}. Rewards are paid {ref['payout']}. No yearly limit. In LA County program areas, rewards apply to standard-rate plans only.\n")
-add("## Key pages")
-for label, path in [("Plans and prices", "/plans"), ("Where we serve", "/where-we-serve"), ("How to order", "/how-to-order"),
-                    ("How it works", "/how-it-works"),
-                    ("What is fixed wireless internet? (vs cable, 5G and satellite)", "/articles/what-is-fixed-wireless-internet"),
-                    ("Streaming TV marketplace", "/streaming-services-marketplace"),
-                    ("FAQ", "/faqs"), ("Outages and service updates", "/outages"), ("Contact", "/contact-us")]:
-    add(f"- {label}: {url(path)}")
-add("\n## Company")
-for label, path in [("About WeLink", "/about-us"), ("Network Homes (host equipment, get a discount)", "/network-homes"),
-                    ("Careers", "/careers"), ("Media kit", "/media-kit")]:
-    add(f"- {label}: {url(path)}")
+# Page index, grouped the same way as the site's main menu
+MENU = [
+    ("Home internet", [("Plans and prices", "/plans"), ("How it works", "/how-it-works"), ("How to order", "/how-to-order")]),
+    ("Where we serve", [("Las Vegas, including Henderson", "/las-vegas"), ("Phoenix", "/phoenix"), ("Los Angeles", "/los-angeles-california"),
+                        ("LA County program", "/lacounty"), ("All service areas", "/where-we-serve")]),
+    ("Business", [("Business internet", "/welink-business"), ("Apartments and communities", "/apartments"),
+                  ("Network Homes (host equipment, get a discount)", "/network-homes")]),
+    ("Support", [("Questions (FAQ)", "/faqs"), ("Contact", "/contact-us"), ("Outages and service updates", "/outages")]),
+    ("About WeLink", [("About", "/about-us"), ("Careers", "/careers"), ("Media kit", "/media-kit")]),
+    ("Guides and more", [("What is fixed wireless internet? (vs cable, 5G and satellite)", "/articles/what-is-fixed-wireless-internet"),
+                         ("Streaming TV marketplace", "/streaming-services-marketplace")]),
+]
+for i, (group, links) in enumerate(MENU):
+    add(("\n" if i else "") + f"## Pages: {group}")
+    for label, path in links:
+        add(f"- {label}: {url(path)}")
 llms = "\n".join(L) + "\n"
 (HERE / "llms.txt").write_text(llms, encoding="utf-8")
 print("wrote llms.txt")
