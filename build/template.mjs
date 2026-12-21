@@ -42,7 +42,7 @@ const firstMatch = (html, re) => { const m = html.match(re); return m ? m[1] : "
 export function makeTemplates(proposedDir, snapshotDir, redirected) {
   const ref = fs.readFileSync(path.join(proposedDir, "about-us.html"), "utf8");
   const header = ref.slice(ref.indexOf('<a href="#main" class="skip"'), ref.indexOf("</header>") + 9)
-    .replace(/ aria-current="page"/g, "");
+    .replace(/ aria-current="page"/g, "").replace(/ is-current/g, "");
   const footer = ref.slice(ref.indexOf("<footer"), ref.indexOf("</footer>") + 9);
   const scripts = (ref.slice(ref.indexOf("</footer>") + 9).match(/<script>[\s\S]*?<\/script>/g) || []).join("\n");
   const cta = firstMatch(ref, /(<section class="cta">[\s\S]*?<\/section>)/);

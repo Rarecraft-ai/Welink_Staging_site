@@ -277,29 +277,32 @@ body{font-size:var(--fs-body);line-height:1.55}
 .fine,.plan__label,.consent,.swipe{font-size:var(--fs-small)}
 
 /* ---------- 1. Hero ---------- */
+/* One fold per screen. The hero is the first screen: the copy and the drawing form one composition
+   (--comp tall) centred in the fold, the copy's top on the same line on every page, the drawing
+   beside the copy and as large as the column allows. The content column is 1320px wide with equal
+   margins on both sides (--edge). */
+:root{--col:1320px;--comp:660px;--fold:clamp(640px,calc(100svh - 77px),960px);--edge:calc(max(0px,(100% - var(--col)) / 2) + 24px)}
+.wrap{max-width:var(--col)}
 .hero .wrap{justify-content:flex-start;padding-top:var(--hero-top);min-height:0}
 .crumbs{margin:0 0 22px}
 .hero .kicker{display:none}                          /* the breadcrumb is the one label */
 .hero h1{margin:0 0 20px}
-/* sales pages: the first screen is the hero, copy at the top, the drawing along the bottom */
+.hero .answer{max-width:40ch}
 @media (min-width:901px){
-  /* The hero is as tall as its copy, never the window: on a big screen a window-tall hero leaves
-     the top right and bottom left empty. The drawing sits beside the copy, from the breadcrumb line
-     to the hero's base, and scales to fit that box. */
-  .t-sales .hero .wrap{min-height:560px;padding-bottom:88px}
-  .t-compact .hero .wrap{min-height:440px;padding-bottom:72px}
-  .hero__art{top:calc(var(--hero-top) - 8px);bottom:0;left:calc(max(0px,(100% - 1200px) / 2) + 600px);right:max(24px,calc((100% - 1200px) / 2 + 8px));width:auto;display:flex;align-items:flex-end;justify-content:flex-end;-webkit-mask:linear-gradient(90deg,#0000,#000 12%);mask:linear-gradient(90deg,#0000,#000 12%)}
+  .hero .wrap,.wl-hero__copy{--pad:max(56px,calc((var(--fold) - var(--comp)) / 2));min-height:var(--fold);padding-top:var(--pad);padding-bottom:48px}
+  .t-legal .hero .wrap,.t-article .hero .wrap,.t-blog .hero .wrap{min-height:0;padding-top:var(--hero-top)}
+  .hero__art,.wl-hero>svg{top:max(48px,calc((var(--fold) - var(--comp)) / 2 - 8px));bottom:auto;height:var(--comp);left:calc(var(--edge) + 430px);right:var(--edge);width:auto;display:flex;align-items:center;justify-content:flex-end;-webkit-mask:linear-gradient(90deg,#0000,#000 20%);mask:linear-gradient(90deg,#0000,#000 20%)}
+  .wl-hero>svg{left:auto;width:calc(min(100%,var(--col)) - 478px)}
   .hero__art svg{width:100%;height:100%}
-  .hero::after{background:linear-gradient(90deg,#fff 0%,#fff 38%,rgba(255,255,255,0) 52%)}
+  .hero::after,.wl-hero::after{display:none}
 }
 /* home: same top line as the inner pages (its label sits where their breadcrumb does) */
-.wl-hero__copy{justify-content:flex-start;padding-top:var(--hero-top)}
+.wl-hero__copy{justify-content:flex-start;padding-top:var(--hero-top);max-width:var(--col)}
 .wl-kicker{display:block;margin:0 0 22px;color:var(--wl-muted);font-weight:500}
 @media (min-width:901px){
-  .first-screen{min-height:0}
-  .first-screen>.wl-hero{flex:none}
-  .wl-hero__copy{min-height:560px;padding-bottom:88px}
-  .wl-hero>svg{top:calc(var(--hero-top) - 8px);bottom:0;height:calc(100% - var(--hero-top) + 8px);left:auto;right:max(24px,calc((100% - 1200px) / 2 + 8px));width:calc(min(100%,1200px) - 608px)}
+  .first-screen{min-height:var(--fold)}
+  .first-screen>.wl-hero{flex:1}
+  .first-screen .wl-hero__copy{min-height:calc(var(--fold) - 96px)}
 }
 
 /* ---------- 2. Rhythm ---------- */
@@ -307,7 +310,7 @@ section.sec{padding:var(--sec) 0}
 section.sec.sec--short{padding:var(--sec-s) 0}
 /* tint is an island: content column stays on the same left edge as the white sections */
 section.sec.tint{background:none;padding:0 16px}
-section.sec.tint>.wrap{max-width:1248px;background:var(--wl-blue-tint);border-radius:var(--island);padding:var(--sec) 48px}
+section.sec.tint>.wrap{max-width:calc(var(--col) + 48px);background:var(--wl-blue-tint);border-radius:var(--island);padding:var(--sec) 48px}
 section.sec.tint.sec--short>.wrap{padding-top:var(--sec-s);padding-bottom:var(--sec-s)}
 @media (max-width:900px){
   section.sec.tint{padding:0 8px}
@@ -320,6 +323,18 @@ section.sec:not(.tint)+section.sec--short:not(.tint)>.wrap{padding-top:var(--sec
 section.sec:not(.tint)+.cta{padding-top:0}
 section.sec:not(.tint)+.cta>.wrap:first-child{border-top:1px solid var(--wl-rule);padding-top:var(--sec)}
 .cta{padding-top:var(--sec)}
+/* one fold per screen on sales pages: each section fills the screen, its content centred */
+@media (min-width:901px) and (min-height:700px){
+  .t-sales section.sec:not(.tint){min-height:var(--fold);display:flex;flex-direction:column;justify-content:center}
+  .t-sales section.sec>.wrap{width:100%}
+  .t-sales section.sec.tint{padding:16px}
+  .t-sales section.sec.tint>.wrap{min-height:calc(var(--fold) - 32px);display:flex;flex-direction:column;justify-content:center}
+  .t-sales section.sec:not(.tint)+section.sec:not(.tint){padding-top:var(--sec)}
+  .t-sales section.sec:not(.tint)+section.sec:not(.tint)>.wrap{border-top:0;padding-top:0}
+  .t-sales section.sec:not(.tint)+.cta>.wrap:first-child{border-top:0}
+  .t-sales .cta{min-height:var(--fold);display:flex;flex-direction:column;justify-content:flex-end;padding-top:var(--sec)}
+  .t-sales .cta>.wrap{width:100%;margin-top:auto;margin-bottom:auto}
+}
 /* islands: cards inside a tinted island stay white */
 .tint .card,.tint .form,.tint .table,.tint .plan{background:#fff}
 
@@ -390,4 +405,24 @@ section.sec:not(.tint)+.cta>.wrap:first-child{border-top:1px solid var(--wl-rule
 /* the fixed wireless article's own hero starts on the same line as every other page */
 .ahead{padding-top:var(--hero-top)}
 .ahead .crumbs{margin-bottom:22px}
+}
+@layer system{
+/* main menu: four groups, each opens a small panel */
+.bar nav.nav{gap:8px;align-items:center}
+.nav__g{position:relative}
+.nav__g>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-size:17px;font-weight:500;color:var(--wl-body);border-radius:10px;transition:color .2s ease}
+.nav__g>summary::-webkit-details-marker{display:none}
+.nav__g>summary:hover,.nav__g[open]>summary{color:var(--wl-coral-text)}
+.nav__g.is-current>summary{color:var(--wl-ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:8px}
+.nav__g[open].is-current>summary{color:var(--wl-coral-text)}
+.nav__g>summary:focus-visible{outline:3px solid #FF8D6D;outline-offset:2px}
+.nav__chev{transition:transform .2s ease}
+.nav__g[open] .nav__chev{transform:rotate(180deg)}
+.nav__panel{position:absolute;top:calc(100% + 14px);left:-4px;z-index:6;min-width:268px;display:grid;padding:10px;background:#fff;border:1px solid var(--wl-rule);border-radius:16px;box-shadow:0 22px 44px -12px rgba(20,40,75,.18)}
+.bar .nav__panel a{display:block;padding:12px 16px;border-radius:10px;font-size:17px;font-weight:500;color:var(--wl-ink);text-decoration:none}
+.bar .nav__panel a::after{display:none}
+.bar .nav__panel a:hover,.bar .nav__panel a[aria-current]{background:var(--wl-blue-tint);color:var(--wl-ink)}
+}
+@layer system{
+@media (max-width:900px){.wl-kicker{white-space:normal;width:auto}}
 }
