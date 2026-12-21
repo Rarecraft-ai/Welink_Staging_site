@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { applyBrand, BRAND_HEAD, writeTokenVars } from "./brand.mjs";
 import { applyMedia, MEDIA_HEAD } from "./media.mjs";
 import { applyKit, KIT_HEAD } from "./kit.mjs";
+import { makeTemplates } from "./template.mjs";
 
 // The brand layer (build/brand.mjs + src/assets/brand.css): the Clean line brand kit.
 // BRAND=off builds the plain copy of the live site.
@@ -193,15 +194,24 @@ for (const rel of new Set([...snapshot.keys(), ...proposed.keys(), ...canvas.key
   builds.push({ rel: `current/${rel}`, urlPath, view: "current", kind: "current", file: snapshot.get(rel), changed });
 }
 
+// Legal pages, the blog and its articles have no Claire page; in the Proposed view they are set in
+// her template (header, footer, column, type) from the snapshot's content. See build/template.mjs.
+const template = BRAND ? makeTemplates(proposedDir, pagesDir, redirected) : null;
+
 for (const { rel, urlPath, view, kind, file, changed } of builds) {
-  const isCanvas = kind === "canvas";
-  const branded = BRAND && kind === "snapshot";
   if (redirected.has(urlPath)) { skipped++; continue; }
   const slug = urlPath.split("/").pop();
   const pageSchema = urlPath === "/" ? "" : schemaFile(slug);
   if (pageSchema && view === "proposed") withSchema++;
 
-  let html = file ? fs.readFileSync(file, "utf8") : newPageNote(urlPath);
+  let templated = null;
+  if (template && view === "proposed" && kind !== "proposed") {
+    const src = snapshot.get(rel) ? fs.readFileSync(snapshot.get(rel), "utf8") : "";
+    templated = template(src, urlPath);
+  }
+  const isCanvas = kind === "canvas" && !templated;
+  const branded = BRAND && kind === "snapshot" && !templated;
+  let html = templated || (file ? fs.readFileSync(file, "utf8") : newPageNote(urlPath));
   if (!html.includes("</head>")) throw new Error(`${rel}: no </head>`);
   if (isCanvas) html = applyKit(applyMedia(html, urlPath));
   else if (branded) html = applyBrand(html, urlPath); // first, so titles and Open Graph use the new wording
