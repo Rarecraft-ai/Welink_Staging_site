@@ -283,16 +283,23 @@ body{font-size:var(--fs-body);line-height:1.55}
 .hero h1{margin:0 0 20px}
 /* sales pages: the first screen is the hero, copy at the top, the drawing along the bottom */
 @media (min-width:901px){
-  .t-sales .hero .wrap{min-height:min(calc(100vh - 77px),760px);min-height:min(calc(100svh - 77px),760px);padding-bottom:var(--sec)}
-  .t-compact .hero .wrap{min-height:480px;padding-bottom:72px}
-  .t-compact .hero__art{width:min(46%,560px)}
+  /* The hero is as tall as its copy, never the window: on a big screen a window-tall hero leaves
+     the top right and bottom left empty. The drawing sits beside the copy, from the breadcrumb line
+     to the hero's base, and scales to fit that box. */
+  .t-sales .hero .wrap{min-height:560px;padding-bottom:88px}
+  .t-compact .hero .wrap{min-height:440px;padding-bottom:72px}
+  .hero__art{top:calc(var(--hero-top) - 8px);bottom:0;left:calc(max(0px,(100% - 1200px) / 2) + 600px);right:max(24px,calc((100% - 1200px) / 2 + 8px));width:auto;display:flex;align-items:flex-end;justify-content:flex-end;-webkit-mask:linear-gradient(90deg,#0000,#000 12%);mask:linear-gradient(90deg,#0000,#000 12%)}
+  .hero__art svg{width:100%;height:100%}
+  .hero::after{background:linear-gradient(90deg,#fff 0%,#fff 38%,rgba(255,255,255,0) 52%)}
 }
 /* home: same top line as the inner pages (its label sits where their breadcrumb does) */
 .wl-hero__copy{justify-content:flex-start;padding-top:var(--hero-top)}
 .wl-kicker{display:block;margin:0 0 22px;color:var(--wl-muted);font-weight:500}
 @media (min-width:901px){
-  .first-screen{min-height:min(calc(100svh - 77px),760px)}
-  .first-screen>.wl-hero{flex:1}
+  .first-screen{min-height:0}
+  .first-screen>.wl-hero{flex:none}
+  .wl-hero__copy{min-height:560px;padding-bottom:88px}
+  .wl-hero>svg{top:calc(var(--hero-top) - 8px);bottom:0;height:calc(100% - var(--hero-top) + 8px);left:auto;right:max(24px,calc((100% - 1200px) / 2 + 8px));width:calc(min(100%,1200px) - 608px)}
 }
 
 /* ---------- 2. Rhythm ---------- */
