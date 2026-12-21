@@ -182,7 +182,7 @@ footer address{font-style:normal;margin-top:8px}
 </style><style id="fold">
 @media (min-width:901px){
 .sec{padding:72px 0;--head:24px}
-.faq{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .plan{padding:22px 24px}
 .plan__for{margin:4px 0 12px}
 .plan__price b{font-size:44px}
@@ -194,6 +194,20 @@ footer address{font-style:normal;margin-top:8px}
 .form .opt{min-height:40px}
 }
 @media (max-width:900px){.sec{padding:52px 0}}
+</style>
+<style id="faq-dropdown">
+details.qa{padding:0}
+details.qa>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:start;padding:18px 0}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary h3{margin:0;transition:color .2s ease}
+details.qa>summary:hover h3{color:#C24E2A}
+details.qa>summary::after{content:"+";font-size:26px;line-height:22px;font-weight:300;color:#3E6CC4;text-align:center}
+details.qa[open]>summary::after{content:"\2212"}
+details.qa>summary:focus-visible{outline:3px solid #FF8D6D;outline-offset:4px;border-radius:6px}
+details.qa>summary~*{margin:0 40px 0 0}
+details.qa>summary~*+*{margin-top:10px}
+details.qa>:last-child{margin-bottom:20px}
+.faq{align-items:start}
 </style>
 <style id="nav-extra">
 .mm{display:none}
@@ -284,7 +298,7 @@ footer address{font-style:normal;margin-top:8px}
 <section class="sec" id="questions"><div class="wrap">
   <h2>Questions about ordering</h2>
   
-  <div class="faq"><div class="qa"><h3>How long does installation take?</h3><p>Usually 3 to 7 business days from your order. The visit takes about 2.5 hours.</p></div><div class="qa"><h3>Is installation free?</h3><p>Yes, for homes in every market.</p></div><div class="qa"><h3>Can renters order?</h3><p>Yes, with your owner's OK for the roof antenna.</p></div><div class="qa"><h3>What do I pay at sign-up?</h3><p>In Los Angeles, nothing: no payment method is needed to sign up.</p></div><div class="qa"><h3>Can I order in Spanish?</h3><p>The sign-up page follows your browser's language where it can, and Los Angeles support speaks Spanish. Call <a href="tel:8442859434">(844) 285-9434</a>.</p></div><div class="qa"><h3>Can a business order online?</h3><p>Businesses request a call instead. A WeLink business specialist calls you within 1 business day. <a href="/welink-business">See business internet</a>.</p></div></div><div class="others after"><a class="more" href="/how-it-works">How it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/faqs">All WeLink questions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="faq"><details class="qa"><summary><h3>How long does installation take?</h3></summary><p>Usually 3 to 7 business days from your order. The visit takes about 2.5 hours.</p></details><details class="qa"><summary><h3>Is installation free?</h3></summary><p>Yes, for homes in every market.</p></details><details class="qa"><summary><h3>Can renters order?</h3></summary><p>Yes, with your owner's OK for the roof antenna.</p></details><details class="qa"><summary><h3>What do I pay at sign-up?</h3></summary><p>In Los Angeles, nothing: no payment method is needed to sign up.</p></details><details class="qa"><summary><h3>Can I order in Spanish?</h3></summary><p>The sign-up page follows your browser's language where it can, and Los Angeles support speaks Spanish. Call <a href="tel:8442859434">(844) 285-9434</a>.</p></details><details class="qa"><summary><h3>Can a business order online?</h3></summary><p>Businesses request a call instead. A WeLink business specialist calls you within 1 business day. <a href="/welink-business">See business internet</a>.</p></details></div><div class="others after"><a class="more" href="/how-it-works">How it works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/faqs">All WeLink questions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 <section class="cta"><div class="wrap">
   <h2>Start with your address</h2>

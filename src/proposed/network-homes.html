@@ -182,7 +182,7 @@ footer address{font-style:normal;margin-top:8px}
 </style><style id="fold">
 @media (min-width:901px){
 .sec{padding:72px 0;--head:24px}
-.faq{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .plan{padding:22px 24px}
 .plan__for{margin:4px 0 12px}
 .plan__price b{font-size:44px}
@@ -194,6 +194,20 @@ footer address{font-style:normal;margin-top:8px}
 .form .opt{min-height:40px}
 }
 @media (max-width:900px){.sec{padding:52px 0}}
+</style>
+<style id="faq-dropdown">
+details.qa{padding:0}
+details.qa>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:start;padding:18px 0}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary h3{margin:0;transition:color .2s ease}
+details.qa>summary:hover h3{color:#C24E2A}
+details.qa>summary::after{content:"+";font-size:26px;line-height:22px;font-weight:300;color:#3E6CC4;text-align:center}
+details.qa[open]>summary::after{content:"\2212"}
+details.qa>summary:focus-visible{outline:3px solid #FF8D6D;outline-offset:4px;border-radius:6px}
+details.qa>summary~*{margin:0 40px 0 0}
+details.qa>summary~*+*{margin-top:10px}
+details.qa>:last-child{margin-bottom:20px}
+.faq{align-items:start}
 </style>
 <style id="nav-extra">
 .mm{display:none}
@@ -279,7 +293,7 @@ footer address{font-style:normal;margin-top:8px}
 <section class="sec" id="questions"><div class="wrap">
   <h2>Questions about Network Homes</h2>
   
-  <div class="faq"><div class="qa"><h3>What is a Network Home?</h3><p>A home that hosts WeLink equipment to extend coverage to neighbors. Network Homes get a discount on their own service.</p></div><div class="qa"><h3>Do I pay for installation?</h3><p>No. We install the equipment at no charge.</p></div><div class="qa"><h3>Can I be a Network Home if I rent?</h3><p>Yes, with your owner's OK for the roof equipment.</p></div><div class="qa"><h3>Do Network Homes get unlimited data?</h3><p>Yes. Data is unlimited, never slowed down or charged extra.</p></div></div><div class="others after"><a class="more" href="/plans">Plans and prices <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/faqs">All WeLink questions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="faq"><details class="qa"><summary><h3>What is a Network Home?</h3></summary><p>A home that hosts WeLink equipment to extend coverage to neighbors. Network Homes get a discount on their own service.</p></details><details class="qa"><summary><h3>Do I pay for installation?</h3></summary><p>No. We install the equipment at no charge.</p></details><details class="qa"><summary><h3>Can I be a Network Home if I rent?</h3></summary><p>Yes, with your owner's OK for the roof equipment.</p></details><details class="qa"><summary><h3>Do Network Homes get unlimited data?</h3></summary><p>Yes. Data is unlimited, never slowed down or charged extra.</p></details></div><div class="others after"><a class="more" href="/plans">Plans and prices <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/faqs">All WeLink questions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 <section class="cta"><div class="wrap">
   <h2>Become a Network Home</h2>

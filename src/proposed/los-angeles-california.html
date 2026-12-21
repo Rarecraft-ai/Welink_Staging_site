@@ -167,7 +167,7 @@ footer address{font-style:normal;margin-top:8px}
 </style><style id="fold">
 @media (min-width:901px){
 .sec{padding:72px 0;--head:24px}
-.faq{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .plan{padding:22px 24px}
 .plan__for{margin:4px 0 12px}
 .plan__price b{font-size:44px}
@@ -179,6 +179,20 @@ footer address{font-style:normal;margin-top:8px}
 .form .opt{min-height:40px}
 }
 @media (max-width:900px){.sec{padding:52px 0}}
+</style>
+<style id="faq-dropdown">
+details.qa{padding:0}
+details.qa>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:start;padding:18px 0}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary h3{margin:0;transition:color .2s ease}
+details.qa>summary:hover h3{color:#C24E2A}
+details.qa>summary::after{content:"+";font-size:26px;line-height:22px;font-weight:300;color:#3E6CC4;text-align:center}
+details.qa[open]>summary::after{content:"\2212"}
+details.qa>summary:focus-visible{outline:3px solid #FF8D6D;outline-offset:4px;border-radius:6px}
+details.qa>summary~*{margin:0 40px 0 0}
+details.qa>summary~*+*{margin-top:10px}
+details.qa>:last-child{margin-bottom:20px}
+.faq{align-items:start}
 </style>
 <style id="nav-extra">
 .mm{display:none}
@@ -320,7 +334,7 @@ footer address{font-style:normal;margin-top:8px}
 
 <section class="sec" id="questions"><div class="wrap">
   <h2>Questions from Los Angeles</h2>
-  <div class="faq"><div class="qa"><h3>Where does WeLink serve in Los Angeles?</h3><p>East LA, Boyle Heights and South LA. Coverage depends on the view from your roof, so check your address.</p></div><div class="qa"><h3>Is there a $25 plan?</h3><p>Yes, for homes on an income support program, through the LA County program. <a href="/lacounty">See who qualifies</a>.</p></div><div class="qa"><h3>Is there a contract?</h3><p>No. Every Los Angeles plan is month to month.</p></div><div class="qa"><h3>Is WeLink fiber?</h3><p>No. WeLink is fixed wireless. Fiber brings the internet to our towers, then radio carries it to the small antenna on your roof.</p></div><div class="qa"><h3>What happens if there is an outage?</h3><p>We email or text you. Call (844) 285-9434 and press 2 for a recorded update. WeLink's network runs at 99.9% reliability.</p></div><div class="qa"><h3>Can I rent and still get WeLink?</h3><p>Yes, with your owner's OK for the roof antenna.</p></div><div class="qa"><h3>Is there a data cap?</h3><p>No. Data is unlimited on every plan, never slowed down or charged extra.</p></div><div class="qa"><h3>Can I use my own router?</h3><p>Yes, but most homes keep ours. A mesh WiFi router comes with every plan.</p></div><div class="qa"><h3>What if I move?</h3><p>Tell us before you move. If WeLink serves your new address, we move your service for you. If not, we end it with no early-leave fee.</p></div></div>
+  <div class="faq"><details class="qa"><summary><h3>Where does WeLink serve in Los Angeles?</h3></summary><p>East LA, Boyle Heights and South LA. Coverage depends on the view from your roof, so check your address.</p></details><details class="qa"><summary><h3>Is there a $25 plan?</h3></summary><p>Yes, for homes on an income support program, through the LA County program. <a href="/lacounty">See who qualifies</a>.</p></details><details class="qa"><summary><h3>Is there a contract?</h3></summary><p>No. Every Los Angeles plan is month to month.</p></details><details class="qa"><summary><h3>Is WeLink fiber?</h3></summary><p>No. WeLink is fixed wireless. Fiber brings the internet to our towers, then radio carries it to the small antenna on your roof.</p></details><details class="qa"><summary><h3>What happens if there is an outage?</h3></summary><p>We email or text you. Call (844) 285-9434 and press 2 for a recorded update. WeLink's network runs at 99.9% reliability.</p></details><details class="qa"><summary><h3>Can I rent and still get WeLink?</h3></summary><p>Yes, with your owner's OK for the roof antenna.</p></details><details class="qa"><summary><h3>Is there a data cap?</h3></summary><p>No. Data is unlimited on every plan, never slowed down or charged extra.</p></details><details class="qa"><summary><h3>Can I use my own router?</h3></summary><p>Yes, but most homes keep ours. A mesh WiFi router comes with every plan.</p></details><details class="qa"><summary><h3>What if I move?</h3></summary><p>Tell us before you move. If WeLink serves your new address, we move your service for you. If not, we end it with no early-leave fee.</p></details></div>
   <div class="others after"><p>WeLink also serves</p><a class="more" href="/las-vegas">Las Vegas <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/phoenix">Phoenix <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/faqs">All WeLink questions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 

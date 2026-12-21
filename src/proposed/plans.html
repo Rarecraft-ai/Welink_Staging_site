@@ -173,7 +173,7 @@ footer address{font-style:normal;margin-top:8px}
 </style><style id="fold">
 @media (min-width:901px){
 .sec{padding:72px 0;--head:24px}
-.faq{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.faq{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .plan{padding:22px 24px}
 .plan__for{margin:4px 0 12px}
 .plan__price b{font-size:44px}
@@ -185,6 +185,20 @@ footer address{font-style:normal;margin-top:8px}
 .form .opt{min-height:40px}
 }
 @media (max-width:900px){.sec{padding:52px 0}}
+</style>
+<style id="faq-dropdown">
+details.qa{padding:0}
+details.qa>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 24px;gap:16px;align-items:start;padding:18px 0}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary h3{margin:0;transition:color .2s ease}
+details.qa>summary:hover h3{color:#C24E2A}
+details.qa>summary::after{content:"+";font-size:26px;line-height:22px;font-weight:300;color:#3E6CC4;text-align:center}
+details.qa[open]>summary::after{content:"\2212"}
+details.qa>summary:focus-visible{outline:3px solid #FF8D6D;outline-offset:4px;border-radius:6px}
+details.qa>summary~*{margin:0 40px 0 0}
+details.qa>summary~*+*{margin-top:10px}
+details.qa>:last-child{margin-bottom:20px}
+.faq{align-items:start}
 </style>
 <style id="nav-extra">
 .mm{display:none}
@@ -324,7 +338,7 @@ footer address{font-style:normal;margin-top:8px}
 
 <section class="sec" id="questions"><div class="wrap">
   <h2>Questions about prices</h2>
-  <div class="faq"><div class="qa"><h3>Will my price go up?</h3><p>Not for 24 months. In Las Vegas and Phoenix, a 2-year agreement locks your monthly price from the day we install.</p></div><div class="qa"><h3>What happens after 24 months?</h3><p>Your plan keeps going, month to month. You can stay, switch plans or leave with no fee.</p></div><div class="qa"><h3>Are taxes and fees included?</h3><p>Yes. The price you see is the price on your bill in Las Vegas and Phoenix.</p></div><div class="qa"><h3>Is there an installation fee?</h3><p>No. Installation is free for homes, and a WiFi router comes with every plan.</p></div><div class="qa"><h3>Is there a contract?</h3><p>You choose. Take a 2-year agreement for the lowest price, or go month to month for $5 to $10 more. The LA County program plans are month to month only.</p></div><div class="qa"><h3>What if I cancel early?</h3><p>Leaving a 2-year agreement early costs $10 for each month left. Month-to-month plans have no fee to leave.</p></div><div class="qa"><h3>Can I change plans later?</h3><p>Yes. Call us to move up or down a plan. Your new price starts on your next bill.</p></div><div class="qa"><h3>What if I don't love it?</h3><p>New customers have 30 days from activation to get their money back.</p></div></div>
+  <div class="faq"><details class="qa"><summary><h3>Will my price go up?</h3></summary><p>Not for 24 months. In Las Vegas and Phoenix, a 2-year agreement locks your monthly price from the day we install.</p></details><details class="qa"><summary><h3>What happens after 24 months?</h3></summary><p>Your plan keeps going, month to month. You can stay, switch plans or leave with no fee.</p></details><details class="qa"><summary><h3>Are taxes and fees included?</h3></summary><p>Yes. The price you see is the price on your bill in Las Vegas and Phoenix.</p></details><details class="qa"><summary><h3>Is there an installation fee?</h3></summary><p>No. Installation is free for homes, and a WiFi router comes with every plan.</p></details><details class="qa"><summary><h3>Is there a contract?</h3></summary><p>You choose. Take a 2-year agreement for the lowest price, or go month to month for $5 to $10 more. The LA County program plans are month to month only.</p></details><details class="qa"><summary><h3>What if I cancel early?</h3></summary><p>Leaving a 2-year agreement early costs $10 for each month left. Month-to-month plans have no fee to leave.</p></details><details class="qa"><summary><h3>Can I change plans later?</h3></summary><p>Yes. Call us to move up or down a plan. Your new price starts on your next bill.</p></details><details class="qa"><summary><h3>What if I don't love it?</h3></summary><p>New customers have 30 days from activation to get their money back.</p></details></div>
   <div class="others after"><p>Need internet for something else?</p><a class="more" href="/welink-business">Business plans <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/apartments">Apartment buildings <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="more" href="/faqs">All WeLink questions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 </div></section>
 
