@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fixed Wireless Internet in Las Vegas, Phoenix, LA | WeLink</title>
 <meta name="claude:search" content="An example homepage for a fixed wireless internet provider, drawn in a clean line style. The hero animates line-drawn houses linked roof to roof by a dotted signal, beside an address check. Below are plan cards, how it works, help options, questions and a footer. A website mock-up and landing page draft.">
-<meta name="description" content="WeLink is fixed wireless home internet in Las Vegas, Henderson, Phoenix and Los Angeles. Free installation for homes, no data caps, uploads as fast as downloads.">
+<meta name="description" content="WeLink is fixed wireless home internet in Las Vegas, Henderson, Phoenix and Los Angeles. Free home installation, no data caps, uploads as fast as downloads.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.welink.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="WeLink">
@@ -13,7 +13,7 @@
 @font-face{font-family:"Banana Grotesk";src:url(/assets/clean-line/fonts/MNKYBananaGrotesk-Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Banana Grotesk";src:url(/assets/clean-line/fonts/MNKYBananaGrotesk-Medium.woff) format("woff");font-weight:500;font-display:swap}
 @font-face{font-family:"Banana Grotesk";src:url(/assets/clean-line/fonts/MNKYBananaGrotesk-Semibold.woff) format("woff");font-weight:600;font-display:swap}
-:root{--wl-ink:#14284B;--wl-body:#3A4862;--wl-muted:#66728C;--wl-line-blue:#3E6CC4;--wl-coral-text:#C24E2A;--wl-midnight:#2F384C;
+:root{--wl-ink:#14284B;--wl-body:#3A4862;--wl-muted:#616C85;--wl-line-blue:#3E6CC4;--wl-coral-text:#C24E2A;--wl-midnight:#2F384C;
   --wl-blue-tint:#F1F5FD;--wl-panel:#F6F8FD;--wl-border:#D8DEEB;--wl-rule:#E7EAF2;
   --wl-rail:linear-gradient(90deg,#5C88DA,#9FAEE5,#FFBE9F,#FF8D6D);--wl-font:"Banana Grotesk",Arial,sans-serif}
 *{box-sizing:border-box}
@@ -225,7 +225,43 @@ footer address{font-style:normal;margin-top:8px}
 
 /* hero art sits inside the 1200px content column on wide screens, not against the window edge */
 @media (min-width:901px){.wl-hero>svg{right:max(-2%,calc((100% - 1200px) / 2 + 3px));-webkit-mask:linear-gradient(90deg,#0000,#000 24%,#000 96%,#0000);mask:linear-gradient(90deg,#0000,#000 24%,#000 96%,#0000)}.wl-hero::after{left:max(0px,calc((100% - 1200px) / 2));right:max(0px,calc((100% - 1200px) / 2))}}
+</style><style id="fold">
+@media (min-width:901px){
+.sec{padding:72px 0;--head:24px}
+.faq{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.plan{padding:22px 24px}
+.plan__for{margin:4px 0 12px}
+.plan__price b{font-size:44px}
+.plan__term{margin:2px 0 14px;padding-bottom:14px}
+.plan .ticks{gap:10px;margin-bottom:12px}
+.plan__step{margin:0 0 12px}
+.every{margin-bottom:18px}
+.form{gap:12px}
+.form .opt{min-height:40px}
+}
+@media (max-width:900px){.sec{padding:52px 0}}
+</style>
+<style id="nav-extra">
+.mm{display:none}
+.mm>summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--wl-ink);margin-right:-8px}
+.mm>summary::-webkit-details-marker,.mm__panel summary::-webkit-details-marker{display:none}
+.mm summary:focus-visible,.mm__panel a:focus-visible{outline:3px solid #FF8D6D;outline-offset:2px}
+.mm[open]>summary .ham,.mm:not([open])>summary .x{display:none}
+.mm__panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--wl-rule);box-shadow:0 18px 30px #14284B1F;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow:auto;padding:4px 0 12px}
+.mm__panel details{border-bottom:1px solid var(--wl-rule)}
+.mm__panel summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 24px;font-weight:600;font-size:17px;color:var(--wl-ink)}
+.mm__panel summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.mm__panel details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.mm__panel ul{list-style:none;margin:0;padding:0 24px 12px;display:grid}
+.mm__panel li a,.mm__panel a.top{display:flex;align-items:center;min-height:44px;color:var(--wl-body);text-decoration:none;font-size:16px}
+.mm__panel a.top{padding:0 24px;min-height:54px;font-weight:600;color:var(--wl-ink)}
+.mm__panel a[aria-current]{color:#C24E2A;font-weight:600}
+@media (max-width:900px){.mm{display:block}.wl-kicker{white-space:normal;width:auto}}
+@media (max-width:480px){.bar .login{display:none}}
+@media (max-width:400px){.bar .btn{padding:0 12px;font-size:13.5px}.bar .wrap>a:first-child svg{height:19px!important}}
+@media (min-width:901px){footer .cols{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}}
 </style></head><body>
+<a href="#main" class="skip" style="position:absolute;left:-999px">Skip to content</a>
 <header class="bar"><div class="wrap">
   <a href="#" aria-label="WeLink home"><svg role="img" aria-label="WeLink" style="height:26px;width:auto;display:block" viewBox="0 0 155 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_0_802)">
@@ -249,12 +285,12 @@ footer address{font-style:normal;margin-top:8px}
 </svg>
 </a>
   <nav aria-label="Main"><a href="/plans">Home internet</a><a href="/welink-business">Business</a><a href="#help">Support</a></nav>
-  <div class="bar__right"><a class="login" href="https://my.welink.com/" aria-label="Log in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.4-3.2 4-4.8 7-4.8s5.6 1.6 7 4.8"/></svg>Log in</a><a class="btn" href="https://signup.welink.com/">Check your address</a></div>
+  <div class="bar__right"><a class="login" href="https://my.welink.com/" aria-label="Log in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.4-3.2 4-4.8 7-4.8s5.6 1.6 7 4.8"/></svg>Log in</a><a class="btn" href="https://signup.welink.com/">Check your address</a><details class="mm"><summary aria-label="Menu"><svg class="ham" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><div class="mm__panel" role="navigation" aria-label="Menu"><details><summary>Home internet</summary><ul><li><a href="/plans">Plans and prices</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/how-to-order">How to order</a></li><li><a href="/articles/what-is-fixed-wireless-internet">What is fixed wireless?</a></li><li><a href="/streaming-services-marketplace">Streaming TV</a></li></ul></details><details><summary>Where we serve</summary><ul><li><a href="/las-vegas">Las Vegas</a></li><li><a href="/phoenix">Phoenix</a></li><li><a href="/los-angeles-california">Los Angeles</a></li><li><a href="/lacounty">LA County program</a></li><li><a href="/where-we-serve">All service areas</a></li></ul></details><details><summary>Business and buildings</summary><ul><li><a href="/welink-business">Business internet</a></li><li><a href="/apartments">Apartments</a></li><li><a href="/network-homes">Network homes</a></li></ul></details><details><summary>Support</summary><ul><li><a href="/faqs">Questions</a></li><li><a href="/contact-us">Contact us</a></li><li><a href="/outages">Outages</a></li></ul></details><details><summary>About WeLink</summary><ul><li><a href="/about-us">About</a></li><li><a href="/careers">Careers</a></li><li><a href="/media-kit">Media kit</a></li></ul></details><a class="top" href="https://my.welink.com/">Log in to My Account</a></div></details></div>
 </div></header>
 <main id="main">
 <section class="wl-hero" aria-labelledby="wl-hero-h1">
   <div class="wl-hero__copy">
-    <h1 id="wl-hero-h1"><span class="wl-kicker">Fixed wireless internet in Las Vegas, Phoenix and Los Angeles</span>It's not cable.</h1>
+    <h1 id="wl-hero-h1"><span class="wl-kicker">Fixed wireless internet in Las Vegas, Phoenix and Los Angeles</span> It's not cable.</h1>
     <p class="wl-hero__sub">Upload as fast as you download. No data caps.</p>
     <div class="who" role="radiogroup" aria-label="Internet for"><button type="button" role="radio" aria-checked="true" data-who="home">Home</button><button type="button" role="radio" aria-checked="false" data-who="business">Business</button></div><form class="wl-hero__form" action="https://signup.welink.com/" method="get">
       <label for="wl-hero-addr" class="wl-visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your street address</label>
@@ -353,7 +389,7 @@ footer address{font-style:normal;margin-top:8px}
     </ul>
     <p><a class="more" href="/articles/what-is-fixed-wireless-internet">How fixed wireless compares to cable <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
-  <figure class="nc__art" aria-label="Drawing: on cable, the download arrow is thick and the upload arrow is thin. On WeLink, both arrows are the same size.">
+  <figure class="nc__art" role="img" aria-label="Drawing: on cable, the download arrow is thick and the upload arrow is thin. On WeLink, both arrows are the same size.">
     <svg viewBox="0 0 440 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <defs><linearGradient id="ncG" x1="0" x2="1"><stop offset="0" stop-color="#9BB3EC" stop-opacity="0"/><stop offset=".2" stop-color="#9BB3EC" stop-opacity=".5"/><stop offset=".55" stop-color="#C8B6E8" stop-opacity=".45"/><stop offset=".8" stop-color="#FFC2A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFC2A8" stop-opacity="0"/></linearGradient>
       <linearGradient id="ncV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="ncM"><rect x="0" y="236" width="440" height="64" fill="url(#ncV)"/></mask></defs>
@@ -423,9 +459,10 @@ footer address{font-style:normal;margin-top:8px}
 </defs>
 </svg>
 <p class="tag">Fixed wireless internet for Las Vegas, Phoenix and Los Angeles.</p></div>
-  <div><p class="fh">Internet</p><ul><li><a href="/plans">Home internet plans</a></li><li><a href="/where-we-serve">Where we serve</a></li><li><a href="/welink-business">Business</a></li><li><a href="/apartments">Apartments</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/articles/what-is-fixed-wireless-internet">What is fixed wireless?</a></li></ul></div>
-  <div><p class="fh">Help</p><ul><li><a href="/faqs">Questions</a></li><li><a href="/contact-us">Contact</a></li><li><a href="/how-to-order">How to order</a></li><li><a href="#broadband-labels">Broadband facts labels</a></li><li><a href="https://my.welink.com/">Log in to My Account</a></li></ul></div>
-  <div><p class="fh">WeLink</p><ul><li><a href="/about-us">About</a></li><li><a href="/careers">Careers</a></li></ul><address><ul><li><a href="tel:8442859434">(844) 285-9434</a></li><li><a href="mailto:support@welink.com">support@welink.com</a></li></ul></address></div>
+  <div><p class="fh">Internet</p><ul><li><a href="/plans">Home internet plans</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/how-to-order">How to order</a></li><li><a href="/articles/what-is-fixed-wireless-internet">What is fixed wireless?</a></li><li><a href="/welink-business">Business</a></li><li><a href="/apartments">Apartments</a></li><li><a href="/streaming-services-marketplace">Streaming TV</a></li></ul></div>
+  <div><p class="fh">Where we serve</p><ul><li><a href="/las-vegas">Las Vegas</a></li><li><a href="/phoenix">Phoenix</a></li><li><a href="/los-angeles-california">Los Angeles</a></li><li><a href="/lacounty">LA County program</a></li><li><a href="/where-we-serve">All service areas</a></li></ul></div>
+  <div><p class="fh">Help</p><ul><li><a href="/faqs">Questions</a></li><li><a href="/contact-us">Contact</a></li><li><a href="/outages">Outages</a></li><li><a href="#broadband-labels">Broadband facts labels</a></li><li><a href="https://my.welink.com/">Log in to My Account</a></li></ul></div>
+  <div><p class="fh">WeLink</p><ul><li><a href="/about-us">About</a></li><li><a href="/careers">Careers</a></li><li><a href="/network-homes">Network homes</a></li><li><a href="/media-kit">Media kit</a></li></ul><address><ul><li><a href="tel:8442859434">(844) 285-9434</a></li><li><a href="mailto:support@welink.com">support@welink.com</a></li></ul></address></div>
 </div></footer>
 <script>
 (function(){const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
