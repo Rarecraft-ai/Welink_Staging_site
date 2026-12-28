@@ -184,13 +184,20 @@ const toCurrent = (html) =>
 // (src/canvas), then the snapshot with the brand layer. The Current view is always the plain snapshot.
 const canvas = new Map(canvasFiles.map((f) => [relOf(canvasDir, f), f]));
 
+// A renamed page (28 Dec: /welink-business -> /business) has no live page under its new name,
+// so its Current view shows the live page under the old name, which redirects here.
+const relOfUrl = (u) => (u === "/" ? "index.html" : u.slice(1) + ".html");
+const liveUnderOldName = new Map(redirects
+  .filter((r) => r.to.startsWith("/") && !snapshot.has(relOfUrl(r.to)) && snapshot.has(relOfUrl(r.from)))
+  .map((r) => [relOfUrl(r.to), snapshot.get(relOfUrl(r.from))]));
+
 const builds = [];
 for (const rel of new Set([...snapshot.keys(), ...proposed.keys(), ...canvas.keys()])) {
   const urlPath = urlOf(rel);
   const changed = proposed.has(rel) || canvas.has(rel);
   const kind = proposed.has(rel) ? "proposed" : canvas.has(rel) ? "canvas" : "snapshot";
   builds.push({ rel, urlPath, view: "proposed", kind, file: proposed.get(rel) || canvas.get(rel) || snapshot.get(rel), changed });
-  builds.push({ rel: `current/${rel}`, urlPath, view: "current", kind: "current", file: snapshot.get(rel), changed });
+  builds.push({ rel: `current/${rel}`, urlPath, view: "current", kind: "current", file: snapshot.get(rel) || liveUnderOldName.get(rel), changed });
 }
 
 for (const { rel, urlPath, view, kind, file, changed } of builds) {
