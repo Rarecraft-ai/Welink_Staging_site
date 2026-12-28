@@ -38,6 +38,3 @@ old_path,new_path,reason,old_status_4dec,new_status_4dec
 /new-york-city,/where-we-serve,Not a WeLink market (plan v3; 8 sessions),,
 /tucson-arizona,/where-we-serve,Closed market (plan v3). [CONFIRM the live Tucson URL],,
 
-/welink-business,/business,"Renamed in the 28 Dec site",200,404
-/streaming-services-marketplace,/streaming-tv,"Renamed in the 28 Dec site",200,404
-/los-angeles-california,/los-angeles,"Renamed in the 28 Dec site",200,404

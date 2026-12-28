@@ -2,38 +2,79 @@
 
 > WeLink is fixed wireless internet for homes and businesses in Las Vegas (including Henderson), Phoenix, and East LA, Boyle Heights and South LA in Los Angeles. Speeds up to 2 Gig, fast both ways, with no data caps and free home installation. A small antenna goes on the roof; no digging.
 
-Key facts:
-- Home plans start at $65 a month in Los Angeles and $70 a month in Las Vegas and Phoenix, taxes included. Qualifying LA homes on the LA County program start at $25 a month.
-- Every home plan includes free installation, a WiFi router and unlimited data. Price locked on 2-year plans in Las Vegas and Phoenix; LA County program plans are month to month.
-- Business internet starts at $139 a month, with backup power and priority support. Businesses request a call.
-- Sign up needs only an address and contact details. Service depends on a clear view from the roof to the network, so check your address first.
-- Support: (844) 285-9434, support@welink.com. Multilingual support in Los Angeles.
+WeLink is a fixed wireless internet provider. It is not a fiber provider and does not serve customers nationwide: only the markets listed below.
 
-## Home internet
-- [Plans and prices](https://welink.com/plans): three speeds, broadband facts labels
-- [How it works](https://welink.com/how-it-works)
-- [How to order](https://welink.com/how-to-order)
-- [What is fixed wireless internet?](https://welink.com/articles/what-is-fixed-wireless-internet)
-- [Streaming TV](https://welink.com/streaming-services-marketplace)
+## Markets
+- Las Vegas, including Henderson, Nevada: https://www.welink.com/las-vegas
+- Phoenix, Arizona: https://www.welink.com/phoenix
+- Los Angeles, California (East LA, Boyle Heights and South LA): https://www.welink.com/los-angeles-california
+- LA County program (low-cost plans from $25): https://www.welink.com/lacounty
+- All service areas: https://www.welink.com/where-we-serve
+- No other markets. Service in Dallas, North Texas, Tucson and Schuylkill Haven has ended.
+- Coverage: service needs a clear view from the roof to WeLink's network, so it can differ from building to building. The address check is the only reliable answer for an address: https://signup.welink.com
 
-## Where we serve
-- [Las Vegas and Henderson](https://welink.com/las-vegas)
-- [Phoenix](https://welink.com/phoenix)
-- [Los Angeles](https://welink.com/los-angeles-california)
-- [LA County program](https://welink.com/lacounty)
-- [All service areas](https://welink.com/where-we-serve)
+## Home internet (Las Vegas and Phoenix, same prices in both)
+- Fast (up to 500 Mbps): $70 a month on a 2-year agreement, $75 a month month to month
+- Faster (up to 1 Gig): $80 a month on a 2-year agreement, $85 a month month to month
+- Fastest (up to 2 Gig): $85 a month on a 2-year agreement, $95 a month month to month
+- Taxes included. Not introductory rates. Upload as fast as download. No data caps, slowdowns or overage fees.
+- A 2-year agreement locks the monthly price from the day of installation. Leaving early: $10 for each month left. Month to month plans have no fee to leave.
+- Free installation, a mesh WiFi router with parental controls, and a 30-day money-back guarantee from activation for new customers.
+- Equipment: roof antenna (about 4 inches across), modem and mesh WiFi router, at no charge. Customers may use their own router. More routers for a big home: $10 a month each.
+- Plans and broadband facts labels: https://www.welink.com/plans
 
-## Business and buildings
-- [Business internet](https://welink.com/welink-business)
-- [Apartments](https://welink.com/apartments)
-- [Network homes](https://welink.com/network-homes)
+## Los Angeles
+- Fast (up to 500 Mbps): $65 a month
+- Faster (up to 1 Gig): $75 a month
+- Fastest (up to 2 Gig): $85 a month
+- LA County program: $25 / $35 / $45 a month, $40 off every plan, for homes on a federal or California income support program. No documents needed: customers say so when they sign up. Residents of LA County housing authority (LACDA) properties qualify automatically.
+- Every Los Angeles plan is month to month, with no contract and no fee to leave. Taxes included. Free installation and a WiFi router. No documents or credit card needed to sign up.
+- Support in over 20 languages, including Spanish, Mandarin, Cantonese, Korean, Japanese and Armenian.
+
+## Business internet
+- 1 Gig business internet: $139 a month on a 2-year agreement, $149 a month with no contract. Upload as fast as download. Taxes included.
+- East LA, Boyle Heights and South LA: $99 a month, on a 2-year agreement or month to month.
+- Installation: $99, one time. Static IP: optional, $10 a month.
+- Included: WiFi router and modem, a backup power device, unlimited data, and WeLink Business Care (priority service, Tier 1 support and free technician visits).
+- Add-ons: cloud phone system from Ooma Office, from $19.95 per user a month, billed by Ooma. Streaming TV from MyBundle, billed by each streaming service.
+- Sign-up: request a call. A WeLink business specialist calls to confirm the price and book the installation, usually within a few days.
+- Details: https://www.welink.com/welink-business
+
+## Apartments and communities
+- For buildings with 4 or more units. WeLink installs the roof equipment at no cost to the property. Residents sign up and pay on their own; WeLink installs each home, supports residents and bills them directly.
+- Resident prices: WeLink's home prices, with free installation. Las Vegas and Phoenix from $70 a month on a 2-year agreement; Los Angeles from $65 a month, or $25 on the LA County program.
+- The property agreement is not exclusive: residents can keep their current provider.
+- Contact: WeLink property team, (916) 740-9738, or (844) 285-9434. Details: https://www.welink.com/apartments
+
+## How it works
+- Fiber brings the internet to WeLink's towers, then radio carries it to a small antenna on the roof. A router and mesh WiFi go inside.
+- Installation: usually within 3 to 7 business days of the order, at a time the customer picks online, weekends included. The visit takes about 2.5 hours, with no digging.
+- Outages: WeLink emails or texts customers about an outage in their area. Callers to (844) 285-9434 can press 2 for a recorded outage update.
+- Reliability: 99.9%. The network is engineered for 99.99%.
+- Network Homes: homes that host equipment to reach neighbors get a discount on their service.
+- Details: https://www.welink.com/how-it-works and https://www.welink.com/articles/what-is-fixed-wireless-internet
 
 ## Support
-- [Questions](https://welink.com/faqs)
-- [Contact us](https://welink.com/contact-us)
-- [Outages](https://welink.com/outages)
+- Phone: (844) 285-9434, the same number in every market
+- Email: support@welink.com (reply within 2 business days)
+- Hours: Las Vegas and Phoenix, Monday to Friday, 6am to 10pm Arizona time. Los Angeles: multilingual support, including Spanish.
+- Customers sign in at https://my.welink.com to pay bills and see plan details.
+
+## Refer a neighbor
+- Refer at https://welink.aklamio.com. Rewards are paid 31 days after installation, after the first payment is made. No yearly limit. In LA County program areas, rewards apply to standard-rate plans only.
+
+## Key pages
+- Plans and prices: https://www.welink.com/plans
+- How to order: https://www.welink.com/how-to-order
+- How it works: https://www.welink.com/how-it-works
+- What is fixed wireless internet? (vs cable, 5G and satellite): https://www.welink.com/articles/what-is-fixed-wireless-internet
+- Streaming TV: https://www.welink.com/streaming-services-marketplace
+- FAQ: https://www.welink.com/faqs
+- Outages and service updates: https://www.welink.com/outages
+- Contact: https://www.welink.com/contact-us
 
 ## Company
-- [About WeLink](https://welink.com/about-us)
-- [Careers](https://welink.com/careers)
-- [Media kit](https://welink.com/media-kit)
+- About WeLink: https://www.welink.com/about-us
+- Network Homes (host equipment, get a discount): https://www.welink.com/network-homes
+- Careers: https://www.welink.com/careers
+- Media kit: https://www.welink.com/media-kit
