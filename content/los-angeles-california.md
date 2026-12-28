@@ -12,7 +12,7 @@ East LA, Boyle Heights and South LA
 
 # Fixed wireless internet in Los Angeles
 
-WeLink home internet starts at $65 a month in Los Angeles, or $25 for homes on the LA County program.
+WeLink home internet starts at $65 a month in East LA, Boyle Heights and South LA, or $25 for homes on the LA County program.
 
 Uploads run as fast as downloads, data is unlimited, and installation is free.
 

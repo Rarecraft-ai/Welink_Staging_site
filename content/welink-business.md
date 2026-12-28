@@ -12,7 +12,7 @@ Business internet in Las Vegas, Phoenix and Los Angeles
 
 # Internet that keeps your doors open
 
-WeLink business internet is 1 Gig fixed wireless for small businesses. Plans start at $139 a month, taxes included.
+WeLink business internet is 1 Gig fixed wireless for small businesses in Las Vegas, Phoenix and Los Angeles. Plans start at $139 a month, taxes included.
 
 Every plan comes with unlimited data, backup power for outages, and priority support. Uploads run as fast as downloads, so video calls stay clear and big files send in seconds.
 

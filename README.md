@@ -61,6 +61,24 @@ JSON-LD (no second copy from `agentic/schema/`) and swaps its canonical and robo
 `content/*.md` are text extracts of these pages. The zip's `streaming-tv` is built at the live URL
 `/streaming-services-marketplace`. To change a page, edit its HTML here, then regenerate its `content/` file.
 
+### One stylesheet and one template (20 Dec, frontend design draft)
+
+Every page in the Proposed view now shares one structure:
+
+- **`src/assets/site.css`** is the only stylesheet for the proposed pages. It has three cascade layers:
+  `base` (the shared components lifted out of the pages' inline CSS), `page` (a page's own
+  `<style>@layer page{...}</style>`, for parts only that page has) and `system` (the structure rules,
+  which win). Change shared styling here, not in a page.
+- **System rules:** the H1 sits at the same height on every page (top-aligned hero, fixed offset under
+  the header); sales pages (`body.t-sales`) fill the first screen, help and company pages
+  (`body.t-compact`) use a compact hero; blue-tint sections are rounded islands; two white sections
+  never stack their padding; the brand kit's type scale (56/40, 40/32, 22/20, 18/16, 14 minimum);
+  the breadcrumb is the one label above the H1; FAQs in one column; arrows only on "Check your
+  address"; plan cards stack on phones everywhere; no scroll-reveal (motion stays in the drawings).
+- **`build/template.mjs`** sets the pages that have no Claire page (the legal agreements and policies,
+  the blog and its articles) in the same header, footer, column and type, using the live snapshot's
+  content. Header, footer and the closing call to action come from `src/proposed/about-us.html`.
+
 ### Two views: Proposed and Current (10 Dec)
 
 The review site is built twice, and a small switch at the bottom left of every page jumps between them:
