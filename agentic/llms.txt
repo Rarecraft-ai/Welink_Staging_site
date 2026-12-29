@@ -1,6 +1,6 @@
 # WeLink
 
-> WeLink is fixed wireless internet for homes and businesses in Las Vegas (including Henderson), Phoenix, and East LA, Boyle Heights and South LA in Los Angeles. Speeds up to 2 Gig, fast both ways, with no data caps and free home installation. A small antenna goes on the roof; no digging.
+> WeLink is fixed wireless internet for homes and businesses in Las Vegas (including Henderson), Phoenix, and East LA, Boyle Heights and South LA in Los Angeles. Speeds up to 2 Gig, fast uploads, no data caps and free home installation. A small antenna goes on the roof; no digging.
 
 WeLink is a fixed wireless internet provider. It is not a fiber provider and does not serve customers nationwide: only the markets listed below.
 
@@ -17,9 +17,9 @@ WeLink is a fixed wireless internet provider. It is not a fiber provider and doe
 - Fast (up to 500 Mbps): $70 a month on a 2-year agreement, $75 a month month to month
 - Faster (up to 1 Gig): $80 a month on a 2-year agreement, $85 a month month to month
 - Fastest (up to 2 Gig): $85 a month on a 2-year agreement, $95 a month month to month
-- Taxes included. Not introductory rates. Upload as fast as download. No data caps, slowdowns or overage fees.
-- A 2-year agreement locks the monthly price from the day of installation. Leaving early: $10 for each month left. Month to month plans have no fee to leave.
-- Free installation, a mesh WiFi router with parental controls, and a 30-day money-back guarantee from activation for new customers.
+- Taxes included. Not introductory rates. Fast uploads. No data caps, slowdowns or overage fees.
+- Price lock on eligible 2-year plans: the monthly price stays the same from the day of installation. Leaving a 2-year agreement early: $10 for each month left. Month to month plans have no fee to leave.
+- Free installation, a mesh WiFi router with parental controls, and a 30-day money-back guarantee from activation for new home customers.
 - Equipment: roof antenna (about 4 inches across), modem and mesh WiFi router, at no charge. Customers may use their own router. More routers for a big home: $10 a month each.
 - Plans and broadband facts labels: https://www.welink.com/plans
 
@@ -28,16 +28,16 @@ WeLink is a fixed wireless internet provider. It is not a fiber provider and doe
 - Faster (up to 1 Gig): $75 a month
 - Fastest (up to 2 Gig): $85 a month
 - LA County program: $25 / $35 / $45 a month, $40 off every plan, for homes on a federal or California income support program. No documents needed: customers say so when they sign up. Residents of LA County housing authority (LACDA) properties qualify automatically.
-- Every Los Angeles plan is month to month, with no contract and no fee to leave. Taxes included. Free installation and a WiFi router. No documents or credit card needed to sign up.
+- Every Los Angeles plan is month to month, with no contract and no fee to leave. Taxes included. Free installation and a WiFi router.
 - Support in over 20 languages, including Spanish, Mandarin, Cantonese, Korean, Japanese and Armenian.
 
 ## Business internet
-- 1 Gig business internet: $139 a month on a 2-year agreement, $149 a month with no contract. Upload as fast as download. Taxes included.
-- East LA, Boyle Heights and South LA: $99 a month, on a 2-year agreement or month to month.
+- 1 Gig business internet: $139 a month on a 2-year agreement, $149 a month with no contract. Fast uploads. Taxes included.
+- Businesses based inside the East LA, Boyle Heights and South LA network area: $99 a month, on a 2-year agreement or month to month.
 - Installation: $99, one time. Static IP: optional, $10 a month.
-- Included: WiFi router and modem, a backup power device, unlimited data, and WeLink Business Care (priority service, Tier 1 support and free technician visits).
+- Included: WiFi router and modem, a backup power device that helps keep the internet connected during a power cut, unlimited data, and WeLink Business Care (priority service, Tier 1 support and free technician visits).
 - Add-ons: cloud phone system from Ooma Office, from $19.95 per user a month, billed by Ooma. Streaming TV from MyBundle, billed by each streaming service.
-- Sign-up: request a call. A WeLink business specialist calls to confirm the price and book the installation, usually within a few days.
+- Sign-up: request a call from a business specialist, who calls to confirm the price and book the installation, usually within a few days.
 - Details: https://www.welink.com/welink-business
 
 ## Apartments and communities
